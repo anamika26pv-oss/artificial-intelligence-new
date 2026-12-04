@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D & 3D Game Development</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ==================================
+           TOP BANNER  (renamed from .game-hero)
+        ================================== */
+
+        .game-banner {
+            position: relative;
+            width: 100%;
+            min-height: 500px;
+            aspect-ratio: 1800 / 713;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .game-banner::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg,
+                    rgba(0, 0, 0, 0.98) 0%,
+                    rgba(0, 0, 0, 0) 32%,
+                    rgba(0, 0, 0, 0.35) 65%,
+                    rgba(0, 0, 0, 0.08) 100%);
+            z-index: 1;
+        }
+
+        .game-banner-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .game-banner-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+        }
+
+        .game-banner-content {
+            position: relative;
+            z-index: 2;
+            width: 50%;
+            max-width: 650px;
+            padding: 80px 0 80px 7%;
+        }
+
+        .game-banner-eyebrow {
+            color: #f41007;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .game-banner-content h1 {
+            font-size: clamp(36px, 4.5vw, 64px);
+            line-height: 1.08;
+            font-weight: 700;
+            letter-spacing: -2px;
+            margin-bottom: 22px;
+        }
+
+        .game-banner-content h1 span {
+            display: block;
+            color: #f41007;
+        }
+
+        .game-banner-description {
+            max-width: 440px;
+            color: #c5c1cd;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        /* ==================================
+           PAGE WRAPPER
+        ================================== */
+
+        .game-page {
+            position: relative;
+            overflow: hidden;
+            /* background:
+                radial-gradient(ellipse at 80% 5%, rgba(38, 76, 255, .12), transparent 35%),
+                radial-gradient(ellipse at 10% 45%, rgba(91, 43, 255, .07), transparent 35%),
+                linear-gradient(180deg, #030711, #050c1c 50%, #030711); */
+            background: #000;
+        }
+
+
+        .game-container {
+            width: 88%;
+            max-width: 1250px;
+            margin: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ==================================
+           COMMON ELEMENTS
+        ================================== */
+
+        .game-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #f41007;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+        }
+
+        .game-label::before {
+            content: "";
+            width: 20px;
+            height: 2px;
+            background: #f41007;
+        }
+
+        .game-gradient-text {
+            background: #f41007;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .game-section-heading {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 45px;
+        }
+
+        .game-section-heading h2 {
+            font-size: clamp(27px, 3.5vw, 42px);
+            margin: 13px 0;
+            letter-spacing: -1.3px;
+        }
+
+        .game-section-heading p {
+            color: #c79c9c;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        /* ==================================
+           INTRO HERO (grid layout)
+        ================================== */
+
+        .game-hero {
+            min-height: 490px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 35px;
+            position: relative;
+            padding: 55px 0;
+        }
+
+        .game-hero::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 450px;
+            left: -200px;
+            top: 0;
+            background: radial-gradient(circle, rgb(255 28 28 / 55%), #000000 70%);
+            pointer-events: none;
+        }
+
+        .game-hero-content {
+            position: relative;
+            z-index: 3;
+        }
+
+        .game-hero-content h1 {
+            font-size: clamp(36px, 4.5vw, 60px);
+            line-height: 1.13;
+            letter-spacing: -2px;
+            margin: 22px 0;
+            font-weight: 800;
+        }
+
+        .game-hero-content h1 span {
+            display: block;
+        }
+
+        .game-hero-content p {
+            max-width: 470px;
+            color: #a8b4c9;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+
+        .game-btn {
+            padding: 15px;
+            background: #f41007;
+            text-decoration: none;
+            color: #fff;
+            border-radius: 12px;
+        }
+
+
+
+
+        .game-floating-icon {
+            position: absolute;
+            display: grid;
+            place-items: center;
+            color: #f41007;
+            border: #f41007;
+            background: rgb(71 7 7 / 80%);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            box-shadow: 0 0 25px rgba(41, 124, 255, .18);
+            animation: gameFloat 4s ease-in-out infinite;
+        }
+
+        .game-floating-icon i {
+            font-size: 22px;
+        }
+
+        .game-float-one {
+            width: 55px;
+            height: 55px;
+            top: 35px;
+            left: 7%;
+        }
+
+        .game-float-two {
+            width: 65px;
+            height: 65px;
+            right: 3%;
+            top: 70px;
+            animation-delay: 1s;
+        }
+
+        .game-float-three {
+            width: 48px;
+            height: 48px;
+            bottom: 30px;
+            left: 12%;
+            animation-delay: 2s;
+        }
+
+        .game-float-four {
+            width: 52px;
+            height: 52px;
+            bottom: 35px;
+            right: 10%;
+            animation-delay: .5s;
+        }
+
+
+        .game-highlights {
+            padding: 20px 0;
+            background: radial-gradient(circle, rgb(245 11 11), #000000 70%);
+        }
+
+        .game-highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .game-highlight {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 13px;
+        }
+
+        .game-highlight i {
+            color: #f41007;
+            font-size: 21px;
+        }
+
+        .game-highlight span {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #dce7fa;
+            font-weight: 600;
+        }
+
+        /* ==================================
+           TECHNOLOGY SECTION
+        ================================== */
+
+        .game-tech {
+            padding: 65px 0 55px;
+            position: relative;
+
+            background-color: #000;
+        }
+
+        .game-tech-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 30px;
+            margin-bottom: 28px;
+        }
+
+        .game-tech-heading h2 {
+            font-size: 29px;
+            margin-top: 8px;
+        }
+
+        .game-tech-heading p {
+            color: #f41007;
+            font-size: 13px;
+            line-height: 1.5;
+            max-width: 501px;
+        }
+
+        .game-tech-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 13px;
+        }
+
+        .game-tech-card {
+            padding: 22px 10px;
+            text-align: center;
+            border-radius: 12px;
+            background: linear-gradient(145deg, #ff301940, #0f0706);
+            transition: .35s;
+        }
+
+        .game-tech-card:hover {
+            transform: translateY(-7px);
+            border-color: #398cff;
+            box-shadow: 0 8px 25px rgba(34, 104, 255, .15);
+        }
+
+        .game-tech-card i {
+            font-size: 27px;
+            color: #f41007;
+            margin-bottom: 13px;
+        }
+
+        .game-tech-card h3 {
+            font-size: 11px;
+            margin-bottom: 7px;
+        }
+
+        .game-tech-card p {
+            color: #8498b8;
+            font-size: 9px;
+            line-height: 1.6;
+        }
+
+        /* ==================================
+           CAPABILITIES SECTION
+        ================================== */
+
+        .game-capabilities {
+            padding: 65px 0;
+            background-color: #000;
+        }
+
+        .game-capabilities .game-section-heading {
+            text-align: left;
+            max-width: 620px;
+            margin: 0 0 35px;
+        }
+
+        .game-capabilities .game-section-heading h2 {
+            font-size: 35px;
+        }
+
+        .game-capability-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+        }
+
+        .game-capability-card {
+            min-height: 210px;
+            position: relative;
+            overflow: hidden;
+            padding: 30px 20px;
+            text-align: center;
+            background: rgba(255, 255, 255, .035);
+            backdrop-filter: blur(25px) saturate(180%);
+            -webkit-backdrop-filter: blur(25px) saturate(180%);
+            border: 1px solid rgb(244 16 7);
+            border-radius: 12px;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, .2), inset 0 -1px 1px rgba(255, 255, 255, .05), 0 8px 32px rgba(0, 0, 0, .15);
+        }
+
+        .game-capability-card::after {
+            content: "";
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            right: -20px;
+            bottom: -35px;
+            border-radius: 50%;
+            background: rgb(255 0 0 / 55%);
+            filter: blur(35px);
+            transition: .4s;
+        }
+
+        .game-capability-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 65, 65, 0.7);
+            box-shadow: 0 12px 30px rgba(32, 100, 255, .12);
+        }
+
+        .game-capability-card:hover::after {
+            transform: scale(1.7);
+        }
+
+        .game-capability-icon {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #ff0a0070, #f4100740);
+            border: 1px solid #f41007;
+            color: #fff;
+            font-size: 19px;
+            margin-bottom: 20px;
+        }
+
+        .game-capability-card h3 {
+            font-size: 14px;
+            margin-bottom: 11px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .game-capability-card p {
+            font-size: 13px;
+            color: #f41007;
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ==================================
+           GAME TYPES SHOWCASE
+        ================================== */
+
+        .game-showcase {
+            padding: 65px 0;
+            background: #000;
+        }
+
+        .game-showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .game-showcase-card {
+            position: relative;
+            min-height: 260px;
+            overflow: hidden;
+            border-radius: 14px;
+            border: 1px solid rgb(255 83 83 / 20%);
+            background: #371010;
+        }
+
+        .game-showcase-art {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            transition: .5s;
+        }
+
+        .game-showcase-card:hover .game-showcase-art {
+            transform: scale(1.07);
+        }
+
+        .game-art-one {
+            background:
+                radial-gradient(circle at 70% 30%, rgba(30, 184, 255, .7), transparent 35%),
+                linear-gradient(145deg, #122c70, #090d25 75%);
+        }
+
+        .game-art-two {
+            background:
+                radial-gradient(circle at 50% 30%, rgba(153, 65, 255, .65), transparent 40%),
+                linear-gradient(145deg, #30155c, #0a102c 80%);
+        }
+
+        .game-art-three {
+            background:
+                radial-gradient(circle at 70% 25%, rgba(255, 90, 144, .6), transparent 40%),
+                linear-gradient(145deg, #542044, #100d2b 80%);
+        }
+
+        .game-art-four {
+            background:
+                radial-gradient(circle at 50% 35%, rgba(0, 209, 197, .45), transparent 40%),
+                linear-gradient(145deg, #0d4b56, #09152a 80%);
+        }
+
+        .game-art-five {
+            background:
+                radial-gradient(circle at 65% 30%, rgba(255, 165, 48, .55), transparent 40%),
+                linear-gradient(145deg, #5b351c, #151329 80%);
+        }
+
+        .game-art-six {
+            background:
+                radial-gradient(circle at 50% 30%, rgba(77, 107, 255, .65), transparent 40%),
+                linear-gradient(145deg, #1c2870, #090d25 80%);
+        }
+
+        .game-art-orb {
+            position: absolute;
+            width: 145px;
+            height: 145px;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, .35);
+            background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .28), rgba(30, 111, 255, .15) 45%, transparent 70%);
+            box-shadow: 0 0 45px rgba(66, 149, 255, .25);
+        }
+
+        .game-art-orb i {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            font-size: 55px;
+            color: rgba(255, 255, 255, .85);
+            text-shadow: 0 0 25px #58b9ff;
+        }
+
+        .game-art-shape {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border: 1px solid rgba(255, 255, 255, .18);
+            transform: rotate(35deg);
+            bottom: -100px;
+            left: 50%;
+            box-shadow: 0 0 25px rgba(68, 130, 255, .15);
+        }
+
+        .game-showcase-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: end;
+            padding: 18px;
+            background: linear-gradient(180deg, transparent 15%, rgba(3, 8, 22, .4) 45%, #030817 100%);
+        }
+
+
+        .game-showcase-overlay h3 {
+            font-size: 18px;
+            margin-bottom: 2px;
+        }
+
+        .game-showcase-overlay p {
+            color: #d2b2b2;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* ==================================
+           WORKFLOW SECTION
+        ================================== */
+
+        .game-workflow {
+            padding: 70px 0;
+            position: relative;
+            background: #000;
+        }
+
+        .game-workflow-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .game-workflow-card {
+            position: relative;
+            text-align: center;
+            padding: 20px 12px;
+        }
+
+        .game-workflow-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 20px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: #f41007;
+            font-size: 24px;
+            border: 1px solid #f41007;
+            background: rgba(220, 37, 37, 0.12);
+            box-shadow: 0 0 25px rgba(255, 42, 42, 0.1);
+            transition: .4s;
+        }
+
+        .game-workflow-card:hover .game-workflow-icon {
+            color: #fff;
+            background: linear-gradient(300deg, #f41007, #fff);
+            transform: translateY(-6px);
+            box-shadow: 0 0 30px rgba(68, 121, 255, .35);
+        }
+
+
+        .game-workflow-card h3 {
+            font-size: 15px;
+            margin: 9px 0;
+        }
+
+        .game-workflow-card p {
+            color: #c59b9b;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* ==================================
+           CTA
+        ================================== */
+
+        .game-cta {
+            padding: 35px 0 50px;
+            background-color: #000;
+        }
+
+        .game-cta-box {
+            position: relative;
+            overflow: hidden;
+            padding: 55px 35px;
+            text-align: center;
+            border-radius: 18px;
+            border: 1px solid rgb(244 16 7 / 73%);
+            background: radial-gradient(circle at 50% 100%, rgb(255 64 64 / 20%), #000000a1 55%), linear-gradient(176deg, #f41007, #2c1010);
+        }
+
+        .game-cta-box::before,
+        .game-cta-box::after {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            filter: blur(65px);
+            background: rgb(255 0 0 / 53%);
+        }
+
+        .game-cta-box::before {
+            top: -100px;
+            left: -70px;
+        }
+
+        .game-cta-box::after {
+            right: -70px;
+            bottom: -130px;
+            background: rgb(255 0 0 / 53%);
+        }
+
+        .game-cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .game-cta h2 {
+            font-size: clamp(27px, 3.5vw, 40px);
+            margin: 15px 0;
+        }
+
+        .game-cta p {
+            color: #a9bad4;
+            max-width: 570px;
+            margin: 0 auto 25px;
+            font-size: 12px;
+        }
+
+        .game-reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .game-reveal.game-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .game-capability-card:nth-child(3n + 2),
+        .game-showcase-card:nth-child(3n + 2) {
+            transition-delay: .1s;
+        }
+
+        .game-capability-card:nth-child(3n),
+        .game-showcase-card:nth-child(3n) {
+            transition-delay: .2s;
+        }
+
+        @keyframes gameFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        @keyframes gameGlow {
+            from {
+                transform: scale(.9);
+                opacity: .6;
+            }
+
+            to {
+                transform: scale(1.15);
+                opacity: 1;
+            }
+        }
+
+        @keyframes gameRing {
+            from {
+                rotate: 0deg;
+            }
+
+            to {
+                rotate: 360deg;
+            }
+        }
+
+        /* ==================================
+           BANNER RESPONSIVE
+        ================================== */
+
+        @media (max-width: 768px) {
+
+            .game-banner {
+                min-height: 620px;
+                height: auto;
+                aspect-ratio: auto;
+                align-items: flex-start;
+                background: #000;
+            }
+
+            .game-banner::before {
+                background: linear-gradient(180deg,
+                        rgba(0, 0, 0, 0.98) 0%,
+                        rgba(0, 0, 0, 0) 32%,
+                        rgba(0, 0, 0, 0) 65%,
+                        rgba(0, 0, 0, 0) 100%);
+            }
+
+            .game-banner-bg {
+                top: auto;
+                height: 65%;
+                bottom: 0;
+            }
+
+            .game-banner-bg img {
+                object-position: center bottom;
+            }
+
+            .game-banner-content {
+                width: 100%;
+                padding: 120px 7% 0;
+                text-align: left;
+            }
+
+            .game-banner-eyebrow {
+                font-size: 9px;
+                letter-spacing: 2px;
+                margin-bottom: 14px;
+            }
+
+            .game-banner-content h1 {
+                font-size: 33px;
+                letter-spacing: -1.2px;
+                margin-bottom: 16px;
+            }
+
+            .game-banner-description {
+                max-width: 340px;
+                font-size: 12px;
+                line-height: 1.8;
+                margin-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 360px) {
+
+            .game-banner {
+                min-height: 680px;
+            }
+        }
+
+        /* ==================================
+           TABLET
+        ================================== */
+
+        @media (max-width: 1024px) {
+
+            .game-container {
+                width: 90%;
+            }
+
+            .game-hero {
+                gap: 10px;
+            }
+
+            .game-hero-content h1 {
+                font-size: 45px;
+            }
+
+            .game-tech-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .game-capability-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .game-showcase-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* ==================================
+           MOBILE / TABLET SMALL
+        ================================== */
+
+        @media (max-width: 768px) {
+
+            .game-container {
+                width: 90%;
+            }
+
+            .game-hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 65px 0 40px;
+            }
+
+            .game-hero-content h1 {
+                font-size: clamp(36px, 7vw, 48px);
+            }
+
+            .game-hero-content p {
+                margin: auto;
+                line-height: 1.5;
+            }
+
+
+            .game-hero-visual {
+                min-height: 340px;
+            }
+
+            .game-highlights-grid {
+                grid-template-columns: repeat(2, 1fr);
+                row-gap: 14px;
+            }
+
+            .game-workflow-card p {
+                font-size: 11px;
+            }
+
+            .game-tech {
+                padding: 55px 0 40px;
+            }
+
+            .game-tech-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 13px;
+            }
+
+            .game-tech-heading h2 {
+                font-size: 27px;
+            }
+
+            .game-capabilities,
+            .game-showcase,
+            .game-workflow {
+                padding: 40px 0;
+            }
+
+            .game-workflow-grid {
+                grid-template-columns: repeat(2, 1fr);
+                row-gap: 25px;
+            }
+
+            .game-section-heading {
+                margin-bottom: 35px;
+            }
+
+            .game-btn {
+                padding: 9px;
+                font-size: 12px;
+            }
+
+            .game-cta h2 {
+                margin: 9px 0;
+            }
+        }
+
+
+        @media (max-width: 480px) {
+
+            .game-container {
+                width: 90%;
+            }
+
+            .game-hero {
+                padding-top: 55px;
+            }
+
+            .game-hero-content h1 {
+                font-size: 30px;
+                letter-spacing: -1.3px;
+                    margin: 15px 0;
+            }
+
+            .game-hero-content p {
+                font-size: 12px;
+            }
+
+            .game-hero-visual {
+                min-height: 300px;
+            }
+
+
+            .game-floating-icon {
+                transform: scale(.8);
+            }
+
+            .game-highlights {
+                padding: 18px 0;
+                margin-top: 20px;
+            }
+
+            .game-highlight {
+                gap: 9px;
+            }
+
+            .game-highlight i {
+                font-size: 17px;
+            }
+
+            .game-highlight span {
+                font-size: 9px;
+            }
+
+            .game-tech-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .game-tech-card {
+                padding: 20px 8px;
+            }
+
+            .game-capability-grid {
+                grid-template-columns: 1fr;
+                gap: 13px;
+            }
+
+            .game-capability-card {
+                min-height: 175px;
+                padding: 23px;
+            }
+
+            .game-capabilities .game-section-heading {
+                text-align: left;
+            }
+
+            .game-capabilities .game-section-heading h2 {
+                font-size: 29px;
+            }
+
+            .game-showcase-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .game-showcase-card {
+                min-height: 245px;
+            }
+
+            .game-workflow-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .game-workflow-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+
+            .game-workflow-card h3 {
+                font-size: 13px;
+            }
+
+            .game-cta-box {
+                        padding: 25px 20px;
+            }
+
+            .game-cta h2 {
+                font-size: 20px;
+            }
+            .game-cta p{
+                    margin: 0 auto 15px;
+            }
+        }
+
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .game-page *,
+            .game-page *::before,
+            .game-page *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+
+            .game-reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="game-page">
+
+        <!-- ==================================
+             TOP BANNER
+        ================================== -->
+
+        <section class="game-banner">
+
+            <picture class="game-banner-bg">
+                <source media="(max-width: 768px)" srcset="https://cdn.phototourl.com/anon/2026-12-03-e3a21aec-184d-4d57-8d8a-f2b48f644797.png">
+
+                <img src="https://cdn.phototourl.com/anon/2026-12-03-bdabb7c9-eca1-4446-b0b2-629fe0ae8441.png" alt="Luxury home cinema and game room">
+            </picture>
+
+            <div class="game-banner-content game-reveal">
+
+                <p class="game-banner-eyebrow ">
+                    SMART Digital Services
+                </p>
+
+                <h1>
+                    Wider Technology
+                    <span>Environment</span>
+                </h1>
+
+                <p class="game-banner-description game-reveal">
+                    Connects modern technologies and digital tools into one seamless ecosystem.
+                    Improves business efficiency, flexibility, and innovation.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- ==================================
+             INTRO HERO
+        ================================== -->
+
+
+
+        <!-- ==================================
+             HIGHLIGHTS
+        ================================== -->
+
+        <section class="game-highlights">
+
+            <div class="game-container game-reveal">
+
+                <div class="game-highlights-grid">
+
+                    <div class="game-highlight">
+                        <i class="fa-solid fa-cube"></i>
+                        <span>2D &amp; 3D Game<br>Experiences</span>
+                    </div>
+
+                    <div class="game-highlight">
+                        <i class="fa-solid fa-mobile-screen"></i>
+                        <span>Cross-Platform<br>Development</span>
+                    </div>
+
+                    <div class="game-highlight">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>Optimised Game<br>Performance</span>
+                    </div>
+
+                    <div class="game-highlight">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Interactive Gaming<br>Experiences</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+             TECHNOLOGY SECTION
+        ================================== -->
+
+        <section class="game-tech">
+
+            <div class="game-container">
+
+                <div class="game-tech-heading game-reveal">
+
+                    <div>
+                        <span class="game-label">OUR EXPERTISE</span>
+                        <h2>Skills &amp; <span class="game-gradient-text">Technologies</span></h2>
+                    </div>
+
+                    <p>
+                        Leveraging modern game development tools and technologies
+                        to create interactive, scalable and performance-driven
+                        gaming experiences.
+                    </p>
+
+                </div>
+
+
+                <div class="game-tech-grid">
+
+                    <div class="game-tech-card game-reveal">
+                        <i class="fa-brands fa-unity"></i>
+                        <h3>Unity</h3>
+                        <p>2D and 3D game development</p>
+                    </div>
+
+                    <div class="game-tech-card game-reveal">
+                        <i class="fa-solid fa-cube"></i>
+                        <h3>Unreal Engine</h3>
+                        <p>Advanced 3D game experiences</p>
+                    </div>
+
+                    <div class="game-tech-card game-reveal">
+                        <i class="fa-solid fa-code"></i>
+                        <h3>C# / C++</h3>
+                        <p>Game logic and programming</p>
+                    </div>
+
+                    <div class="game-tech-card game-reveal">
+                        <i class="fa-solid fa-cubes"></i>
+                        <h3>Blender</h3>
+                        <p>3D models and animations</p>
+                    </div>
+
+                    <div class="game-tech-card game-reveal">
+                        <i class="fa-brands fa-js"></i>
+                        <h3>JavaScript</h3>
+                        <p>Browser-based gaming</p>
+                    </div>
+
+                    <div class="game-tech-card game-reveal">
+                        <i class="fa-solid fa-mobile-screen"></i>
+                        <h3>Mobile SDKs</h3>
+                        <p>Mobile game integration</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="game-hero game-container">
+
+            <div class="game-hero-content game-reveal">
+
+                <span class="game-label">GAME DEVELOPMENT STUDIO</span>
+
+                <h1>
+                    2D &amp; 3D Game
+                    <span class="game-gradient-text">Development</span>
+                </h1>
+
+                <p>
+                    Bringing creative game concepts to life through immersive
+                    2D and 3D experiences. From mobile and browser-based games
+                    to interactive simulations, we create engaging digital
+                    worlds across platforms.
+                </p>
+
+            </div>
+
+
+            <!-- GAMING VISUAL -->
+
+            <div class="game-hero-visual game-reveal">
+                <!-- 
+                <div class="game-visual-glow"></div>
+                <div class="game-visual-grid"></div>
+                <div class="game-hero-ring"></div> -->
+
+                <div class="game-floating-icon game-float-one">
+                    <i class="fa-solid fa-gamepad"></i>
+                </div>
+
+                <div class="game-floating-icon game-float-two">
+                    <i class="fa-solid fa-cube"></i>
+                </div>
+
+                <div class="game-floating-icon game-float-three">
+                    <i class="fa-solid fa-vr-cardboard"></i>
+                </div>
+
+                <div class="game-floating-icon game-float-four">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+
+                <div class="game-character">
+                    <img src="https://cdn.phototourl.com/anon/2026-12-03-506fba63-eb07-4a47-b973-bf72525df998.png">
+                </div>
+            </div>
+
+    </div>
+
+    </section>
+
+
+    <!-- ==================================
+             GAME DEVELOPMENT CAPABILITIES
+        ================================== -->
+
+    <section class="game-capabilities" id="game-capabilities">
+
+        <div class="game-container">
+
+            <div class="game-section-heading game-reveal">
+
+                <span class="game-label">WHAT WE CREATE</span>
+
+                <h2>
+                    Complete <span class="game-gradient-text">Game Development</span>
+                    Solutions
+                </h2>
+
+                <p>
+                    From creative concepts to fully developed gaming
+                    experiences, we build interactive solutions
+                    for different platforms and audiences.
+                </p>
+
+            </div>
+
+
+            <div class="game-capability-grid">
+
+                <div class="game-capability-card game-reveal">
+                    <div class="game-capability-icon">
+                        <i class="fa-solid fa-cube"></i>
+                    </div>
+
+                    <h3>2D &amp; 3D Game Development</h3>
+
+                    <p>
+                        Develop immersive two-dimensional and three-dimensional
+                        games with engaging environments, interactive elements
+                        and creative gameplay mechanics.
+                    </p>
+
+                </div>
+
+
+                <div class="game-capability-card game-reveal">
+                    <div class="game-capability-icon">
+                        <i class="fa-solid fa-desktop"></i>
+                    </div>
+
+                    <h3>Cross-Platform Games</h3>
+
+                    <p>
+                        Build mobile, PC and browser-based games with
+                        responsive gameplay and platform-specific
+                        performance optimisation.
+                    </p>
+
+                </div>
+
+
+                <div class="game-capability-card game-reveal">
+                    <div class="game-capability-icon">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+
+                    <h3>Casual &amp; Hyper-Casual Games</h3>
+
+                    <p>
+                        Create easy-to-play, engaging game concepts
+                        featuring intuitive controls, exciting challenges
+                        and rewarding gameplay.
+                    </p>
+
+                </div>
+
+
+                <div class="game-capability-card game-reveal">
+                    <div class="game-capability-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <h3>Multiplayer &amp; Game Backend</h3>
+
+                    <p>
+                        Develop multiplayer experiences with player
+                        connectivity, game sessions, backend services
+                        and integrated game systems.
+                    </p>
+
+                </div>
+
+
+                <div class="game-capability-card game-reveal">
+                    <div class="game-capability-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+                    <h3>Educational Games</h3>
+
+                    <p>
+                        Design interactive learning activities and
+                        educational games that make knowledge sharing
+                        more engaging and enjoyable.
+                    </p>
+
+                </div>
+
+
+                <div class="game-capability-card game-reveal">
+                    <div class="game-capability-icon">
+                        <i class="fa-solid fa-vr-cardboard"></i>
+                    </div>
+
+                    <h3>Simulation &amp; Interactive Games</h3>
+
+                    <p>
+                        Create simulation-based games and interactive
+                        scenarios that recreate real-world activities
+                        and virtual experiences.
+                    </p>
+
+                </div>
+
+
+                <div class="game-capability-card game-reveal">
+                    <div class="game-capability-icon">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+
+                    <h3>Game UI/UX, Testing &amp; Publishing</h3>
+
+                    <p>
+                        Improve player experiences through intuitive
+                        game interfaces, testing, performance optimisation
+                        and publishing support.
+                    </p>
+
+                </div>
+
+                <div class="game-capability-card game-reveal">
+                    <div class="game-capability-icon">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+
+                    <h3>AR/VR Game Development</h3>
+
+                    <p>
+                        Develop immersive augmented and virtual reality gaming experiences with interactive 3D
+                        environments. Create engaging gameplay that blends digital elements with real-world
+                        interactions.
+                    </p>
+
+                </div>
+
+                <div class="game-capability-card game-reveal">
+                    <div class="game-capability-icon">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+
+                    <h3>Game Maintenance & Live Operations</h3>
+
+                    <p>
+                        Ensure smooth game performance through regular updates, bug fixes and optimisation. Manage
+                        ongoing improvements, new features and player engagement to keep games fresh and reliable.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================
+             GAME TYPES SHOWCASE
+        ================================== -->
+
+    <section class="game-showcase" id="game-showcase">
+
+        <div class="game-container">
+
+            <div class="game-section-heading game-reveal">
+
+                <span class="game-label">GAME EXPERIENCES</span>
+
+                <h2>
+                    Explore Different
+                    <span class="game-gradient-text">Gaming Worlds</span>
+                </h2>
+
+                <p>
+                    Creative game concepts designed around different
+                    audiences, platforms and interactive experiences.
+                </p>
+
+            </div>
+
+
+            <div class="game-showcase-grid">
+
+                <div class="game-showcase-card game-reveal">
+
+                    <div class="game-showcase-art game-art-one">
+                        <div class="game-art-orb">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <div class="game-art-shape"></div>
+                    </div>
+
+                    <div class="game-showcase-overlay">
+                        <h3>Mobile Game Experiences</h3>
+                        <p>
+                            Interactive mobile gaming concepts
+                            designed for engaging gameplay.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="game-showcase-card game-reveal">
+
+                    <div class="game-showcase-art game-art-two">
+                        <div class="game-art-orb">
+                            <i class="fa-solid fa-cube"></i>
+                        </div>
+                        <div class="game-art-shape"></div>
+                    </div>
+
+                    <div class="game-showcase-overlay">
+                        <h3>3D Virtual Worlds</h3>
+                        <p>
+                            Detailed digital environments
+                            and immersive 3D gameplay.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="game-showcase-card game-reveal">
+
+                    <div class="game-showcase-art game-art-three">
+                        <div class="game-art-orb">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div class="game-art-shape"></div>
+                    </div>
+
+                    <div class="game-showcase-overlay">
+                        <h3>Connected Game Worlds</h3>
+                        <p>
+                            Multiplayer interactions and
+                            connected gaming experiences.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="game-showcase-card game-reveal">
+
+                    <div class="game-showcase-art game-art-four">
+                        <div class="game-art-orb">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <div class="game-art-shape"></div>
+                    </div>
+
+                    <div class="game-showcase-overlay">
+                        <h3>Interactive Learning</h3>
+                        <p>
+                            Educational games and creative
+                            digital learning activities.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="game-showcase-card game-reveal">
+
+                    <div class="game-showcase-art game-art-five">
+                        <div class="game-art-orb">
+                            <i class="fa-solid fa-earth-americas"></i>
+                        </div>
+                        <div class="game-art-shape"></div>
+                    </div>
+
+                    <div class="game-showcase-overlay">
+                        <h3>Digital Simulations</h3>
+                        <p>
+                            Realistic scenarios and
+                            interactive virtual activities.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="game-showcase-card game-reveal">
+
+                    <div class="game-showcase-art game-art-six">
+                        <div class="game-art-orb">
+                            <i class="fa-solid fa-vr-cardboard"></i>
+                        </div>
+                        <div class="game-art-shape"></div>
+                    </div>
+
+                    <div class="game-showcase-overlay">
+                        <h3>Web-Based Games</h3>
+                        <p>
+                            Accessible browser-based
+                            interactive gaming experiences.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================
+             DEVELOPMENT PROCESS
+        ================================== -->
+
+    <section class="game-workflow">
+
+        <div class="game-container">
+
+            <div class="game-section-heading game-reveal">
+
+                <span class="game-label">OUR DEVELOPMENT PROCESS</span>
+
+                <h2>
+                    From Concept to
+                    <span class="game-gradient-text">Game Launch</span>
+                </h2>
+
+                <p>
+                    A structured development approach to transform
+                    creative ideas into polished gaming experiences.
+                </p>
+
+            </div>
+
+
+            <div class="game-workflow-grid">
+
+                <div class="game-workflow-card game-reveal">
+
+                    <div class="game-workflow-icon">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+
+                    <h3>Concept &amp; Planning</h3>
+
+                    <p>
+                        Define game concepts, gameplay,
+                        objectives and project requirements.
+                    </p>
+
+                </div>
+
+
+                <div class="game-workflow-card game-reveal">
+
+                    <div class="game-workflow-icon">
+                        <i class="fa-solid fa-pen-ruler"></i>
+                    </div>
+
+                    <h3>Design &amp; Development</h3>
+
+                    <p>
+                        Create game visuals, interfaces,
+                        environments and interactive mechanics.
+                    </p>
+
+                </div>
+
+
+                <div class="game-workflow-card game-reveal">
+
+                    <div class="game-workflow-icon">
+                        <i class="fa-solid fa-bug"></i>
+                    </div>
+
+                    <h3>Testing &amp; Optimisation</h3>
+
+                    <p>
+                        Test gameplay, fix issues and
+                        improve performance across platforms.
+                    </p>
+
+                </div>
+
+
+                <div class="game-workflow-card game-reveal">
+
+                    <div class="game-workflow-icon">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+
+                    <h3>Launch &amp; Support</h3>
+
+                    <p>
+                        Prepare the game for publishing
+                        and provide ongoing support.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================
+             CALL TO ACTION
+        ================================== -->
+
+    <section class="game-cta">
+
+        <div class="game-container">
+
+            <div class="game-cta-box game-reveal">
+
+                <div class="game-cta-content">
+
+                    <span class="game-label">LET'S CREATE SOMETHING AMAZING</span>
+
+                    <h2>
+                        Ready to Build Your
+                        <span class="game-gradient-text">Next Gaming Experience?</span>
+                    </h2>
+
+                    <p>
+                        Turn your creative game ideas into interactive
+                        digital experiences with innovative game
+                        development solutions.
+                    </p>
+
+                    <a href="#game-capabilities" class="game-btn game-btn-primary">
+                        Start Your Game Project
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    </div>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const revealElements = document.querySelectorAll(".game-reveal");
+
+            if ("IntersectionObserver" in window) {
+
+                const observer = new IntersectionObserver((entries) => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add("game-visible");
+
+                            observer.unobserve(entry.target);
+
+                        }
+
+                    });
+
+                }, {
+                    threshold: 0.12
+                });
+
+                revealElements.forEach(element => {
+                    observer.observe(element);
+                });
+
+            } else {
+
+                revealElements.forEach(element => {
+                    element.classList.add("game-visible");
+                });
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

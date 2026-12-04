@@ -1,0 +1,1563 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate & Energy Management</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =====================================
+           GLOBAL VARIABLES & RESET
+        ===================================== */
+
+        :root {
+            --primary-red: #f41007;
+            --primary-red-glow: rgba(244, 16, 7, 0.6);
+            --bg-dark: #050505;
+            --bg-panel: rgba(20, 20, 20, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-light: #ffffff;
+            --text-muted: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            width: 100%;
+            max-width: 100%;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            position: relative;
+
+            background-image:
+                radial-gradient(circle at 80% 20%, rgba(244, 16, 7, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 20% 80%, rgba(244, 16, 7, 0.1) 0%, transparent 40%);
+
+            background-attachment: fixed;
+        }
+
+        /* =====================================
+           UTILITIES
+        ===================================== */
+
+        .glow-text {
+            text-shadow: 0 0 20px var(--primary-red-glow);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .glass-panel {
+            background: var(--bg-panel);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+        }
+
+        /* =====================================
+           HERO SECTION
+        ===================================== */
+
+        .hero {
+            width: 100%;
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding: 40px 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-left {
+            flex: 1;
+            max-width: 500px;
+            min-width: 0;
+        }
+
+        .hero-title {
+            font-size: 50px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero-title span {
+            color: var(--primary-red);
+            display: block;
+        }
+
+        .hero-desc {
+            padding: 20px;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+        }
+
+        .hero-right {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 0;
+        }
+
+        .hero-img {
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.1));
+        }
+
+        /* =====================================
+           FEATURES SECTION
+        ===================================== */
+
+        .features-section {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+
+            background:
+                radial-gradient(ellipse at center, rgb(255 25 7 / 35%), #cc060600 65%);
+        }
+
+        .features-heading {
+            text-align: center;
+            max-width: 750px;
+            width: 100%;
+            margin: 0 auto 45px;
+        }
+
+        .features-eyebrow {
+            display: inline-block;
+            color: var(--primary-red);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .features-heading h2 {
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .features-heading h2 span {
+            color: var(--primary-red);
+        }
+
+        .features-heading p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* =====================================
+           FEATURE CARDS
+        ===================================== */
+
+        .feature-cards {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            align-items: stretch;
+        }
+
+        .feature-cards .sl-container {
+            position: relative;
+            width: 100%;
+            min-width: 0;
+            height: 280px;
+            overflow: hidden;
+            border-radius: 18px;
+            cursor: pointer;
+            background: #111;
+        }
+
+        .feature-cards .sl-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        /* BOTTOM HEADING PILL */
+
+        .feature-cards .sl-title {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+
+            width: max-content;
+            max-width: 90%;
+
+            padding: 11px 25px;
+            border-radius: 50px;
+
+            background: var(--primary-red);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+
+            transition: all 0.4s ease;
+        }
+
+        .feature-cards .sl-title h4 {
+            color: #fff;
+            font-size: 16px;
+            margin: 0;
+            white-space: nowrap;
+            font-weight: 700;
+        }
+
+        /* HOVER OVERLAY */
+
+        .feature-cards .sl-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            padding: 25px;
+
+            background: linear-gradient(to top,
+                    #f41007 0%,
+                    #f410079e 45%,
+                    #f4100700 100%);
+
+            color: #fff;
+            opacity: 0;
+
+            transition: opacity 0.4s ease;
+        }
+
+        .feature-cards .sl-overlay h4 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 12px;
+
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+        }
+
+        .feature-cards .sl-overlay p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #fff;
+            margin: 0;
+
+            transform: translateY(20px);
+            transition: transform 0.4s ease 0.1s;
+        }
+
+        /* HOVER ANIMATIONS */
+
+        .feature-cards .sl-container:hover img {
+            transform: scale(1.08);
+        }
+
+        .feature-cards .sl-container:hover .sl-title {
+            opacity: 0;
+            transform: translate(-50%, 20px);
+        }
+
+        .feature-cards .sl-container:hover .sl-overlay {
+            opacity: 1;
+        }
+
+        .feature-cards .sl-container:hover .sl-overlay h4,
+        .feature-cards .sl-container:hover .sl-overlay p {
+            transform: translateY(0);
+        }
+
+        /* =====================================
+           SCROLL REVEAL ANIMATIONS
+        ===================================== */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(45px);
+
+            transition:
+                opacity 0.9s ease,
+                transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+
+            will-change: opacity, transform;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-60px);
+
+            transition:
+                opacity 1s ease,
+                transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-left.is-visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(60px);
+
+            transition:
+                opacity 1s ease,
+                transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-right.is-visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* STAGGER EFFECT */
+
+        .feature-cards .sl-container:nth-child(1) {
+            transition-delay: 0.1s;
+        }
+
+        .feature-cards .sl-container:nth-child(2) {
+            transition-delay: 0.25s;
+        }
+
+        .feature-cards .sl-container:nth-child(3) {
+            transition-delay: 0.4s;
+        }
+
+        .features-eyebrow {
+            transition-delay: 0.1s;
+        }
+
+        .features-heading h2 {
+            transition-delay: 0.2s;
+        }
+
+        .features-heading p {
+            transition-delay: 0.3s;
+        }
+
+        /* =====================================
+           SMART THERMOSTAT INTRO SECTION
+        ===================================== */
+
+        .thermostat-intro {
+            width: 100%;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .thermostat-intro::before {
+            content: "";
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: var(--primary-red);
+            filter: blur(200px);
+            opacity: 0.1;
+            top: 50%;
+            right: -200px;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        .thermo-intro-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 50px;
+            align-items: center;
+
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+
+            position: relative;
+            z-index: 1;
+        }
+
+        .thermo-intro-text {
+            min-width: 0;
+        }
+
+        .thermo-intro-text h2 {
+            max-width: 600px;
+            font-size: clamp(30px, 3vw, 42px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .thermo-intro-text h2 span {
+            color: var(--primary-red);
+        }
+
+        .thermo-intro-text p {
+            max-width: 620px;
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .thermo-feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+        }
+
+        .thermo-feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            font-size: 13px;
+            color: #ddd;
+            line-height: 1.6;
+        }
+
+        .thermo-feature-list li i {
+            color: var(--primary-red);
+            font-size: 18px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .thermo-intro-image {
+            position: relative;
+            width: 100%;
+            min-width: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .thermo-intro-image img {
+            display: block;
+            width: 100%;
+            max-width: 500px;
+            max-height: 480px;
+            height: auto;
+            object-fit: contain;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));
+            border-radius: 30px;
+        }
+
+        .thermo-glow-circle {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(244, 16, 7, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .selector-title {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            color: var(--text-muted);
+        }
+
+        .selector-options {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .option {
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .option.active {
+            color: var(--primary-red);
+            position: relative;
+        }
+
+        .option.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-red);
+            box-shadow: 0 0 10px var(--primary-red);
+        }
+
+        .details-right {
+            flex: 1;
+            position: relative;
+            height: 200px;
+        }
+
+        /* =====================================
+           THERMO DASHBOARD SECTION
+        ===================================== */
+
+        .thermo-section {
+            width: 100%;
+            color: #fff;
+            padding: 70px 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .thermo-section::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: #f41007;
+            filter: blur(180px);
+            opacity: .12;
+            top: 10%;
+            left: -250px;
+            pointer-events: none;
+        }
+
+        .thermo-wrapper {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .thermo-heading {
+            text-align: center;
+            max-width: 750px;
+            width: 100%;
+            margin: 0 auto 50px;
+        }
+
+        .thermo-eyebrow {
+            color: #f41007;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 18px;
+            display: inline-block;
+        }
+
+        .thermo-heading h2 {
+            font-size: clamp(30px, 4vw, 46px);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .thermo-heading h2 span {
+            color: #f41007;
+        }
+
+        .thermo-heading p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .thermo-dashboard {
+            width: 100%;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 25px;
+            align-items: stretch;
+        }
+
+        .thermo-card {
+            width: 100%;
+            min-width: 0;
+            background: linear-gradient(116deg, #e20b0b, #000000);
+            border: 1px solid #292929;
+            border-radius: 22px;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            transition: .35s ease;
+        }
+
+        .thermo-card:hover {
+            border-color: rgba(244, 16, 7, .6);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(244, 16, 7, .08);
+        }
+
+        /* ENERGY CARD */
+
+        .energy-card {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            gap: 30px;
+            align-items: center;
+        }
+
+        .energy-info,
+        .energy-bars {
+            min-width: 0;
+            width: 100%;
+        }
+
+        .energy-info h3 {
+            font-size: 22px;
+            margin-bottom: 13px;
+        }
+
+        .energy-info h3 span {
+            color: #fff;
+            text-decoration: underline;
+            text-decoration-color: #f41007;
+            text-underline-offset: 5px;
+        }
+
+        .energy-info p {
+            color: #ddd;
+            font-size: 12px;
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .energy-stats {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .energy-stat {
+            min-width: 0;
+            background: #000;
+            padding: 18px;
+            border-radius: 13px;
+            border: 1px solid #303030;
+        }
+
+        .energy-stat i {
+            color: #f41007;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .energy-stat h4 {
+            font-size: 23px;
+            margin-bottom: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .energy-stat p {
+            font-size: 10px;
+            color: #999;
+            margin-bottom: 0;
+        }
+
+        .energy-bars {
+            background: #111;
+            border: 1px solid #292929;
+            padding: 25px;
+            border-radius: 16px;
+        }
+
+        .energy-bars h4 {
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .bar-item {
+            margin-bottom: 20px;
+        }
+
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #aaa;
+            margin-bottom: 9px;
+        }
+
+        .bar-track {
+            height: 8px;
+            border-radius: 20px;
+            background: #303030;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #a20a05, #f41007);
+        }
+
+        .energy-note {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 25px;
+            color: #aaa;
+            font-size: 10px;
+        }
+
+        .energy-note i {
+            color: #f41007;
+        }
+
+        /* BENEFITS */
+
+        .thermo-bottom {
+            width: 100%;
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .thermo-feature {
+            width: 100%;
+            min-width: 0;
+            padding: 25px;
+            background: #111;
+            border: 1px solid #292929;
+            border-radius: 16px;
+            transition: .3s;
+        }
+
+        .thermo-feature:hover {
+            border-color: #f41007;
+            transform: translateY(-5px);
+        }
+
+        .thermo-feature i {
+            font-size: 23px;
+            color: #f41007;
+            margin-bottom: 18px;
+        }
+
+        .thermo-feature h4 {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .thermo-feature p {
+            color: #999;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        /* =====================================
+           TABLET RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 900px) {
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+                margin-top: 20px;
+                padding: 30px 20px;
+            }
+
+            .hero-left {
+                max-width: 100%;
+            }
+
+            .hero-title {
+                font-size: 3.5rem;
+            }
+
+            .hero-right {
+                width: 100%;
+            }
+
+            .hero-img {
+                max-width: 85%;
+            }
+
+            .feature-cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .thermo-intro-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 35px;
+            }
+
+            .thermo-intro-text h2,
+            .thermo-intro-text p {
+                max-width: 100%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .thermo-intro-text p {
+                text-align: left;
+            }
+
+            .thermo-feature-list {
+                max-width: 600px;
+                margin: 0 auto;
+                text-align: left;
+            }
+
+            .thermo-feature-list li {
+                justify-content: flex-start;
+            }
+
+            .thermo-intro-image img {
+                max-width: 420px;
+            }
+
+            .energy-card {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .thermo-bottom {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* =====================================
+           MOBILE RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 600px) {
+
+            .hero {
+                padding: 25px 15px;
+                margin-top: 15px;
+                gap: 25px;
+            }
+
+            .hero-left,
+            .hero-right {
+                width: 100%;
+            }
+
+            .hero-title {
+                font-size: 34px;
+                line-height: 1.2;
+            }
+
+            .hero-desc {
+                font-size: 13px;
+                padding: 16px;
+                line-height: 1.8;
+                text-align: left;
+            }
+
+            .hero-img {
+                max-width: 100%;
+            }
+
+            .features-section {
+                padding: 35px 15px;
+            }
+
+            .features-heading {
+                margin-bottom: 30px;
+            }
+
+            .features-heading h2 {
+                font-size: 25px;
+            }
+
+            .features-heading p {
+                font-size: 13px;
+            }
+
+            .features-eyebrow {
+                font-size: 10px;
+                letter-spacing: 2px;
+            }
+
+            .feature-cards {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .feature-cards .sl-container {
+                height: 260px;
+            }
+
+            .feature-cards .sl-overlay {
+                padding: 22px;
+            }
+
+            .feature-cards .sl-overlay h4 {
+                font-size: 19px;
+            }
+
+            .feature-cards .sl-overlay p {
+                font-size: 13px;
+            }
+
+            .thermostat-intro {
+                padding: 55px 15px;
+            }
+
+            .thermo-intro-grid {
+                gap: 30px;
+            }
+
+            .thermo-intro-text h2 {
+                font-size: 29px;
+            }
+
+            .thermo-intro-text p {
+                font-size: 13px;
+                line-height: 1.8;
+            }
+
+            .thermo-feature-list {
+                gap: 18px;
+            }
+
+            .thermo-feature-list li {
+                font-size: 12px;
+            }
+
+            .thermo-intro-image img {
+                width: 100%;
+                max-width: 350px;
+            }
+
+            .thermo-glow-circle {
+                width: 250px;
+                height: 250px;
+            }
+
+            .thermo-section {
+                padding: 55px 15px;
+            }
+
+            .thermo-heading {
+                margin-bottom: 35px;
+            }
+
+            .thermo-heading h2 {
+                font-size: 28px;
+            }
+
+            .thermo-heading p {
+                font-size: 12px;
+            }
+
+            .thermo-card {
+                padding: 20px 17px;
+            }
+
+            .energy-card {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 22px;
+            }
+
+            .energy-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .energy-stat {
+                padding: 13px;
+            }
+
+            .energy-stat h4 {
+                font-size: 18px;
+            }
+
+            .energy-bars {
+                padding: 17px;
+            }
+
+            .thermo-bottom {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .thermo-feature {
+                padding: 20px;
+            }
+        }
+
+        /* =====================================
+           TOUCH DEVICE SUPPORT
+        ===================================== */
+
+        @media (hover: none) {
+
+            .feature-cards .sl-title {
+                display: none;
+            }
+
+            .feature-cards .sl-overlay {
+                opacity: 1;
+                justify-content: flex-end;
+                background: linear-gradient(to top,
+                        rgba(0, 0, 0, 0.95) 0%,
+                        rgba(244, 16, 7, 0.45) 55%,
+                        transparent 100%);
+            }
+
+            .feature-cards .sl-overlay h4,
+            .feature-cards .sl-overlay p {
+                transform: none;
+            }
+
+            .feature-cards .sl-container img {
+                transform: none;
+            }
+        }
+
+        /* =====================================
+           ACCESSIBILITY
+        ===================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            .reveal,
+            .reveal-left,
+            .reveal-right {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            .feature-cards .sl-container img,
+            .feature-cards .sl-overlay,
+            .feature-cards .sl-title {
+                transition: none;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =====================================
+         HERO SECTION
+    ===================================== -->
+
+    <section class="hero">
+
+        <div class="hero-left">
+
+            <h1 class="hero-title reveal-left">
+                Climate <span>& Energy</span> Management
+            </h1>
+
+            <div class="glass-panel hero-desc reveal">
+                Take total control of your environment. Features include
+                smart thermostat and air-conditioning control (subject to
+                equipment compatibility), temperature and humidity sensors
+                with automated routines, smart plugs for appliance control,
+                and real-time energy monitoring with configurable alerts.
+            </div>
+
+        </div>
+
+        <div class="hero-right reveal-right">
+
+            <div class="glowing-platform"></div>
+
+            <img src="https://cdn.phototourl.com/anon/2026-11-30-8adeea74-6f67-4510-aa9d-865613713866.jpg"
+                 alt="Smart Air Conditioner"
+                 class="hero-img">
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         FEATURES SECTION
+    ===================================== -->
+
+    <section class="features-section">
+
+        <div class="features-heading">
+
+            <span class="features-eyebrow reveal">
+                SMART HOME TECHNOLOGY
+            </span>
+
+            <h2 class="reveal">
+                Intelligent Climate
+                <span>& Energy Solutions</span>
+            </h2>
+
+            <p class="reveal">
+                Experience smarter comfort, effortless appliance control
+                and better energy management with connected technology.
+            </p>
+
+        </div>
+
+
+        <div class="feature-cards">
+
+            <!-- CARD 1 -->
+
+            <div class="sl-container reveal">
+
+                <img src="https://cdn.phototourl.com/anon/2026-11-30-268c2055-bf2d-4e41-ac4a-0c05f7c56380.jpg"
+                     alt="Temperature and Humidity Sensors">
+
+                <div class="sl-title">
+                    <h4>Temp & Humidity</h4>
+                </div>
+
+                <div class="sl-overlay">
+
+                    <h4>Temp & Humidity</h4>
+
+                    <p>
+                        Monitors indoor temperature and humidity levels
+                        in real time. Automatically adjusts connected
+                        devices to maintain a comfortable environment.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARD 2 -->
+
+            <div class="sl-container reveal">
+
+                <img src="https://cdn.phototourl.com/anon/2026-11-30-7db4c814-814e-4dc3-b3f4-52cedcfb3d38.jpg"
+                     alt="Smart Plugs">
+
+                <div class="sl-title">
+                    <h4>Smart Plugs</h4>
+                </div>
+
+                <div class="sl-overlay">
+
+                    <h4>Smart Plugs</h4>
+
+                    <p>
+                        Control connected appliances remotely using
+                        smart plugs. Schedule operations and automate
+                        your everyday electrical devices.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARD 3 -->
+
+            <div class="sl-container reveal">
+
+                <img src="https://cdn.phototourl.com/anon/2026-11-30-5a215fee-cdac-424f-a7d2-27e41622c1a5.webp"
+                     alt="Energy Monitor">
+
+                <div class="sl-title">
+                    <h4>Energy Monitor</h4>
+                </div>
+
+                <div class="sl-overlay">
+
+                    <h4>Energy Monitor</h4>
+
+                    <p>
+                        Monitor your home's electricity consumption
+                        in real time. Get detailed usage insights and
+                        alerts to manage energy efficiently.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         SMART THERMOSTAT INTRO SECTION
+    ===================================== -->
+
+    <section class="thermostat-intro">
+
+        <div class="thermo-intro-grid">
+
+            <!-- TEXT -->
+
+            <div class="thermo-intro-text reveal-left">
+
+                <span class="features-eyebrow">
+                    SMART THERMOSTAT USAGE
+                </span>
+
+                <h2>
+                    Precision Control at
+                    <span>Your Fingertips</span>
+                </h2>
+
+                <p>
+                    A smart thermostat is the brain of your climate system.
+                    It learns your daily schedule and temperature preferences,
+                    automatically adjusting heating and cooling to keep you
+                    comfortable while minimizing energy waste. Whether you're
+                    home or away, you have complete visibility and control
+                    from your smartphone.
+                </p>
+
+                <ul class="thermo-feature-list">
+
+                    <li>
+                        <i class="fa-solid fa-mobile-screen"></i>
+                        <span>
+                            <strong>Remote Access:</strong>
+                            Change the temperature from anywhere using your phone.
+                        </span>
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-brain"></i>
+                        <span>
+                            <strong>Learning Algorithms:</strong>
+                            The system adapts to your routine over time.
+                        </span>
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>
+                            <strong>Geofencing:</strong>
+                            Automatically adjusts when you leave or return home.
+                        </span>
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>
+                            <strong>Energy Reports:</strong>
+                            See how much energy you are using and track changes over time.
+                        </span>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- IMAGE -->
+
+            <div class="thermo-intro-image reveal-right">
+
+                <div class="thermo-glow-circle"></div>
+
+                <img src="https://cdn.phototourl.com/anon/2026-11-30-0bae6682-a51e-4d54-8ed1-b445c784c7ba.jpg"
+                     alt="Smart Thermostat App Control">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         THERMO DASHBOARD SECTION
+    ===================================== -->
+
+    <section class="thermo-section">
+
+        <div class="thermo-wrapper">
+
+            <!-- HEADING -->
+
+            <div class="thermo-heading reveal">
+
+                <span class="thermo-eyebrow">
+                    SMART CLIMATE CONTROL
+                </span>
+
+                <h2>
+                    Take Control of Your
+                    <span>Comfort</span>
+                </h2>
+
+                <p>
+                    Experience intelligent temperature management with smart
+                    thermostat technology. Adjust your home's climate, create
+                    schedules and manage energy usage from one place.
+                </p>
+
+            </div>
+
+
+            <div class="thermo-dashboard">
+
+                <!-- ENERGY INSIGHTS -->
+
+                <div class="thermo-card energy-card reveal">
+
+                    <div class="energy-info">
+
+                        <h3>
+                            Understand Your
+                            <span>Energy Usage</span>
+                        </h3>
+
+                        <p>
+                            Track your thermostat's energy consumption,
+                            understand usage patterns and make informed
+                            adjustments to improve efficiency and comfort.
+                        </p>
+
+                        <div class="energy-stats">
+
+                            <div class="energy-stat">
+
+                                <i class="fa-solid fa-bolt"></i>
+
+                                <h4>12.8 kWh</h4>
+
+                                <p>Sample Daily Usage</p>
+
+                            </div>
+
+                            <div class="energy-stat">
+
+                                <i class="fa-solid fa-chart-line"></i>
+
+                                <h4>8.5%</h4>
+
+                                <p>Sample Usage Change</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ENERGY CHART -->
+
+                    <div class="energy-bars">
+
+                        <h4>Sample Energy Breakdown</h4>
+
+                        <div class="bar-item">
+
+                            <div class="bar-label">
+                                <span>Morning</span>
+                                <span>65%</span>
+                            </div>
+
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:65%;"></div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="bar-item">
+
+                            <div class="bar-label">
+                                <span>Afternoon</span>
+                                <span>85%</span>
+                            </div>
+
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:85%;"></div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="bar-item">
+
+                            <div class="bar-label">
+                                <span>Night</span>
+                                <span>40%</span>
+                            </div>
+
+                            <div class="bar-track">
+                                <div class="bar-fill" style="width:40%;"></div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="energy-note">
+
+                            <i class="fa-solid fa-circle-info"></i>
+
+                            <span>
+                                Illustrative dashboard data, not live energy readings.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BENEFITS -->
+
+            <div class="thermo-bottom">
+
+                <div class="thermo-feature reveal">
+
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+
+                    <h4>Remote Temperature Control</h4>
+
+                    <p>
+                        Adjust your home's temperature from anywhere using
+                        a connected smartphone or smart home application.
+                    </p>
+
+                </div>
+
+
+                <div class="thermo-feature reveal">
+
+                    <i class="fa-solid fa-calendar-check"></i>
+
+                    <h4>Automated Scheduling</h4>
+
+                    <p>
+                        Set temperature preferences for different times
+                        of the day and enjoy effortless climate management.
+                    </p>
+
+                </div>
+
+
+                <div class="thermo-feature reveal">
+
+                    <i class="fa-solid fa-leaf"></i>
+
+                    <h4>Smarter Energy Management</h4>
+
+                    <p>
+                        Monitor usage patterns and adjust temperature
+                        settings to support more efficient energy consumption.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         SCROLL REVEAL JAVASCRIPT
+    ===================================== -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const revealElements = document.querySelectorAll(
+                ".reveal, .reveal-left, .reveal-right"
+            );
+
+            const observer = new IntersectionObserver(
+
+                (entries) => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add("is-visible");
+
+                        } else {
+
+                            entry.target.classList.remove("is-visible");
+
+                        }
+
+                    });
+
+                },
+
+                {
+                    threshold: 0.15,
+                    rootMargin: "0px 0px -40px 0px"
+                }
+
+            );
+
+            revealElements.forEach(element => {
+                observer.observe(element);
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

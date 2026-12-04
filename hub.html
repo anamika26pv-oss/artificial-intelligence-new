@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workflow Automation & Integration</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --red: #f41007;
+            --white: #fff;
+            --grey: #aaa;
+            --black: #000;
+            --dark: #0b0b0b;
+            --card: #111;
+            --border: rgba(255, 255, 255, 0.09);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            background: var(--black);
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .hub-page {
+            position: relative;
+            isolation: isolate;
+            width: 100%;
+            overflow: hidden;
+            background: var(--black);
+        }
+
+        .hub-section-label {
+            color: var(--red);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        /* =====================================
+           HERO BANNER
+        ===================================== */
+
+        .hub-banner {
+            position: relative;
+            width: 100%;
+            min-height: 500px;
+            height: 39.6vw;
+            max-height: 713px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .hub-banner-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .hub-banner-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+        }
+
+        .hub-banner-content {
+            position: relative;
+            z-index: 2;
+            width: 70%;
+            max-width: 650px;
+            padding: 60px 0 60px 7%;
+        }
+
+        .hub-banner-eyebrow {
+            color: var(--red);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .hub-banner-content h1 {
+            font-size: 40px;
+            line-height: 1.08;
+            font-weight: 700;
+            letter-spacing: -2px;
+            margin-bottom: 22px;
+        }
+
+        .hub-banner-content h1 span {
+            display: block;
+            color: var(--red);
+        }
+
+        .hub-banner-description {
+            color: #c5c1cd;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+
+.hub-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+        opacity .8s ease,
+        transform .8s cubic-bezier(.22, 1, .36, 1) !important;
+}
+
+/* Visible state */
+.hub-reveal.hub-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger delays */
+.hub-reveal.hub-delay-1 {
+    transition-delay: .1s !important;
+}
+
+.hub-reveal.hub-delay-2 {
+    transition-delay: .2s !important;
+}
+
+.hub-reveal.hub-delay-3 {
+    transition-delay: .3s !important;
+}
+
+.hub-reveal.hub-delay-4 {
+    transition-delay: .4s !important;
+}
+
+.hub-reveal.hub-delay-5 {
+    transition-delay: .5s !important;
+}
+
+/* Disable animation when reduced motion is preferred */
+@media (prefers-reduced-motion: reduce) {
+    .hub-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none !important;
+    }
+}
+
+        /* =====================================
+           WORKFLOW OVERVIEW
+        ===================================== */
+
+        .hub-overview {
+            padding: 35px 7%;
+            text-align: center;
+            background: #000;
+        }
+
+        .hub-overview-inner {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .hub-overview h2,
+        .hub-solutions h2,
+        .hub-integration h2,
+        .hub-process h2,
+        .hub-faq h2 {
+            font-size: 36px;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            margin-bottom: 18px;
+        }
+
+        .hub-overview h2 span,
+        .hub-solutions h2 span,
+        .hub-integration h2 span,
+        .hub-process h2 span,
+        .hub-faq h2 span {
+            color: var(--red);
+        }
+
+        .hub-overview-text {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 760px;
+            margin: auto;
+        }
+
+        /* =====================================
+           SOLUTIONS
+        ===================================== */
+
+        .hub-solutions {
+            position: relative;
+            padding: 35px 7% 35px;
+            background: #080808;
+        }
+
+        .hub-section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .hub-section-heading p:not(.hub-section-label) {
+            color: #999;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .hub-solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .hub-solution-card {
+               position: relative;
+    padding: 32px 25px;
+    background: linear-gradient(145deg, #000000, #000000);
+    border: 1px solid rgb(255 79 79 / 40%);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .4s ease;
+        }
+
+        .hub-solution-card::before {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            right: -65px;
+            top: -65px;
+            border-radius: 50%;
+            background: rgb(244 16 7);
+    filter: blur(38px);
+            transition: .4s ease;
+        }
+
+        .hub-solution-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--red);
+            box-shadow: 0 12px 35px rgba(244, 16, 7, .12);
+        }
+
+        .hub-solution-card:hover::before {
+            transform: scale(1.7);
+        }
+
+
+        .hub-card-icon {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--red);
+            background: rgba(244, 16, 7, .12);
+            border: 1px solid rgba(244, 16, 7, .25);
+            border-radius: 12px;
+            font-size: 23px;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .hub-solution-card h3 {
+            font-size: 17px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .hub-solution-card p {
+            font-size: 13px;
+            color: #999;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        /* =====================================
+           INTEGRATION SECTION
+        ===================================== */
+
+        .hub-integration {
+            padding: 35px 7%;
+            background: #030303;
+        }
+
+        .hub-integration-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap:35px;
+        }
+
+        .hub-integration-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 18px;
+            border: 1px solid rgba(244, 16, 7, .25);
+            background: #090909;
+        }
+
+        .hub-integration-image img {
+            width: 100%;
+            height: 460px;
+            object-fit: cover;
+        }
+
+        .hub-integration-content h2 {
+            margin-bottom: 18px;
+        }
+
+        .hub-integration-content>p {
+            color: #999;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        /* Integration dropdown */
+
+        .hub-dropdown {
+            border-bottom: 1px solid rgb(255 20 20 / 30%);
+        }
+
+        .hub-dropdown summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 15px 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            color: #f41007;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .hub-dropdown summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .hub-dropdown summary i {
+            color: var(--red);
+            transition: transform .3s ease;
+        }
+
+        .hub-dropdown[open] summary i {
+            transform: rotate(180deg);
+        }
+
+        .hub-dropdown-content {
+            padding: 0 30px 10px 4px;
+            color: #999;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* =====================================
+           HOW IT WORKS
+        ===================================== */
+
+        .hub-process {
+            padding: 35px 7%;
+            background: #000;
+        }
+
+        .hub-process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .hub-process-card {
+            text-align: center;
+            padding: 30px 18px;
+            background: #111;
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 14px;
+            transition: .35s ease;
+        }
+
+        .hub-process-card:hover {
+            border-color: var(--red);
+            transform: translateY(-6px);
+        }
+
+        .hub-process-number {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: rgba(244, 16, 7, .15);
+            border: 1px solid rgba(244, 16, 7, .4);
+            color: var(--red);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .hub-process-card h3 {
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .hub-process-card p {
+            font-size: 12px;
+            color: #999;
+            line-height: 1.8;
+        }
+
+        /* =====================================
+           FAQ SECTION
+        ===================================== */
+
+        .hub-faq {
+            padding: 85px 7%;
+            background: #030303;
+        }
+
+        .hub-faq-inner {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .hub-faq .hub-section-heading {
+            margin-bottom: 35px;
+        }
+
+        .hub-faq-item {
+            background: #111;
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            padding: 0 20px;
+            transition: .3s ease;
+        }
+
+        .hub-faq-item[open] {
+            border-color: rgba(244, 16, 7, .6);
+        }
+
+        .hub-faq-item summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 0;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .hub-faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .hub-faq-item summary i {
+            color: var(--red);
+            transition: .3s ease;
+            flex-shrink: 0;
+        }
+
+        .hub-faq-item[open] summary i {
+            transform: rotate(180deg);
+        }
+
+        .hub-faq-item p {
+            color: #999;
+            font-size: 13px;
+            line-height: 1.8;
+            padding: 0 25px 20px 0;
+        }
+
+        /* =====================================
+           CALL TO ACTION
+        ===================================== */
+
+        .hub-cta {
+            padding: 30px 7% 90px;
+            background: #030303;
+        }
+
+        .hub-cta-inner {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+            padding: 50px;
+            border-radius: 18px;
+            border: 1px solid rgba(244, 16, 7, .6);
+            background: radial-gradient(ellipse at 90% 50%, rgb(244 16 7 / 56%), transparent 45%), linear-gradient(120deg, #151515, #050505);
+        }
+
+        .hub-cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hub-cta h2 {
+            font-size: 30px;
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        .hub-cta h2 span {
+            color: var(--red);
+        }
+
+        .hub-cta p {
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .hub-cta-button {
+            position: relative;
+            z-index: 1;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 15px 27px;
+            color: white;
+            background: var(--red);
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .3s ease;
+        }
+
+        .hub-cta-button:hover {
+            background: #d00d06;
+            transform: translateY(-3px);
+        }
+
+        /* =====================================
+           RESPONSIVE - 1024px
+        ===================================== */
+
+        @media (max-width: 1024px) {
+
+            .hub-banner-content {
+                width: 75%;
+            }
+
+            .hub-banner-content h1 {
+                font-size: 36px;
+            }
+
+            .hub-solutions,
+            .hub-integration,
+            .hub-process,
+            .hub-faq {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .hub-solutions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hub-integration-grid {
+                gap: 35px;
+            }
+
+            .hub-integration-image img {
+                height: 400px;
+            }
+
+            .hub-process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* =====================================
+           RESPONSIVE - 768px
+        ===================================== */
+
+        @media (max-width: 768px) {
+
+            .hub-banner {
+                width: 100%;
+                height: 150vw;
+                min-height: 560px;
+                max-height: none;
+                align-items: flex-start;
+            }
+
+            .hub-banner-bg img {
+                object-fit: contain;
+                object-position: center top;
+            }
+
+            .hub-banner-content {
+                width: 100%;
+                max-width: 100%;
+                padding: 45px 6% 35px;
+            }
+
+            .hub-banner-eyebrow {
+                font-size: 10px;
+                letter-spacing: 2px;
+            }
+
+            .hub-banner-content h1 {
+                font-size: 34px;
+                line-height: 1.15;
+                letter-spacing: -1px;
+            }
+
+            .hub-banner-description {
+                font-size: 13px;
+            }
+
+            .hub-overview {
+                padding: 65px 6%;
+            }
+
+            .hub-overview h2,
+            .hub-solutions h2,
+            .hub-integration h2,
+            .hub-process h2,
+            .hub-faq h2 {
+                font-size: 29px;
+            }
+
+            .hub-solutions {
+                padding: 65px 6%;
+            }
+
+            .hub-solutions-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .hub-solution-card {
+                padding: 25px 18px;
+            }
+
+            .hub-integration {
+                padding: 65px 6%;
+            }
+
+            .hub-integration-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .hub-integration-image img {
+                height: 390px;
+            }
+
+            .hub-process {
+                padding: 65px 6%;
+            }
+
+            .hub-faq {
+                padding: 65px 6%;
+            }
+
+            .hub-cta {
+                padding: 20px 6% 65px;
+            }
+
+            .hub-cta-inner {
+                padding: 35px;
+            }
+
+            .hub-cta h2 {
+                font-size: 25px;
+            }
+        }
+
+        /* =====================================
+           RESPONSIVE - 480px
+        ===================================== */
+
+        @media (max-width: 480px) {
+
+            .hub-banner {
+                height: 150vw;
+                min-height: 520px;
+            }
+
+            .hub-banner-content {
+                padding: 65px 6% 30px;
+            }
+
+            .hub-banner-eyebrow {
+                font-size: 9px;
+                letter-spacing: 1.8px;
+                margin-bottom: 12px;
+            }
+
+            .hub-banner-content h1 {
+                font-size: 28px;
+                line-height: 1.15;
+                letter-spacing: -1px;
+                margin-bottom: 16px;
+            }
+
+            .hub-banner-description {
+                font-size: 12px;
+                line-height: 1.7;
+            }
+
+            .hub-overview {
+                padding: 50px 6%;
+            }
+
+            .hub-overview h2,
+            .hub-solutions h2,
+            .hub-integration h2,
+            .hub-process h2,
+            .hub-faq h2 {
+                font-size: 25px;
+                letter-spacing: -.7px;
+            }
+
+            .hub-overview-text,
+            .hub-section-heading p:not(.hub-section-label) {
+                font-size: 12px;
+            }
+
+            .hub-section-label {
+                font-size: 9px;
+                letter-spacing: 2px;
+                margin-bottom: 12px;
+            }
+
+            .hub-solutions {
+                padding: 50px 5%;
+            }
+
+            .hub-section-heading {
+                margin-bottom: 30px;
+            }
+
+            .hub-solutions-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .hub-solution-card {
+                padding: 25px 22px;
+            }
+
+            .hub-solution-card h3 {
+                font-size: 16px;
+            }
+
+            .hub-solution-card p {
+                font-size: 12px;
+            }
+
+            .hub-integration {
+                padding: 50px 6%;
+            }
+
+            .hub-integration-image img {
+                height: 290px;
+            }
+
+            .hub-integration-content>p {
+                font-size: 12px;
+            }
+
+            .hub-dropdown summary {
+                font-size: 12px;
+                padding: 17px 3px;
+            }
+
+            .hub-dropdown-content {
+                font-size: 12px;
+            }
+
+            .hub-process {
+                padding: 50px 5%;
+            }
+
+            .hub-process-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .hub-process-card {
+                padding: 24px 12px;
+            }
+
+            .hub-process-card h3 {
+                font-size: 13px;
+            }
+
+            .hub-process-card p {
+                font-size: 11px;
+            }
+
+            .hub-faq {
+                padding: 50px 5%;
+            }
+
+            .hub-faq-item {
+                padding: 0 14px;
+            }
+
+            .hub-faq-item summary {
+                font-size: 12px;
+                padding: 17px 0;
+            }
+
+            .hub-faq-item p {
+                font-size: 11px;
+            }
+
+            .hub-cta {
+                padding: 15px 5% 50px;
+            }
+
+            .hub-cta-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 28px 22px;
+                gap: 22px;
+            }
+
+            .hub-cta h2 {
+                font-size: 23px;
+            }
+
+            .hub-cta p {
+                font-size: 12px;
+            }
+
+            .hub-cta-button {
+                padding: 13px 23px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hub-page">
+
+        <!-- =====================================
+             HERO BANNER
+        ====================================== -->
+
+        <section class="hub-banner">
+
+            <picture class="hub-banner-bg hub-reveal">
+                <source media="(max-width: 768px)" srcset="https://cdn.phototourl.com/anon/2026-12-03-b9b16e8e-516f-40e9-b9fa-788e8e0c2698.png">
+
+                <img src="https://cdn.phototourl.com/anon/2026-12-03-c9f8b0a3-345a-4047-93c9-749eb1711c03.png" alt="Workflow Automation and Integration">
+            </picture>
+
+            <div class="hub-banner-content hub-reveal hub-reveal">
+
+                <p class="hub-banner-eyebrow">
+                    WORKFLOW AUTOMATION & INTEGRATION
+                </p>
+
+                <h1>
+                    Simplify Workflows
+                    <span>Connect Everything</span>
+                </h1>
+
+                <p class="hub-banner-description hub-reveal">
+                    Streamline business operations with intelligent
+                    workflow automation, seamless system integrations
+                    and centralised processes that improve productivity,
+                    accuracy and efficiency.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             WORKFLOW OVERVIEW
+        ====================================== -->
+
+        <section class="hub-overview hub-reveal">
+
+            <div class="hub-overview-inner hub-reveal">
+
+                <p class="hub-section-label hub-reveal">
+                    WORK SMARTER
+                </p>
+
+                <h2>
+                    Transform Your Business With
+                    <span>Intelligent Automation</span>
+                </h2>
+
+                <p class="hub-overview-text hub-reveal">
+                    Simplify complex operations and eliminate repetitive
+                    tasks with smart workflow solutions. From document
+                    processing and approval management to cloud integration,
+                    we help businesses connect systems, improve productivity
+                    and create seamless digital experiences.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             OUR SOLUTIONS
+        ====================================== -->
+
+        <section class="hub-solutions">
+
+            <div class="hub-section-heading hub-reveal">
+
+                <p class="hub-section-label hub-reveal">
+                    OUR CAPABILITIES
+                </p>
+
+                <h2>
+                    Comprehensive <span>Workflow Solutions</span>
+                </h2>
+
+                <p>
+                    Everything your business needs to automate,
+                    integrate and manage daily operations efficiently.
+                </p>
+
+            </div>
+
+
+            <div class="hub-solutions-grid">
+
+                <!-- Card 1 -->
+
+                <div class="hub-solution-card hub-reveal hub-delay-1">
+
+
+                    <div class="hub-card-icon">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+
+                    <h3>
+                        Approval Workflows & Task Management
+                    </h3>
+
+                    <p>
+                        Automate approval processes, assign responsibilities
+                        and manage tasks with structured workflows.
+                    </p>
+
+                </div>
+
+
+                <!-- Card 2 -->
+
+                <div class="hub-solution-card hub-reveal hub-delay-2">
+                    <div class="hub-card-icon">
+                        <i class="fa-solid fa-file-invoice"></i>
+                    </div>
+
+                    <h3>
+                        Document Management & Invoice Processing
+                    </h3>
+
+                    <p>
+                        Organise digital documents, simplify invoice
+                        processing and maintain accurate business records.
+                    </p>
+                </div>
+
+
+                <!-- Card 3 -->
+
+                <div class="hub-solution-card hub-reveal hub-delay-3">
+                    <div class="hub-card-icon">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+
+                    <h3>
+                        Service Requests & Notifications
+                    </h3>
+
+                    <p>
+                        Manage customer complaints, service requests
+                        and automated notifications through one platform.
+                    </p>
+                </div>
+
+
+                <!-- Card 4 -->
+
+                <div class="hub-solution-card hub-reveal hub-delay-4">
+                    <div class="hub-card-icon">
+                        <i class="fa-solid fa-plug"></i>
+                    </div>
+
+                    <h3>
+                        API Integration & Data Synchronisation
+                    </h3>
+
+                    <p>
+                        Connect applications, integrate business systems
+                        and synchronise information across platforms.
+                    </p>
+                </div>
+
+
+                <!-- Card 5 -->
+
+                <div class="hub-solution-card hub-reveal hub-delay-5">
+                    <div class="hub-card-icon">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+
+                    <h3>
+                        Legacy Modernisation & Cloud Migration
+                    </h3>
+
+                    <p>
+                        Modernise existing applications and migrate
+                        business operations to scalable cloud environments.
+                    </p>
+                </div>
+
+                <!-- Card 6 -->
+
+                <div class="hub-solution-card hub-reveal hub-delay-5">
+                    <div class="hub-card-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <h3>
+                        Business Process Monitoring & Reporting
+                    </h3>
+
+                    <p>
+                        Track workflow performance, monitor task progress and generate real-time reports to improve
+                        visibility, identify bottlenecks and support better business decisions..
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             INTEGRATION SECTION
+        ====================================== -->
+
+        <section class="hub-integration">
+
+            <div class="hub-integration-grid hub-reveal">
+
+                <!-- Image -->
+
+                <div class="hub-integration-image hub-reveal">
+                    <img src="https://cdn.phototourl.com/anon/2026-12-03-c95d1085-3a24-429d-932c-dec5e12ff3f0.jpg" alt="Workflow Automation and Cloud Integration">
+                </div>
+
+
+                <!-- Content -->
+
+                <div class="hub-integration-content hub-reveal">
+                    <p class="hub-section-label hub-reveal">
+                        SEAMLESS CONNECTIVITY
+                    </p>
+
+                    <h2>
+                        Connect Systems.
+                        <span>Automate Everything.</span>
+                    </h2>
+
+                    <p>
+                        Bring your business applications, processes and
+                        information together through intelligent integration.
+                        Reduce manual work, improve data accuracy and create
+                        connected workflows across your organisation.
+                    </p>
+
+
+                    <!-- Dropdown 1 -->
+
+                    <details class="hub-dropdown hub-reveal" open>
+                        <summary>
+                            API Integrations
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </summary>
+
+                        <div class="hub-dropdown-content">
+                            Connect different applications and business
+                            platforms using reliable API integrations
+                            for smooth information exchange.
+                        </div>
+                    </details>
+
+
+                    <!-- Dropdown 2 -->
+
+                    <details class="hub-dropdown hub-reveal">
+                        <summary>
+                            Data Migration & Synchronisation
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </summary>
+
+                        <div class="hub-dropdown-content hub-reveal">
+                            Move business information securely between
+                            systems and maintain consistent, synchronised
+                            data across connected applications.
+                        </div>
+                    </details>
+
+                    <!-- Dropdown 3 -->
+
+                    <details class="hub-dropdown hub-reveal">
+                        <summary>
+                            Legacy Application Modernisation
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </summary>
+
+                        <div class="hub-dropdown-content hub-reveal">
+                            Upgrade outdated applications with modern
+                            technologies to improve performance,
+                            usability and long-term scalability.
+                        </div>
+                    </details>
+
+
+                    <!-- Dropdown 4 -->
+
+                    <details class="hub-dropdown hub-reveal">
+                        <summary>
+                            Cloud Migration
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </summary>
+
+                        <div class="hub-dropdown-content hub-reveal">
+                            Transition your business applications and
+                            data to cloud environments for improved
+                            accessibility, flexibility and scalability.
+                        </div>
+                    </details>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             HOW IT WORKS
+        ====================================== -->
+
+        <section class="hub-process">
+
+            <div class="hub-section-heading hub-reveal">
+                <p class="hub-section-label hub-reveal">
+                    OUR APPROACH
+                </p>
+
+                <h2>
+                    How We Make Workflows
+                    <span>Work Better</span>
+                </h2>
+
+                <p>
+                    A structured approach to building connected
+                    and efficient business operations.
+                </p>
+            </div>
+
+
+            <div class="hub-process-grid">
+
+                <!-- Step 1 -->
+
+                <div class="hub-process-card hub-reveal hub-delay-1">
+                    <div class="hub-process-number hub-reveal">
+                        01
+                    </div>
+
+                    <h3>Analyse</h3>
+
+                    <p>
+                        Understand your existing processes,
+                        challenges and automation requirements.
+                    </p>
+                </div>
+
+
+                <!-- Step 2 -->
+
+                <div class="hub-process-card hub-reveal hub-delay-2">
+                    <div class="hub-process-number hub-reveal">
+                        02
+                    </div>
+
+                    <h3>Design</h3>
+
+                    <p>
+                        Create structured workflows and integration
+                        strategies that match your business needs.
+                    </p>
+                </div>
+
+
+                <!-- Step 3 -->
+
+                <div class="hub-process-card hub-reveal hub-delay-3">
+                    <div class="hub-process-number hub-reveal">
+                        03
+                    </div>
+
+                    <h3>Implement</h3>
+
+                    <p>
+                        Integrate applications, automate processes
+                        and configure connected systems.
+                    </p>
+                </div>
+
+
+                <!-- Step 4 -->
+
+                <div class="hub-process-card hub-reveal hub-delay-4">
+                    <div class="hub-process-number hub-reveal">
+                        04
+                    </div>
+
+                    <h3>Optimise</h3>
+
+                    <p>
+                        Monitor workflows, improve performance
+                        and support continuous business growth.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             FAQ SECTION
+        ====================================== -->
+
+        <section class="hub-faq">
+
+            <div class="hub-faq-inner hub-reveal">
+
+                <div class="hub-section-heading hub-reveal">
+
+                    <p class="hub-section-label">
+                        FREQUENTLY ASKED QUESTIONS
+                    </p>
+
+                    <h2>
+                        Everything You Need
+                        <span>To Know</span>
+                    </h2>
+
+                    <p>
+                        Learn more about workflow automation
+                        and business integration.
+                    </p>
+
+                </div>
+
+
+                <!-- FAQ 1 -->
+
+                <details class="hub-faq-item hub-reveal">
+
+                    <summary>
+                        What is workflow automation?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </summary>
+
+                    <p>
+                        Workflow automation uses technology to manage
+                        repetitive business tasks, approvals and
+                        processes with minimal manual intervention.
+                    </p>
+
+                </details>
+
+
+                <!-- FAQ 2 -->
+
+                <details class="hub-faq-item hub-reveal">
+
+                    <summary>
+                        Can you integrate our existing business applications?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </summary>
+
+                    <p>
+                        Yes. We help connect compatible applications
+                        through APIs and integration solutions,
+                        enabling seamless information exchange.
+                    </p>
+
+                </details>
+
+
+                <!-- FAQ 3 -->
+
+                <details class="hub-faq-item hub-reveal">
+
+                    <summary>
+                        Can legacy applications be modernised?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </summary>
+
+                    <p>
+                        Yes. Existing applications can be upgraded
+                        and modernised to improve performance,
+                        functionality and compatibility with modern systems.
+                    </p>
+
+                </details>
+
+
+                <!-- FAQ 4 -->
+
+                <details class="hub-faq-item hub-reveal">
+
+                    <summary>
+                        Why is data synchronisation important?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </summary>
+
+                    <p>
+                        Data synchronisation helps maintain consistent
+                        and updated information across connected
+                        business applications.
+                    </p>
+
+                </details>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             CALL TO ACTION
+        ====================================== -->
+
+        <section class="hub-cta hub-reveal">
+
+            <div class="hub-cta-inner">
+
+                <div class="hub-cta-content hub-reveal">
+
+                    <p class="hub-section-label hub-reveal">
+                        READY TO TRANSFORM YOUR OPERATIONS?
+                    </p>
+
+                    <h2>
+                        Let's Automate Your Business
+                        <span>Today.</span>
+                    </h2>
+
+                    <p>
+                        Connect your systems, simplify your workflows
+                        and move your business forward with smarter solutions.
+                    </p>
+
+                </div>
+
+
+                <a href="contact.html" class="hub-cta-button hub-reveal">
+
+                    Get In Touch
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* =====================================
+       SCROLL REVEAL ANIMATION
+    ===================================== */
+
+    const revealElements = document.querySelectorAll(".hub-reveal");
+
+    if ("IntersectionObserver" in window) {
+
+        const revealObserver = new IntersectionObserver(
+            function (entries, observer) {
+
+                entries.forEach(function (entry) {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("hub-visible");
+
+                        // Stop observing after the animation starts
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.1,
+                rootMargin: "0px 0px -30px 0px"
+            }
+        );
+
+        revealElements.forEach(function (element) {
+            revealObserver.observe(element);
+        });
+
+    } else {
+
+        // Fallback for browsers without IntersectionObserver
+        revealElements.forEach(function (element) {
+            element.classList.add("hub-visible");
+        });
+
+    }
+
+
+    /* =====================================
+       FAQ - SINGLE OPEN ACCORDION
+    ===================================== */
+
+    const faqItems = document.querySelectorAll(".hub-faq-item");
+
+    faqItems.forEach(function (item) {
+
+        item.addEventListener("toggle", function () {
+
+            if (item.open) {
+
+                faqItems.forEach(function (otherItem) {
+
+                    if (otherItem !== item) {
+                        otherItem.open = false;
+                    }
+
+                });
+
+            }
+
+        });
+
+    });
+
+
+    /* =====================================
+       INTEGRATION DROPDOWN
+       SINGLE OPEN AT A TIME
+    ===================================== */
+
+    const dropdownItems = document.querySelectorAll(".hub-dropdown");
+
+    dropdownItems.forEach(function (item) {
+
+        item.addEventListener("toggle", function () {
+
+            if (item.open) {
+
+                dropdownItems.forEach(function (otherItem) {
+
+                    if (otherItem !== item) {
+                        otherItem.open = false;
+                    }
+
+                });
+
+            }
+
+        });
+
+    });
+
+
+    /* =====================================
+       SMOOTH SCROLL FOR INTERNAL LINKS
+    ===================================== */
+
+    const internalLinks = document.querySelectorAll('a[href^="#"]');
+
+    internalLinks.forEach(function (link) {
+
+        link.addEventListener("click", function (event) {
+
+            const targetId = link.getAttribute("href");
+
+            if (!targetId || targetId === "#") return;
+
+            const targetElement = document.querySelector(targetId);
+
+            if (targetElement) {
+
+                event.preventDefault();
+
+                targetElement.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            }
+
+        });
+
+    });
+
+
+});
+</script>
+
+</body>
+
+</html>

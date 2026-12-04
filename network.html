@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>network</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background: #000;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .network-page {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            background: #000;
+        }
+
+
+        .network-banner {
+            position: relative;
+            width: 100%;
+            min-height: 500px;
+            height: 39.6vw;
+            max-height: 713px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .network-banner-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .network-banner-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+        }
+
+        .network-banner-content {
+            position: relative;
+            z-index: 2;
+            width: 70%;
+            max-width: 650px;
+            padding: 60px 0 60px 7%;
+        }
+
+        .network-banner-eyebrow {
+            color: #f41007;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .network-banner-content h1 {
+            font-size: 40px;
+            line-height: 1.08;
+            font-weight: 700;
+            letter-spacing: -2px;
+            margin-bottom: 22px;
+        }
+
+        .network-banner-content h1 span {
+            display: block;
+            color: #f41007;
+        }
+
+        .network-banner-description {
+            color: #c5c1cd;
+            font-size: 15px;
+            line-height: 1.8;
+            background: rgba(255, 255, 255, .035);
+            backdrop-filter: blur(2px) saturate(180%);
+            border: 1px solid rgb(255 0 0 / 32%);
+            border-radius: 12px;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, .2), inset 0 -1px 1px rgba(255, 255, 255, .05), 0 8px 32px rgba(0, 0, 0, .15);
+            padding: 20px;
+        }
+
+
+        @media (max-width: 1024px) {
+
+            .network-banner {
+                min-height: 480px;
+                height: 55vw;
+                max-height: 620px;
+            }
+
+            .network-banner-bg img {
+                object-position: 58% center;
+            }
+
+            .network-banner-content {
+                width: 58%;
+                padding-left: 6%;
+            }
+
+            .network-banner-content h1 {
+                font-size: 40px;
+            }
+
+            .installation-banner {
+                min-height: 480px;
+                height: 55vw;
+                max-height: 620px;
+            }
+
+            .installation-banner-bg img {
+                object-position: 42% center;
+            }
+
+        }
+
+
+        @media (max-width: 480px) {
+
+            .network-tell-us {
+                right: 15px;
+                bottom: 15px;
+                padding: 13px 18px;
+                font-size: 12px;
+            }
+
+            .network-banner {
+                height: 150vw;
+                min-height: 0;
+                max-height: none;
+            }
+
+            .network-banner-bg img {
+                object-fit: cover;
+                object-position: center bottom;
+            }
+
+            .network-banner-content {
+                padding: 45px 6% 0;
+            }
+
+            .network-banner-content h1 {
+                font-size: 29px;
+                letter-spacing: -1px;
+            }
+
+            .network-banner-eyebrow {
+                font-size: 10px;
+                letter-spacing: 2px;
+            }
+
+            .network-banner-description {
+                font-size: 12px;
+                line-height: 1.7;
+                padding: 13px;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .network-banner {
+                width: 100%;
+                height: 150vw;
+                min-height: 0;
+                max-height: none;
+                display: flex;
+                align-items: flex-start;
+            }
+
+            .network-banner-bg {
+                width: 100%;
+                height: 100%;
+            }
+
+            .network-banner-bg img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center bottom;
+            }
+
+            .network-banner-content {
+                width: 100%;
+                max-width: 100%;
+                padding: 55px 7% 0;
+            }
+
+            .network-banner-content h1 {
+                font-size: 29px;
+                line-height: 1.15;
+                margin-bottom: 13px;
+            }
+
+            .network-banner-description {
+                font-size: 13px;
+                line-height: 1.7;
+            }
+        }
+
+        .network-lan-wan {
+            position: relative;
+            padding: 60px 7%;
+            background:
+                radial-gradient(ellipse at 10% 50%,
+                    rgba(244, 16, 7, .09), transparent 45%),
+                #050505;
+            overflow: hidden;
+        }
+
+        .network-lan-wan-container {
+            max-width: 1450px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* IMAGE */
+
+        .network-lan-wan-image {
+            position: relative;
+            min-height: 550px;
+            height: 100%;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(244, 16, 7, .3);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, .5);
+        }
+
+        .network-lan-wan-image img {
+            width: 100%;
+            height: 100%;
+            min-height: 550px;
+            object-fit: cover;
+            transition: transform .6s ease;
+        }
+
+        .network-lan-wan-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .network-image-label {
+            position: absolute;
+            left: 20px;
+            right: 20px;
+            bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            background: rgba(255, 255, 255, .035);
+            backdrop-filter: blur(2px) saturate(180%);
+            border: 1px solid rgb(255 0 0 / 32%);
+            border-radius: 12px;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, .2), inset 0 -1px 1px rgba(255, 255, 255, .05), 0 8px 32px rgba(0, 0, 0, .15);
+        }
+
+        .network-image-label i {
+            color: #fff;
+            font-size: 20px;
+        }
+
+        /* CONTENT */
+
+        .network-lan-wan-content {
+            width: 100%;
+        }
+
+        .network-lan-wan-content h2 {
+            color: #fff;
+            font-size: 38px;
+            line-height: 1.2;
+            letter-spacing: -1.5px;
+            margin-bottom: 20px;
+        }
+
+        .network-lan-wan-content h2 span {
+            display: block;
+            color: #f41007;
+        }
+
+        .network-lan-wan-description {
+            color: #bcbcc4;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        /* FEATURE ITEMS */
+
+        .network-lan-wan-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .network-lan-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 20px 16px;
+            background: linear-gradient(268deg, #ff301996, #0f0706);
+            border-radius: 12px;
+            transition: .3s ease;
+        }
+
+        .network-lan-feature:hover {
+            transform: translateY(-5px);
+                box-shadow: 0 10px 10px rgba(244, 29, 29, 0.579);
+        }
+
+        .network-lan-feature>i {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f41007;
+            background: rgba(244, 16, 7, .12);
+            border-radius: 9px;
+            font-size: 17px;
+        }
+
+        .network-lan-feature h3 {
+            color: #fff;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 7px;
+        }
+
+        .network-lan-feature p {
+            color: #aaaab3;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+
+        /* TABLET */
+
+        @media (max-width: 1024px) {
+
+            .network-lan-wan {
+                padding: 75px 5%;
+            }
+
+            .network-lan-wan-container {
+                gap: 35px;
+                flex-direction: column;
+                display: flex;
+            }
+
+            .network-lan-wan-image,
+            .network-lan-wan-image img {
+                min-height: 500px;
+            }
+
+            .network-lan-wan-content h2 {
+                font-size: 32px;
+            }
+
+            .network-lan-wan-features {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 768px) {
+
+            .network-lan-wan {
+                padding: 65px 6%;
+            }
+
+            .network-lan-wan-container {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .network-lan-wan-image,
+            .network-lan-wan-image img {
+                min-height: 350px;
+            }
+
+            .network-lan-wan-content h2 {
+                font-size: 30px;
+            }
+
+            .network-lan-wan-features {
+                grid-template-columns: 1fr 1fr;
+            }
+
+        }
+
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 480px) {
+
+            .network-lan-wan {
+                padding: 65px 5%;
+            }
+
+            .network-lan-wan-image,
+            .network-lan-wan-image img {
+                min-height: 280px;
+            }
+
+            .network-lan-wan-content h2 {
+                font-size: 17px;
+                margin-bottom: 10px;
+            }
+
+            .network-lan-wan-description {
+                font-size: 13px;
+            }
+
+            .network-lan-wan-features {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .network-lan-feature {
+                padding: 17px 14px;
+            }
+
+        }
+
+        /* NETWORK CONNECTIVITY SECTION */
+
+        .network-connectivity {
+            position: relative;
+            padding: 40px 7%;
+            background:
+                radial-gradient(ellipse at 90% 30%,
+                    rgba(244, 16, 7, .09), transparent 45%),
+                #080808;
+            overflow: hidden;
+        }
+
+        .network-connectivity-container {
+            max-width: 1450px;
+            margin: auto;
+        }
+
+        /* SECTION HEADING */
+
+        .network-connectivity-heading {
+            max-width: 750px;
+            margin-bottom: 45px;
+        }
+
+        .network-connectivity-heading small {
+            display: block;
+            color: #f41007;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+        }
+
+        .network-connectivity-heading h2 {
+            color: #fff;
+            font-size: 38px;
+            line-height: 1.2;
+            letter-spacing: -1.5px;
+            margin-bottom: 18px;
+        }
+
+        .network-connectivity-heading h2 span {
+            color: #f41007;
+        }
+
+        .network-connectivity-heading p {
+            color: #bcbcc4;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* SERVICE BLOCKS */
+
+        .network-connectivity-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .network-connectivity-card {
+            position: relative;
+            padding: 30px 23px;
+            overflow: hidden;
+            transition: .35s ease;
+            background: rgba(255, 255, 255, .035);
+            backdrop-filter: blur(2px) saturate(180%);
+            border: 1px solid rgb(255 0 0 / 32%);
+            border-radius: 12px;
+            box-shadow: 0 10px 10px rgb(244 29 29 / 26%);
+            transition: .35s ease;
+        }
+
+        .network-connectivity-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: #f41007;
+            transition: .4s ease;
+        }
+
+        .network-connectivity-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(244, 16, 7, .55);
+            background: linear-gradient(145deg,
+                    rgba(244, 15, 7, 0.638),
+                    rgba(255, 255, 255, .025));
+            box-shadow: 0 15px 35px rgba(0, 0, 0, .3);
+        }
+
+        .network-connectivity-card:hover::before {
+            width: 100%;
+        }
+
+        .network-connectivity-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f41007;
+            background: rgba(244, 16, 7, .12);
+            border: 1px solid rgba(244, 16, 7, .25);
+            border-radius: 12px;
+            font-size: 21px;
+            margin-bottom: 25px;
+            transition: .3s ease;
+        }
+
+        .network-connectivity-card:hover .network-connectivity-icon {
+            color: #fff;
+            background: #f41007;
+            transform: scale(1.06);
+        }
+
+        .network-connectivity-card h3 {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .network-connectivity-card p {
+            color: #aaaab3;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+
+        /* TABLET */
+
+        @media (max-width: 1024px) {
+
+            .network-connectivity {
+                padding: 40px 5%;
+            }
+
+            .network-connectivity-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+
+            .network-connectivity-card {
+                min-height: 235px;
+            }
+
+            .network-connectivity-heading h2 {
+                font-size: 33px;
+            }
+
+            .network-connectivity-card {
+                padding: 20px 17px;
+            }
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 768px) {
+
+            .network-connectivity {
+                padding: 45px 6%;
+            }
+
+            .network-connectivity-heading {
+                margin-bottom: 30px;
+            }
+
+            .network-connectivity-heading h2 {
+                font-size: 30px;
+            }
+
+            .network-connectivity-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .network-connectivity-card {
+                padding: 23px 18px;
+            }
+
+        }
+
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 480px) {
+
+            .network-connectivity {
+                padding: 25px 5%;
+            }
+
+            .network-connectivity-heading h2 {
+                font-size: 27px;
+            }
+
+            .network-connectivity-heading p {
+                font-size: 13px;
+                line-height: 1.6;
+            }
+
+            .network-connectivity-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 13px;
+            }
+
+            .network-connectivity-card {
+                min-height: auto;
+                padding: 16px 10px;
+            }
+
+            .network-connectivity-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 18px;
+                margin-bottom: 10px;
+            }
+
+            .network-connectivity-card h3 {
+                margin-bottom: 12px;
+                font-size: 15px;
+            }
+
+            .network-connectivity-card p {
+                line-height: 1.6;
+            }
+        }
+
+        .network-lan-wan-main-heading {
+            max-width: 800px;
+            margin: 0 auto 55px;
+            text-align: center;
+        }
+
+        .network-lan-wan-main-heading small {
+            display: block;
+            color: #f41007;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+        }
+
+        .network-lan-wan-main-heading h2 {
+            color: #fff;
+            font-size: 38px;
+            line-height: 1.2;
+            letter-spacing: -1.5px;
+            margin-bottom: 18px;
+        }
+
+        .network-lan-wan-main-heading h2 span {
+            color: #f41007;
+        }
+
+
+        @media (max-width: 768px) {
+            .network-lan-wan-main-heading {
+                margin-bottom: 35px;
+            }
+
+            .network-lan-wan-main-heading h2 {
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .network-lan-wan-main-heading h2 {
+                font-size: 26px;
+            }
+
+        }
+        @media (prefers-reduced-motion: reduce) {
+    .network-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+.network-reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.network-reveal.network-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.network-delay-1 {
+    transition-delay: 0.1s;
+}
+
+.network-delay-2 {
+    transition-delay: 0.2s;
+}
+
+.network-delay-3 {
+    transition-delay: 0.3s;
+}
+
+.network-delay-4 {
+    transition-delay: 0.4s;
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="network-page">
+
+
+        <section class="network-banner">
+
+            <picture class="network-banner-bg">
+
+                <source media="(max-width: 768px)" srcset="https://cdn.phototourl.com/anon/2026-12-03-6f108f1b-22e7-4166-9048-607bf8aad6e9.png">
+
+                <img src="https://cdn.phototourl.com/anon/2026-12-03-3fcee049-b575-418b-b625-1b5fbdb02cd2.png" alt="network Surveillance">
+
+            </picture>
+
+            <div class="network-banner-content network-reveal ">
+
+                <p class="network-banner-eyebrow">
+                    Smart Networking Seamless Connectivity
+                </p>
+
+                <h1>
+                    Reliable Network Infrastructure
+                    <span>& Secure Connectivity</span>
+                </h1>
+
+                <p class="network-banner-description network-reveal">
+                    Build a strong, secure and reliable network infrastructure for your business.
+                    From LAN/WAN setup and structured cabling to Wi-Fi optimisation and network configuration, we ensure
+                    seamless connectivity.
+                    Enable secure remote access and efficient communication with professionally managed networking
+                    solutions.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+
+
+        <section class="network-lan-wan">
+            <div class="network-lan-wan-main-heading network-reveal">
+                <small>OUR NETWORKING SERVICES</small>
+                <h2>Complete <span> Network</span> Solutions</h2>
+
+            </div>
+            <div class="network-lan-wan-container">
+
+                <!-- IMAGE -->
+                <div class="network-lan-wan-image network-reveal">
+                    <img src="https://cdn.phototourl.com/anon/2026-12-03-6c83045d-404e-4642-84bb-9904705042c1.png" alt="LAN and WAN Network Setup">
+                    <div class="network-image-label network-reveal">
+                        <i class="fa-solid fa-network-wired"></i>
+                        <span>LAN & WAN Infrastructure</span>
+                    </div>
+                </div>
+
+                <!-- CONTENT -->
+                <div class="network-lan-wan-content network-reveal">
+
+
+
+                    <h2>
+                        LAN & WAN
+                        <span>Setup and Management</span>
+                    </h2>
+
+                    <p class="network-lan-wan-description network-reveal">
+                        Build a reliable and high-performance network with
+                        professionally designed LAN and WAN solutions. We
+                        handle everything from initial network planning and
+                        installation to configuration, troubleshooting and
+                        ongoing optimisation.
+                    </p>
+
+                    <div class="network-lan-wan-features network-reveal">
+
+                        <div class="network-lan-feature">
+                            <i class="fa-solid fa-diagram-project"></i>
+                            <div>
+                                <h3>Network Design & Planning</h3>
+                                <p>
+                                    Plan efficient network layouts based on
+                                    your infrastructure, connectivity and
+                                    business requirements.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="network-lan-feature network-reveal">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                            <div>
+                                <h3>Installation & Configuration</h3>
+                                <p>
+                                    Set up LAN/WAN connections, routers,
+                                    switches and network devices for reliable
+                                    communication.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="network-lan-feature network-reveal">
+                            <i class="fa-solid fa-stethoscope"></i>
+                            <div>
+                                <h3>Network Troubleshooting</h3>
+                                <p>
+                                    Identify and resolve connectivity failures,
+                                    slow network speeds, configuration issues
+                                    and communication problems.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="network-lan-feature network-reveal">
+                            <i class="fa-solid fa-gauge-high"></i>
+                            <div>
+                                <h3>Performance & Optimisation</h3>
+                                <p>
+                                    Improve network stability, performance
+                                    and connectivity through monitoring,
+                                    maintenance and optimisation.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- NETWORK CONNECTIVITY SECTION -->
+
+        <section class="network-connectivity">
+
+            <div class="network-connectivity-container">
+
+                <div class="network-connectivity-heading network-reveal">
+
+                    <small>NETWORK CONNECTIVITY</small>
+
+                    <h2>
+                        Advanced Network
+                        <span>Connectivity & Configuration</span>
+                    </h2>
+
+                    <p>
+                        Create a seamless and secure networking environment with
+                        professional cabling, optimised wireless coverage and
+                        reliable network configurations. From device management
+                        to secure remote access, we keep your business connected.
+                    </p>
+
+                </div>
+
+
+                <div class="network-connectivity-grid">
+
+                    <!-- BLOCK 1 -->
+
+                    <div class="network-connectivity-card network-reveal network-delay-1">
+
+                        <div class="network-connectivity-icon">
+                            <i class="fa-solid fa-ethernet"></i>
+                        </div>
+
+                        <h3>Structured Cabling & Cable Management</h3>
+
+                        <p>
+                            Organised network cabling and professional cable
+                            management for reliable connectivity, improved
+                            performance and easier maintenance.
+                        </p>
+
+                    </div>
+
+
+                    <!-- BLOCK 2 -->
+
+                    <div class="network-connectivity-card network-reveal network-delay-2">
+
+                        <div class="network-connectivity-icon">
+                            <i class="fa-solid fa-wifi"></i>
+                        </div>
+
+                        <h3>Wi-Fi Planning & Optimisation</h3>
+
+                        <p>
+                            Strategic Wi-Fi planning, access point installation
+                            and signal optimisation for seamless wireless
+                            coverage across your space.
+                        </p>
+
+                    </div>
+
+
+                    <!-- BLOCK 3 -->
+
+                    <div class="network-connectivity-card network-reveal network-delay-3">
+
+                        <div class="network-connectivity-icon">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+
+                        <h3>Router, Switch & Firewall Configuration</h3>
+
+                        <p>
+                            Configure routers, network switches and firewalls
+                            to support secure communication, efficient traffic
+                            management and reliable connectivity.
+                        </p>
+
+                    </div>
+
+
+                    <!-- BLOCK 4 -->
+
+                    <div class="network-connectivity-card network-reveal network-delay-4">
+
+                        <div class="network-connectivity-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+
+                        <h3>VPN & Secure Remote Access</h3>
+
+                        <p>
+                            Secure VPN setup and remote-access configuration
+                            to help protect business connections and enable
+                            secure access from anywhere.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const revealElements = document.querySelectorAll(
+        ".network-reveal"
+    );
+
+    const observer = new IntersectionObserver((entries, observer) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("network-visible");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.12,
+        rootMargin: "0px 0px -40px 0px"
+    });
+
+    revealElements.forEach(element => {
+        observer.observe(element);
+    });
+
+});
+    
+</script>
+</body>
+
+</html>

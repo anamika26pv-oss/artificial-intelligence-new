@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pos Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --red: #f41007;
+            --white: #fff;
+            --grey: #aaa;
+            --black: #000;
+            --dark: #0b0b0b;
+            --card: #111;
+            --border: rgba(255, 255, 255, 0.09);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background: var(--black);
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .pos-page {
+            position: relative;
+            isolation: isolate;
+            width: 100%;
+            overflow: hidden;
+            background: var(--black);
+        }
+
+
+        .pos-banner {
+            position: relative;
+            width: 100%;
+            min-height: 500px;
+            height: 39.6vw;
+            max-height: 713px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .pos-banner-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .pos-banner-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+        }
+
+        .pos-banner-content {
+            position: relative;
+            z-index: 2;
+            width: 70%;
+            max-width: 650px;
+            padding: 60px 0 60px 7%;
+        }
+
+        .pos-banner-eyebrow {
+            color: var(--red);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .pos-banner-content h1 {
+            font-size: 40px;
+            line-height: 1.08;
+            font-weight: 700;
+            letter-spacing: -2px;
+            margin-bottom: 22px;
+        }
+
+        .pos-banner-content h1 span {
+            display: block;
+            color: var(--red);
+        }
+
+        .pos-banner-description {
+            color: #c5c1cd;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .pos-reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition:
+                opacity .8s ease,
+                transform .8s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .pos-reveal.pos-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pos-reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+
+        .pos-report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .pos-report-header h3 {
+            font-size: 15px;
+        }
+
+
+        @media (max-width: 1024px) {
+
+            .pos-banner-content {
+                width: 75%;
+            }
+
+            .pos-banner-content h1 {
+                font-size: 36px;
+            }
+
+        }
+
+        /* =====================================
+           RESPONSIVE - 768px
+        ===================================== */
+
+        @media (max-width: 768px) {
+
+
+
+            .pos-banner {
+                width: 100%;
+                height: 150vw;
+                min-height: 560px;
+                max-height: none;
+                align-items: flex-start;
+            }
+
+            .pos-banner-bg img {
+                object-fit: contain;
+                object-position: center top;
+            }
+
+            .pos-banner-content {
+                width: 100%;
+                max-width: 100%;
+                padding: 95px 6% 35px;
+            }
+
+            .pos-banner-eyebrow {
+                font-size: 10px;
+                letter-spacing: 2px;
+            }
+
+            .pos-banner-content h1 {
+                font-size: 34px;
+                line-height: 1.15;
+                letter-spacing: -1px;
+            }
+
+            .pos-banner-description {
+                font-size: 13px;
+            }
+
+        }
+
+        /* =====================================
+           RESPONSIVE - 480px
+        ===================================== */
+
+        @media (max-width: 480px) {
+
+
+            .pos-banner {
+                height: 150vw;
+                min-height: 520px;
+            }
+
+            .pos-banner-content {
+                padding: 65px 6% 30px;
+            }
+
+            .pos-banner-eyebrow {
+                font-size: 9px;
+                letter-spacing: 1.8px;
+                margin-bottom: 12px;
+            }
+
+            .pos-banner-content h1 {
+                font-size: 24px;
+                line-height: 1.15;
+                letter-spacing: -1px;
+                margin-bottom: 16px;
+            }
+
+            .pos-banner-description {
+                font-size: 12px;
+                line-height: 1.7;
+            }
+
+            .pos-benefit-item h4 {
+                font-size: 13px;
+            }
+
+            .pos-benefit-item p {
+                font-size: 11px;
+            }
+        }
+
+        .pos-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .pos-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .pos-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .pos-delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        .pos-delay-5 {
+            transition-delay: 0.5s;
+        }
+
+        .pos-delay-6 {
+            transition-delay: 0.6s;
+        }
+
+        .pos-delay-7 {
+            transition-delay: 0.8s;
+        }
+
+        .pos-delay-8 {
+            transition-delay: 1.0s;
+        }
+
+        .pos-container {
+            max-width: 1320px;
+            margin: auto;
+        }
+
+        .pos-section {
+            padding: 50px 0;
+            position: relative;
+        }
+
+        .pos-section-heading {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 30px;
+        }
+
+        .pos-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #f41007;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+
+        .pos-section-heading h2 {
+            font-size: 45px;
+            line-height: 1.2;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .pos-section-heading h2 span {
+            color: #f41007;
+        }
+
+        .pos-section-heading p {
+            color: var(--pos-text);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           OVERVIEW SECTION
+        ========================= */
+
+        .pos-overview {
+            background: #000;
+        }
+
+        .pos-overview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .pos-overview-image {
+            position: relative;
+            min-height: 420px;
+        }
+
+        .pos-overview-image img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid var(--pos-border);
+        }
+
+        .pos-overview-image::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(244, 16, 7, 0.16), transparent 55%);
+            pointer-events: none;
+        }
+
+        .pos-image-label {
+            position: absolute;
+            left: 20px;
+            bottom: 20px;
+            z-index: 2;
+            padding: 13px 18px;
+            border-left: 3px solid var(--pos-red);
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 700;
+            background: rgb(255 255 255 / 4%);
+            backdrop-filter: blur(2px) saturate(180%);
+            border: 1px solid #ff656575;
+        }
+
+        .pos-overview-content .pos-tag {
+            margin-bottom: 6px;
+        }
+
+        .pos-overview-content h2 {
+            font-size: 30px;
+            line-height: 1.2;
+            margin-bottom: 5px;
+        }
+
+        .pos-overview-content h2 span {
+            color: var(--pos-red);
+        }
+
+        .pos-overview-content>p {
+            color: #f41007;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .pos-overview-points {
+            display: grid;
+            gap: 17px;
+        }
+
+        .pos-overview-point {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .pos-overview-point i {
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--pos-red);
+            background: #f41007;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .pos-overview-point h4 {
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #f41007;
+        }
+
+        .pos-overview-point p {
+            font-size: 12px;
+            color: #ffc1c1;
+            line-height: 1.7;
+        }
+
+        /* =========================
+           FEATURE CARDS
+        ========================= */
+
+        .pos-features {
+            background: #080808;
+        }
+
+        .pos-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .pos-feature-card {
+            background: #000;
+            border: 1px solid #ff00006b;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.4s ease;
+        }
+
+        .pos-feature-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(244, 16, 7, 0.7);
+            box-shadow: 0 15px 40px rgba(244, 16, 7, 0.09);
+        }
+
+        .pos-feature-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .pos-feature-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s ease;
+        }
+
+        .pos-feature-card:hover .pos-feature-image img {
+            transform: scale(1.08);
+        }
+
+        .pos-feature-image::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(0, 0, 0, 0.65), transparent 70%);
+        }
+
+
+        .pos-feature-content {
+            padding: 18px;
+        }
+
+        .pos-feature-content h3 {
+            font-size: 17px;
+            margin-bottom: 12px;
+            color: #f41007;
+        }
+
+        .pos-feature-content p {
+            color: var(--pos-text);
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .pos-feature-content ul {
+            list-style: none;
+            display: grid;
+            gap: 10px;
+        }
+
+        .pos-feature-content li {
+            display: flex;
+            gap: 9px;
+            font-size: 12px;
+            color: #d0d0d0;
+        }
+
+        .pos-feature-content li i {
+            color: #f41007;
+            margin-top: 3px;
+        }
+
+        /* =========================
+           HOW IT WORKS
+        ========================= */
+
+        .pos-working {
+            background: radial-gradient(ellipse at 50% 100%, rgba(244, 16, 7, 0.10), transparent 50%), #000000;
+        }
+
+        .pos-work-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            position: relative;
+        }
+
+        .pos-work-card {
+            text-align: center;
+            color: #c5c1cd;
+            font-size: 15px;
+            line-height: 1.8;
+            background: rgba(255, 255, 255, .035);
+            backdrop-filter: blur(2px) saturate(180%);
+            border: 1px solid rgb(255 0 0 / 32%);
+            border-radius: 12px;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, .2), inset 0 -1px 1px rgba(255, 255, 255, .05), 0 8px 32px rgba(0, 0, 0, .15);
+            padding: 20px;
+            position: relative;
+
+        }
+
+        .pos-work-card:hover {
+            border-color: rgba(244, 16, 7, 0.7);
+            transform: translateY(-6px);
+        }
+
+        .pos-work-icon {
+            width: 45px;
+            height: 45px;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgb(239 18 9);
+            color: #fff;
+            font-size: 23px;
+            border-radius: 12px;
+        }
+
+        .pos-work-card h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: #f41007;
+        }
+
+        .pos-work-card p {
+            font-size: 12px;
+            color: var(--pos-text);
+            line-height: 1.8;
+        }
+
+        /* =========================
+           BENEFITS
+        ========================= */
+
+        .pos-benefits {
+            background: #0000;
+        }
+
+        .pos-benefits-layout {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .pos-benefits-image {
+            position: relative;
+        }
+
+        .pos-benefits-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .pos-benefits-image::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(244, 16, 7, 0.18), transparent);
+            border-radius: 12px;
+        }
+
+        .pos-benefits-content h2 {
+            font-size: 23px;
+            line-height: 1.25;
+            margin-bottom: 8px;
+        }
+
+        .pos-benefits-content h2 span {
+            color: var(--pos-red);
+        }
+
+        .pos-benefits-content>p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #b9b6b6;
+            margin-bottom: 16px;
+        }
+
+        .pos-benefit-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .pos-benefit-item {
+            display: flex;
+            gap: 13px;
+            align-items: flex-start;
+        }
+
+        .pos-benefit-item i {
+            color: #f41007;
+            font-size: 19px;
+            margin-top: 3px;
+        }
+
+        .pos-benefit-item h4 {
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .pos-benefit-item p {
+            color: #b9b6b6;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        /* =========================
+           USE CASES
+        ========================= */
+
+        .pos-usecases {
+            background: #000;
+        }
+
+        .pos-use-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .pos-use-card {
+            min-height: 220px;
+            padding: 30px 20px;
+            border: 1px solid var(--pos-border);
+            border-radius: 9px;
+            background: linear-gradient(181deg, #830000, #0d0d0d);
+            transition: 0.3s;
+        }
+
+        .pos-use-card:hover {
+            background: linear-gradient(181deg, #0d0d0d, #830000);
+            border-color: var(--pos-red);
+            transform: translateY(-5px);
+        }
+
+        .pos-use-card i {
+            color: #f41007;
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        .pos-use-card h3 {
+            font-size: 15px;
+            margin-bottom: 11px;
+        }
+
+        .pos-use-card p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #b4afaf;
+        }
+
+        /* =========================
+           CENTRAL MANAGEMENT
+        ========================= */
+
+        .pos-management {
+            padding: 50px 0;
+            background: #080808;
+        }
+
+        .pos-management-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 45px;
+            padding: 45px;
+            border: 1px solid rgba(244, 16, 7, 0.25);
+            border-radius: 14px;
+            background: radial-gradient(ellipse at 90% 50%, rgb(244 16 7), transparent 50%), #000000;
+        }
+
+        .pos-management-content h2 {
+            font-size: clamp(27px, 3.5vw, 38px);
+            line-height: 1.25;
+            margin-bottom: 18px;
+        }
+
+        .pos-management-content h2 span {
+            color: var(--pos-red);
+        }
+
+        .pos-management-content p {
+            font-size: 13px;
+            line-height: 1.9;
+            color: var(--pos-text);
+            margin-bottom: 25px;
+        }
+
+        .pos-management-image img {
+            width: 100%;
+            max-height: 320px;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        /* =========================
+           CTA
+        ========================= */
+
+        .pos-cta {
+            padding: 50px 20px;
+            text-align: center;
+            background:
+                radial-gradient(ellipse at 50% 100%, rgba(244, 16, 7, 0.24), transparent 60%),
+                #050505;
+        }
+
+        .pos-cta h2 {
+            font-size: 35px;
+            margin-bottom: 18px;
+        }
+
+        .pos-cta h2 span {
+            color: #f41007;
+        }
+
+        .pos-cta p {
+            max-width: 650px;
+            margin: 0 auto 17px;
+            color: #b7b7b7;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           ANIMATIONS
+        ========================= */
+
+        .pos-reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .pos-reveal.pos-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================
+           RESPONSIVE 1024px
+        ========================= */
+
+        @media (max-width: 1024px) {
+
+
+            .pos-section {
+                padding: 80px 0;
+            }
+
+            .pos-overview-grid {
+                gap: 40px;
+            }
+
+            .pos-feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pos-work-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pos-benefits-layout {
+                gap: 35px;
+            }
+
+            .pos-use-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* =========================
+           RESPONSIVE 768px
+        ========================= */
+
+        @media (max-width: 768px) {
+
+            .pos-section {
+                padding: 65px 0;
+            }
+
+            .pos-section-heading {
+                margin-bottom: 20px;
+            }
+
+            .pos-overview-grid,
+            .pos-benefits-layout {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .pos-overview-image {
+                min-height: 350px;
+            }
+
+            .pos-overview-image img {
+                height: 350px;
+            }
+
+            .pos-overview-content {
+                order: -1;
+            }
+
+            .pos-feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+
+            .pos-feature-image {
+                height: 180px;
+            }
+
+            .pos-feature-content {
+                padding: 20px;
+            }
+
+
+            .pos-management-box {
+                grid-template-columns: 1fr;
+                padding: 30px;
+                text-align: center;
+            }
+
+            .pos-management-image {
+                order: -1;
+            }
+
+            .pos-management-content .pos-tag {
+                justify-content: center;
+            }
+        }
+
+        /* =========================
+           RESPONSIVE 480px
+        ========================= */
+
+        @media (max-width: 480px) {
+
+
+            .pos-section {
+                padding: 35px 0;
+            }
+
+            .pos-section-heading h2 {
+                font-size: 24px;
+            }
+
+            .pos-section-heading p {
+                line-height: 1.6;
+            }
+
+            .pos-section-heading p {
+                font-size: 13px;
+            }
+
+            .pos-btn {
+                padding: 13px 17px;
+                font-size: 11px;
+            }
+
+            .pos-overview-image,
+            .pos-overview-image img {
+                min-height: 270px;
+                height: 270px;
+            }
+
+            .pos-overview-content h2 {
+                font-size: 24px;
+            }
+
+            .pos-overview-content>p {
+                font-size: 11px;
+                line-height: 1.4;
+            }
+
+            .pos-overview-point p {
+                line-height: 1.7;
+            }
+
+            .pos-overview-points {
+                gap: 10px;
+            }
+
+            .pos-feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pos-feature-image {
+                height: 220px;
+            }
+
+            .pos-work-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .pos-work-card {
+                padding: 10px;
+
+            }
+
+            .pos-work-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .pos-work-card p {
+                font-size: 11px;
+                color: var(--pos-text);
+                line-height: 1.5;
+            }
+
+            .pos-benefits-content h2 {
+                font-size: 21px;
+            }
+
+            .pos-benefits-content>p {
+                font-size: 13px;
+                line-height: 1.5;
+            }
+
+            .pos-management-box {
+                gap: 7px;
+            }
+
+            .pos-benefit-list {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .pos-use-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .pos-use-card {
+                min-height: 190px;
+                padding: 22px 15px;
+            }
+
+            .pos-use-card h3 {
+                font-size: 13px;
+            }
+
+            .pos-use-card p {
+                font-size: 11px;
+            }
+
+            .pos-management-box {
+                padding: 22px;
+            }
+
+            .pos-management-image img {
+                max-height: 220px;
+            }
+
+            .pos-cta {
+                padding: 30px 20px;
+            }
+
+            .pos-cta h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="pos-page">
+        <section class="pos-banner">
+            <picture class="pos-banner-bg pos-reveal">
+                <source media="(max-width: 768px)" srcset="https://cdn.phototourl.com/anon/2026-12-04-a44d8457-9bf2-499e-8ff1-7849f71fa03d.png">
+                <img src="https://cdn.phototourl.com/anon/2026-12-04-f289b020-c5f9-4a78-80e7-d8733c2906b1.png" alt="Customer Relationship Management">
+            </picture>
+
+            <div class="pos-banner-content pos-reveal">
+
+                <p class="pos-banner-eyebrow">
+                    Point of Sale & Retail Management
+                </p>
+
+                <h1>
+                    Simplify Every Transaction
+                    <span>Smarter Retail Business</span>
+                </h1>
+
+                <p class="pos-banner-description pos-reveal pos-delay-2">
+                    Streamline retail operations with an intelligent POS solution that brings billing, barcode scanning,
+                    inventory, payments and sales reporting together in one platform. Manage daily transactions, track
+                    product availability and handle returns and discounts with centralised
+                    business control.
+                </p>
+            </div>
+        </section>
+
+
+        <section class="pos-section pos-overview">
+
+            <div class="pos-container pos-overview-grid">
+
+                <div class="pos-overview-image pos-reveal">
+
+                    <img src="https://cdn.phototourl.com/anon/2026-12-04-7313a9f6-2dc1-4032-aaef-c224b74df30e.jpg" alt="Retail POS checkout">
+
+                    <div class="pos-image-label">
+                        <i class="fa-solid fa-cash-register"></i>
+                        &nbsp; Intelligent Retail Management
+                    </div>
+
+                </div>
+
+                <div class="pos-overview-content pos-reveal">
+
+                    <span class="pos-tag">POS Overview</span>
+
+                    <h2>
+                        Complete Control Over
+                        Your <span>Retail Operations</span>
+                    </h2>
+
+                    <p>
+                        A Point of Sale system connects your billing,
+                        inventory, payments and sales operations into
+                        one organised platform. From processing customer
+                        purchases to monitoring branch performance, manage
+                        your daily business activities with greater accuracy
+                        and efficiency.
+                    </p>
+
+                    <div class="pos-overview-points">
+
+                        <div class="pos-overview-point pos-reveal pos-delay-1">
+                            <i class="fa-solid fa-receipt"></i>
+                            <div>
+                                <h4>Faster Transactions</h4>
+                                <p>Process customer bills and generate invoices quickly.</p>
+                            </div>
+                        </div>
+
+                        <div class="pos-overview-point pos-reveal pos-delay-2">
+                            <i class="fa-solid fa-boxes-stacked"></i>
+                            <div>
+                                <h4>Accurate Inventory</h4>
+                                <p>Keep track of product availability and stock movements.</p>
+                            </div>
+                        </div>
+
+                        <div class="pos-overview-point pos-reveal pos-delay-3">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <div>
+                                <h4>Business Insights</h4>
+                                <p>Monitor sales activities and business performance.</p>
+                            </div>
+                        </div>
+
+                        <div class="pos-overview-point pos-reveal pos-delay-4">
+                            <i class="fa-solid fa-building"></i>
+                            <div>
+                                <h4>Centralised Management</h4>
+                                <p>Manage multiple outlets from a unified system.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+         CORE FEATURES
+    ========================== -->
+
+        <section class="pos-section pos-features" id="pos-features">
+
+            <div class="pos-container">
+
+                <div class="pos-section-heading pos-reveal">
+
+                    <span class="pos-tag">Core Capabilities</span>
+
+                    <h2>
+                        Everything Your Business Needs
+                        <span>In One POS</span>
+                    </h2>
+
+                    <p>
+                        Simplify everyday retail activities with integrated
+                        tools designed to improve billing accuracy, inventory
+                        management and business operations.
+                    </p>
+
+                </div>
+
+
+                <div class="pos-feature-grid">
+
+                    <!-- FEATURE 1 -->
+
+                    <div class="pos-feature-card pos-reveal pos-delay-1">
+
+                        <div class="pos-feature-image pos-reveal">
+
+                            <img src="https://cdn.phototourl.com/anon/2026-12-04-62fde5f2-3708-484a-99d4-c385c55ec3dc.jpg" alt="Retail billing and payment">
+
+
+                        </div>
+
+                        <div class="pos-feature-content pos-reveal">
+
+                            <h3>Retail Billing & Invoicing</h3>
+
+                            <p>
+                                Process purchases efficiently with a streamlined
+                                checkout and billing experience.
+                            </p>
+
+                            <ul>
+                                <li><i class="fa-solid fa-check"></i> Quick retail billing</li>
+                                <li><i class="fa-solid fa-check"></i> Automated invoice generation</li>
+                                <li><i class="fa-solid fa-check"></i> Barcode-based product scanning</li>
+                                <li><i class="fa-solid fa-check"></i> Accurate transaction records</li>
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FEATURE 2 -->
+
+                    <div class="pos-feature-card pos-reveal pos-delay-2">
+
+                        <div class="pos-feature-image pos-reveal">
+
+                            <img src="https://cdn.phototourl.com/anon/2026-12-04-c0cc1f3a-2f1a-4eac-92e8-59f2663d64d0.jpg" alt="Product inventory management">
+
+                        </div>
+
+                        <div class="pos-feature-content pos-reveal">
+
+                            <h3>Product & Inventory Management</h3>
+
+                            <p>
+                                Organise product information, monitor stock
+                                and maintain accurate pricing across operations.
+                            </p>
+
+                            <ul>
+                                <li><i class="fa-solid fa-check"></i> Product catalogue management</li>
+                                <li><i class="fa-solid fa-check"></i> Product pricing updates</li>
+                                <li><i class="fa-solid fa-check"></i> Real-time stock tracking</li>
+                                <li><i class="fa-solid fa-check"></i> Inventory movement monitoring</li>
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FEATURE 3 -->
+
+                    <div class="pos-feature-card pos-reveal pos-delay-3">
+
+                        <div class="pos-feature-image pos-reveal">
+
+                            <img src="https://cdn.phototourl.com/anon/2026-12-04-64b6a8a8-40a1-49bc-b4e1-604e1fe163b6.jpg" alt="Digital payment methods">
+
+
+                        </div>
+
+                        <div class="pos-feature-content pos-reveal">
+
+                            <h3>Payments & Cash Management</h3>
+
+                            <p>
+                                Handle different payment methods and maintain
+                                organised transaction and cash records.
+                            </p>
+
+                            <ul>
+                                <li><i class="fa-solid fa-check"></i> Cash and card payments</li>
+                                <li><i class="fa-solid fa-check"></i> UPI and digital payments</li>
+                                <li><i class="fa-solid fa-check"></i> Cash register management</li>
+                                <li><i class="fa-solid fa-check"></i> Payment reconciliation</li>
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FEATURE 4 -->
+
+                    <div class="pos-feature-card pos-reveal pos-delay-4">
+
+                        <div class="pos-feature-image pos-reveal">
+
+                            <img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=900&q=85"
+                                alt="Retail product exchange">
+
+                            <div class="pos-feature-icon">
+                                <i class="fa-solid fa-arrow-rotate-left"></i>
+                            </div>
+
+                        </div>
+
+                        <div class="pos-feature-content pos-reveal">
+
+                            <h3>Returns, Exchanges & Discounts</h3>
+
+                            <p>
+                                Manage post-purchase activities with organised
+                                return, exchange and discount processing.
+                            </p>
+
+                            <ul>
+                                <li><i class="fa-solid fa-check"></i> Product return management</li>
+                                <li><i class="fa-solid fa-check"></i> Exchange processing</li>
+                                <li><i class="fa-solid fa-check"></i> Discount application</li>
+                                <li><i class="fa-solid fa-check"></i> Refund transaction tracking</li>
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FEATURE 5 -->
+
+                    <div class="pos-feature-card pos-reveal pos-delay-5">
+
+                        <div class="pos-feature-image pos-reveal">
+
+                            <img src="https://cdn.phototourl.com/anon/2026-12-04-1112decd-ab68-43d2-8f98-3dbfc973985e.jpg" alt="Sales analytics and reporting">
+
+                            <div class="pos-feature-icon">
+                                <i class="fa-solid fa-chart-column"></i>
+                            </div>
+
+                        </div>
+
+                        <div class="pos-feature-content pos-reveal">
+
+                            <h3>Sales Reporting & Centralised Control</h3>
+
+                            <p>
+                                Get a consolidated view of business activities
+                                and monitor performance across different branches.
+                            </p>
+
+                            <ul>
+                                <li><i class="fa-solid fa-check"></i> Branch-wise sales reports</li>
+                                <li><i class="fa-solid fa-check"></i> Centralised business monitoring</li>
+                                <li><i class="fa-solid fa-check"></i> Sales performance analysis</li>
+                                <li><i class="fa-solid fa-check"></i> Consolidated reporting</li>
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FEATURE 6  -->
+
+                    <div class="pos-feature-card pos-reveal pos-delay-6">
+
+                        <div class="pos-feature-image pos-reveal">
+
+                            <img src="https://cdn.phototourl.com/anon/2026-12-04-41ebac3d-613a-4b91-b863-31b01b367dd0.jpg" alt="Modern retail store checkout">
+
+                            <div class="pos-feature-icon">
+                                <i class="fa-solid fa-store"></i>
+                            </div>
+
+                        </div>
+
+                        <div class="pos-feature-content pos-reveal">
+
+                            <h3>Unified Retail Operations</h3>
+
+                            <p>
+                                Bring essential retail activities together
+                                through one organised point of sale platform.
+                            </p>
+
+                            <ul>
+                                <li><i class="fa-solid fa-check"></i> Connected business operations</li>
+                                <li><i class="fa-solid fa-check"></i> Organised transaction history</li>
+                                <li><i class="fa-solid fa-check"></i> Simplified daily workflows</li>
+                                <li><i class="fa-solid fa-check"></i> Better operational visibility</li>
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+         HOW POS WORKS
+    ========================== -->
+
+        <section class="pos-section pos-working" id="pos-working">
+
+            <div class="pos-container">
+
+                <div class="pos-section-heading pos-reveal pos-reveal">
+
+                    <span class="pos-tag pos-reveal">Simple Workflow</span>
+
+                    <h2>
+                        How Does a <span>POS System Work?</span>
+                    </h2>
+
+                    <p>
+                        From product scanning to final payment, the POS
+                        system connects every step of the retail checkout
+                        process into one smooth workflow.
+                    </p>
+
+                </div>
+
+
+                <div class="pos-work-grid pos-reveal">
+
+                    <div class="pos-work-card pos-reveal pos-delay-1">
+                        <div class="pos-work-icon">
+                            <i class="fa-solid fa-barcode"></i>
+                        </div>
+                        <h3>Scan Products</h3>
+
+                        <p>
+                            Scan product barcodes or select items from the
+                            product catalogue to add them to the bill.
+                        </p>
+                    </div>
+
+
+                    <div class="pos-work-card pos-reveal pos-delay-2">
+                        <div class="pos-work-icon">
+                            <i class="fa-solid fa-file-invoice"></i>
+                        </div>
+                        <h3>Generate Bill</h3>
+
+                        <p>
+                            The system calculates product prices, quantities,
+                            applicable discounts and the final payable amount.
+                        </p>
+                    </div>
+
+
+                    <div class="pos-work-card pos-reveal pos-delay-3">
+                        <div class="pos-work-icon">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+
+                        <h3>Process Payment</h3>
+                        <p>
+                            Accept available payment methods, complete the
+                            transaction and generate the payment receipt.
+                        </p>
+                    </div>
+
+
+                    <div class="pos-work-card pos-reveal pos-delay-4">
+                        <div class="pos-work-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <h3>Update Records</h3>
+
+                        <p>
+                            Record the sale, update inventory and make
+                            transaction information available for reporting.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+         BENEFITS
+    ========================== -->
+
+        <section class="pos-section pos-benefits">
+
+            <div class="pos-container pos-benefits-layout">
+
+                <div class="pos-benefits-image pos-reveal">
+
+                    <img src="https://cdn.phototourl.com/anon/2026-12-04-bcb55d67-6b7d-4571-825b-1044de1ff1fa.jpg" alt="Retail business management">
+
+                </div>
+
+
+                <div class="pos-benefits-content pos-reveal">
+
+                    <span class="pos-tag pos-reveal">Business Advantages</span>
+
+                    <h2>
+                        Transform Your Retail Business With
+                        <span>Smarter POS Solutions</span>
+                    </h2>
+
+                    <p>
+                        A connected POS platform helps businesses simplify
+                        everyday operations, improve transaction accuracy
+                        and gain better visibility into sales and inventory.
+                    </p>
+
+
+                    <div class="pos-benefit-list pos-reveal">
+
+                        <div class="pos-benefit-item pos-reveal">
+                            <i class="fa-solid fa-bolt"></i>
+                            <div>
+                                <h4>Faster Checkout</h4>
+                                <p>Reduce manual billing steps and streamline customer transactions.</p>
+                            </div>
+                        </div>
+
+                        <div class="pos-benefit-item pos-reveal">
+                            <i class="fa-solid fa-bullseye"></i>
+                            <div>
+                                <h4>Improved Accuracy</h4>
+                                <p>Maintain consistent pricing, billing and transaction records.</p>
+                            </div>
+                        </div>
+
+                        <div class="pos-benefit-item pos-reveal">
+                            <i class="fa-solid fa-box"></i>
+                            <div>
+                                <h4>Better Stock Control</h4>
+                                <p>Monitor inventory movements and product availability.</p>
+                            </div>
+                        </div>
+
+                        <div class="pos-benefit-item pos-reveal">
+                            <i class="fa-solid fa-chart-pie"></i>
+                            <div>
+                                <h4>Business Insights</h4>
+                                <p>Understand sales trends and branch-wise performance.</p>
+                            </div>
+                        </div>
+
+                        <div class="pos-benefit-item pos-reveal">
+                            <i class="fa-solid fa-building"></i>
+                            <div>
+                                <h4>Multi-Branch Visibility</h4>
+                                <p>Monitor operations across different retail locations.</p>
+                            </div>
+                        </div>
+
+                        <div class="pos-benefit-item pos-reveal">
+                            <i class="fa-solid fa-gears"></i>
+                            <div>
+                                <h4>Simplified Operations</h4>
+                                <p>Manage multiple retail activities through one platform.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+         INDUSTRIES / USE CASES
+    ========================== -->
+
+        <section class="pos-section pos-usecases">
+
+            <div class="pos-container pos-reveal">
+
+                <div class="pos-section-heading pos-reveal">
+
+                    <span class="pos-tag pos-reveal">Where POS Can Be Used</span>
+
+                    <h2>
+                        Designed for Different
+                        <span>Business Environments</span>
+                    </h2>
+
+                    <p>
+                        A flexible POS solution supports billing, payments
+                        and inventory operations across various business
+                        types and retail environments.
+                    </p>
+
+                </div>
+
+
+                <div class="pos-use-grid pos-reveal">
+
+                    <div class="pos-use-card pos-reveal pos-delay-1">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <h3>Retail Stores</h3>
+                        <p>
+                            Manage product sales, billing, inventory and
+                            customer purchases.
+                        </p>
+                    </div>
+
+                    <div class="pos-use-card pos-reveal pos-delay-2">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <h3>Supermarkets</h3>
+                        <p>
+                            Handle high-volume checkout, barcode scanning
+                            and product management.
+                        </p>
+                    </div>
+
+                    <div class="pos-use-card pos-reveal pos-delay-3">
+                        <i class="fa-solid fa-utensils"></i>
+                        <h3>Restaurants & Cafes</h3>
+                        <p>
+                            Process orders, payments and billing through
+                            organised POS operations.
+                        </p>
+                    </div>
+
+                    <div class="pos-use-card pos-reveal pos-delay-4">
+                        <i class="fa-solid fa-shirt"></i>
+                        <h3>Fashion & Apparel</h3>
+                        <p>
+                            Manage product variants, pricing, sales and
+                            exchange transactions.
+                        </p>
+                    </div>
+
+                    <div class="pos-use-card pos-reveal pos-delay-5">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                        <h3>Electronics Stores</h3>
+                        <p>
+                            Maintain product records, stock availability
+                            and retail invoices.
+                        </p>
+                    </div>
+
+                    <div class="pos-use-card pos-reveal pos-delay-6">
+                        <i class="fa-solid fa-pills"></i>
+                        <h3>Pharmacies</h3>
+                        <p>
+                            Organise product billing, inventory and
+                            transaction records.
+                        </p>
+                    </div>
+
+                    <div class="pos-use-card pos-reveal pos-delay-7">
+                        <i class="fa-solid fa-store"></i>
+                        <h3>Wholesale Businesses</h3>
+                        <p>
+                            Handle bulk product billing, pricing and
+                            inventory movements.
+                        </p>
+                    </div>
+
+                    <div class="pos-use-card pos-reveal pos-delay-8">
+                        <i class="fa-solid fa-building"></i>
+                        <h3>Multi-Branch Businesses</h3>
+                        <p>
+                            Monitor sales activities and operations
+                            across multiple locations.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+         CENTRAL MANAGEMENT
+    ========================== -->
+
+        <section class="pos-management">
+
+            <div class="pos-container">
+
+                <div class="pos-management-box pos-reveal">
+
+                    <div class="pos-management-content pos-reveal">
+
+                        <span class="pos-tag pos-reveal">Centralised Business Control</span>
+
+                        <h2>
+                            Manage Every Branch.
+                            <span>From One Platform.</span>
+                        </h2>
+
+                        <p>
+                            Gain a consolidated view of your retail operations
+                            through branch-wise sales reports, centralised
+                            inventory visibility and organised business records.
+                            Monitor performance and make informed decisions
+                            across all your business locations.
+                        </p>
+
+                    </div>
+
+                    <div class="pos-management-image">
+
+                        <img src="https://cdn.phototourl.com/anon/2026-12-04-ea1cef13-4d93-4010-92b9-289fa8240049.png" alt="Centralised sales analytics dashboard">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+         FINAL CTA
+    ========================== -->
+
+        <section class="pos-cta" id="pos-cta">
+
+            <div class="pos-container pos-reveal">
+                <h2>
+                    Take Your Business
+                    <span>To The Next Level</span>
+                </h2>
+
+                <p>
+                    Bring billing, inventory, payments and business reporting
+                    together with an intelligent Point of Sale solution.
+                    Make everyday retail management more organised and efficient.
+                </p>
+
+
+            </div>
+
+        </section>
+    </div>
+
+
+    <!-- ===================================== JAVASCRIPT ====================================== -->
+
+    <script>
+
+        // Scroll reveal animation
+
+        const posRevealElements = document.querySelectorAll('.pos-reveal');
+
+        const posObserver = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add('pos-visible');
+
+                    posObserver.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.12
+        });
+
+        posRevealElements.forEach(element => {
+            posObserver.observe(element);
+        });
+
+
+        // Smooth scrolling for internal links
+
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+            link.addEventListener('click', function (e) {
+
+                const targetId = this.getAttribute('href');
+
+                const target = document.querySelector(targetId);
+
+                if (target) {
+
+                    e.preventDefault();
+
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
+
+
+
+<!-- ----------------------------------------------------------------------------------------- -->

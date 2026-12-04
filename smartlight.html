@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Lighting & Electrical Control</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .sl-page {
+            width: 100%;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .sl-container {
+            width: 90%;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        /* =================================
+           HERO SECTION
+        ================================= */
+
+        .sl-hero {
+            position: relative;
+            min-height: 560px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .sl-hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .sl-hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .sl-hero-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(181deg,
+                    rgba(0, 0, 0, 0.95) 0%,
+                    rgb(145 0 0 / 52%) 40%,
+                    rgb(0 0 0 / 0%) 100%),
+                linear-gradient(0deg,
+                    #000000 0%,
+                    #08000000 35%);
+        }
+
+        .sl-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+        }
+
+        .sl-hero h1 {
+            font-size: 50px;
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -3px;
+            margin-bottom: 25px;
+        }
+
+        .sl-hero h1 span {
+            color: #f41007;
+        }
+
+        .sl-hero p {
+            max-width: 560px;
+            color: #bdbdbd;
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 35px;
+        }
+
+        /* HERO BUTTON */
+
+        .sl-hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 25px;
+            color: #fff;
+            background: #f41007;
+            border: 1px solid #f41007;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .sl-hero-btn:hover {
+            background: transparent;
+            color: #f41007;
+            transform: translateY(-3px);
+        }
+
+        .sl-hero-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .sl-hero-btn:hover i {
+            transform: translateX(5px);
+        }
+
+        /* =================================
+           INTRO SECTION
+        ================================= */
+
+        .sl-intro {
+            position: relative;
+            padding: 70px 0 35px;
+            text-align: center;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .sl-section-label {
+            display: inline-block;
+            color: #ff514b;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .sl-intro h2 {
+            max-width: 750px;
+            margin: 0 auto 22px;
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.2;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+        }
+
+        .sl-intro h2 span {
+            color: #f41007;
+        }
+
+        .sl-intro p {
+            max-width: 720px;
+            margin: auto;
+            color: #999;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* =================================
+           FACILITIES SECTION
+        ================================= */
+
+        .sl-facilities {
+            position: relative;
+            width: 100%;
+            padding: 30px 0 90px;
+            background: #000;
+        }
+
+        .sl-facilities .sl-container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        .sl-facilities-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .sl-facilities-heading h2 {
+            font-size: clamp(30px, 4vw, 44px);
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            margin-bottom: 15px;
+        }
+
+        .sl-facilities-heading h2 span {
+            color: #f41007;
+        }
+
+        .sl-facilities-heading p {
+            color: #888;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* =================================
+           IMAGE GRID
+        ================================= */
+
+        .sl-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            width: 100%;
+        }
+
+        .sl-image-card {
+            position: relative;
+            width: 100%;
+            height: 340px;
+            border-radius: 13px;
+            overflow: hidden;
+            background: #111;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            isolation: isolate;
+        }
+
+        /* CARD IMAGE */
+
+        .sl-image-card>img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.7s ease;
+            z-index: -2;
+        }
+
+        .sl-image-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top,
+                    rgba(0, 0, 0, 0.85) 0%,
+                    rgba(0, 0, 0, 0.15) 55%,
+                    transparent 100%);
+            z-index: -1;
+            transition: 0.4s ease;
+        }
+
+
+        .sl-image-title {
+            position: absolute;
+            left: 12px;
+            right: 12px;
+            bottom: 12px;
+            padding: 16px;
+            background: #f41007;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 5px;
+            transition: all 0.4s ease;
+        }
+
+        .sl-image-title h3 {
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+
+        .sl-image-details {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 13px 12px;
+            background: linear-gradient(to top, #f41007 0%, #f410079e 45%, #f4100700 100%);
+            opacity: 0;
+            transform: translateY(15px);
+            transition: all 0.45s ease;
+        }
+
+        .sl-image-details span {
+            color: #ff514b;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 13px;
+        }
+
+        .sl-image-details h3 {
+            color: #fff;
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 13px;
+        }
+
+        .sl-image-details p {
+            color: #d0d0d0;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .sl-image-details i {
+            color: #f41007;
+            font-size: 19px;
+            transition: transform 0.3s ease;
+        }
+
+        /* HOVER ANIMATION */
+
+        .sl-image-card:hover>img,
+        .sl-image-card:focus>img {
+            transform: scale(1.12);
+        }
+
+        .sl-image-card:hover .sl-image-title,
+        .sl-image-card:focus .sl-image-title {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        .sl-image-card:hover .sl-image-details,
+        .sl-image-card:focus .sl-image-details {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .sl-image-card:hover .sl-image-details i {
+            transform: translateX(7px);
+        }
+
+        .sl-image-card:focus-visible {
+            outline: 2px solid #f41007;
+            outline-offset: 4px;
+        }
+
+        .sl-living {
+            position: relative;
+            padding: 50px 0;
+            background: #080808;
+            overflow: hidden;
+        }
+
+
+        .sl-living-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            z-index: 2;
+            background: radial-gradient(ellipse at center, rgb(360 25 7 / 28%), #cc060600 65%), #050505;
+        }
+
+        .sl-living-content h2 {
+            font-size: 38px;
+            line-height: 1.2;
+            margin-bottom: 22px;
+            letter-spacing: -1.5px;
+        }
+
+        .sl-living-content h2 span {
+            color: #f41007;
+        }
+
+        .sl-living-content>p {
+            color: #999;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .sl-benefit {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .sl-benefit-icon {
+            min-width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(244, 16, 7, 0.13);
+            color: #f41007;
+            border-radius: 7px;
+        }
+
+        .sl-benefit h4 {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .sl-benefit p {
+            font-size: 12px;
+            color: #888;
+            line-height: 1.7;
+        }
+
+        /* LIVING VISUAL */
+
+        .sl-living-visual {
+            min-height: 440px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sl-visual-circle {
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border: 1px solid rgba(244, 16, 7, 0.45);
+            border-radius: 50%;
+            box-shadow:
+                0 0 35px rgba(244, 16, 7, 0.12),
+                inset 0 0 35px rgba(244, 16, 7, 0.08);
+            animation: slPulse 4s ease-in-out infinite;
+        }
+
+        .sl-visual-circle::before,
+        .sl-visual-circle::after {
+            content: "";
+            position: absolute;
+            inset: 20px;
+            border: 1px solid rgba(244, 16, 7, 0.25);
+            border-radius: 50%;
+        }
+
+        .sl-visual-circle::after {
+            inset: 45px;
+        }
+
+        .sl-light-icon {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle,
+                    rgba(244, 16, 7, 0.22),
+                    rgba(244, 16, 7, 0.03) 70%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff3932;
+            font-size: 65px;
+            text-shadow: 0 0 35px rgba(244, 16, 7, 0.7);
+        }
+
+        @keyframes slPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.06);
+                opacity: 1;
+            }
+        }
+
+        /* =================================
+           HOW IT WORKS
+        ================================= */
+
+        .sl-process {
+            padding: 30px 0;
+            background: #000;
+            text-align: center;
+            position: relative;
+        }
+
+        .sl-process-heading {
+            margin-bottom: 60px;
+        }
+
+        .sl-process-heading h2 {
+            font-size: clamp(30px, 4vw, 45px);
+            margin-bottom: 15px;
+        }
+
+        .sl-process-heading h2 span {
+            color: #f41007;
+        }
+
+        .sl-process-heading p {
+            font-size: 13px;
+            color: #888;
+        }
+
+        .sl-process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: left;
+        }
+
+        .sl-process-item {
+            padding: 30px;
+            position: relative;
+            border-top: 1px solid #f41007;
+            background: linear-gradient(180deg,
+                    rgba(244, 16, 7, 0.06),
+                    transparent);
+        }
+
+        .sl-process-item span {
+            color: #f41007;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .sl-process-item h3 {
+            font-size: 18px;
+            margin: 20px 0 12px;
+        }
+
+        .sl-process-item p {
+            color: #888;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        /* =================================
+           CTA SECTION
+        ================================= */
+
+        .sl-cta {
+            position: relative;
+            padding: 40px 20px;
+            text-align: center;
+            background:
+                radial-gradient(ellipse at center,
+                    rgba(244, 16, 7, 0.13),
+                    transparent 65%),
+                #050505;
+        }
+
+        .sl-cta h2 {
+            font-size: clamp(30px, 4vw, 48px);
+            margin-bottom: 18px;
+        }
+
+        .sl-cta h2 span {
+            color: #f41007;
+        }
+
+        .sl-cta p {
+            color: #999;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        /* =================================
+           SCROLL REVEAL
+        ================================= */
+
+        .sl-reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition:
+                opacity 0.8s ease,
+                transform 0.8s ease;
+        }
+
+        .sl-reveal.sl-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =================================
+           TABLET
+        ================================= */
+
+        @media(max-width: 1024px) {
+
+            .sl-hero {
+                min-height: 620px;
+            }
+
+            .sl-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .sl-image-card {
+                height: 320px;
+            }
+
+            .sl-living-wrapper {
+                gap: 35px;
+            }
+
+        }
+
+        /* =================================
+           MOBILE
+        ================================= */
+
+        @media(max-width: 767px) {
+
+            .sl-container {
+                width: 90%;
+            }
+
+            .sl-hero {
+                min-height: 680px;
+                align-items: center;
+            }
+
+            .sl-hero-bg img {
+                object-position: 65% center;
+            }
+
+            .sl-hero-bg::after {
+                background:
+                    linear-gradient(to bottom,
+                        rgba(0, 0, 0, 0.65),
+                        rgba(0, 0, 0, 0.55) 45%,
+                        #000 100%);
+            }
+
+            .sl-hero-content {
+                padding: 90px 0;
+                text-align: center;
+            }
+
+            .sl-hero h1 {
+                font-size: clamp(37px, 9vw, 48px);
+                letter-spacing: -1.5px;
+            }
+
+            .sl-hero p {
+                font-size: 13px;
+                line-height: 1.8;
+            }
+
+            /* INTRO */
+
+            .sl-intro {
+                padding: 70px 0 35px;
+            }
+
+            .sl-intro h2 {
+                font-size: 32px;
+            }
+
+            .sl-intro p {
+                font-size: 12px;
+            }
+
+            /* FACILITIES */
+
+            .sl-facilities {
+                padding: 30px 0 70px;
+            }
+
+            .sl-facilities-heading {
+                margin-bottom: 35px;
+            }
+
+            .sl-facilities-heading h2 {
+                font-size: 30px;
+            }
+
+            .sl-facilities-heading p {
+                font-size: 12px;
+            }
+
+            .sl-facilities .sl-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .sl-image-card {
+                height: 260px;
+                border-radius: 9px;
+            }
+
+            .sl-image-title {
+                left: 7px;
+                right: 7px;
+                bottom: 7px;
+                padding: 10px;
+            }
+
+            .sl-image-title h3 {
+                font-size: 12px;
+            }
+
+            .sl-image-details {
+                padding: 15px;
+            }
+
+            .sl-image-details span {
+                font-size: 8px;
+                margin-bottom: 8px;
+            }
+
+            .sl-image-details h3 {
+                font-size: 14px;
+                margin-bottom: 8px;
+            }
+
+            .sl-image-details p {
+                font-size: 10px;
+                line-height: 1.6;
+                margin-bottom: 10px;
+            }
+
+            .sl-image-details i {
+                font-size: 15px;
+            }
+
+
+            .sl-living {
+                padding: 80px 0;
+            }
+
+            .sl-living-wrapper {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .sl-living-content {
+                text-align: left;
+            }
+
+            .sl-living-content h2 {
+                font-size: 34px;
+            }
+
+            .sl-living-content>p {
+                font-size: 12px;
+            }
+
+            .sl-living-visual {
+                min-height: 300px;
+            }
+
+            .sl-visual-circle {
+                width: 260px;
+                height: 260px;
+            }
+
+            .sl-light-icon {
+                width: 110px;
+                height: 110px;
+                font-size: 48px;
+            }
+
+            /* PROCESS */
+
+            .sl-process {
+                padding: 80px 0;
+            }
+
+            .sl-process-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .sl-process-heading {
+                margin-bottom: 35px;
+            }
+
+            .sl-process-item {
+                padding: 25px;
+            }
+
+            /* CTA */
+
+            .sl-cta {
+                padding: 80px 20px;
+            }
+
+            .sl-cta p {
+                font-size: 12px;
+            }
+
+        }
+
+        /* =================================
+           TOUCH DEVICES
+        ================================= */
+
+        @media(hover: none) {
+
+            .sl-image-title {
+                opacity: 0;
+            }
+
+            .sl-image-details {
+                opacity: 1;
+                transform: none;
+                background: linear-gradient(to top,
+                        rgba(0, 0, 0, 0.95),
+                        rgba(0, 0, 0, 0.15));
+            }
+
+        }
+
+        /* =================================
+           SMALL MOBILE
+        ================================= */
+
+        @media(max-width: 380px) {
+
+            .sl-hero h1 {
+                font-size: 34px;
+            }
+
+            .sl-visual-circle {
+                width: 230px;
+                height: 230px;
+            }
+
+            .sl-facilities .sl-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sl-image-card {
+                height: 300px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sl-page">
+
+        <section class="sl-hero" id="sl-home">
+
+            <div class="sl-hero-bg">
+                <img src="https://cdn.phototourl.com/anon/2026-11-30-934ce76e-38ab-4194-b5d3-0237cfd45e1b.png" alt="Smart lighting technology">
+            </div>
+
+            <div class="sl-container">
+
+                <div class="sl-hero-content sl-reveal">
+
+                    <h1>
+                        Smart Lighting <br>
+                        & <span>Electrical Control</span>
+                    </h1>
+
+                    <p>
+                        Transform your space with intelligent lighting
+                        and electrical automation. Control lights, manage
+                        appliances and create personalized lighting
+                        experiences with effortless smart technology.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="sl-intro">
+
+            <div class="sl-container sl-reveal">
+
+                <span class="sl-section-label">
+                    A Smarter Way To Live
+                </span>
+
+                <h2>
+                    Lighting That Adapts <br>
+                    To <span>Your Lifestyle</span>
+                </h2>
+
+                <p>
+                    Experience a new level of convenience with smart lighting
+                    and electrical control solutions. From adjusting brightness
+                    to automating everyday lighting routines, manage your
+                    environment with intelligent technology designed around
+                    your comfort and preferences.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             FACILITIES SECTION
+        ================================= -->
+
+        <section class="sl-facilities" id="sl-facilities">
+
+            <div class="sl-container">
+
+                <div class="sl-facilities-heading sl-reveal">
+
+                    <span class="sl-section-label">
+                        What We Offer
+                    </span>
+
+                    <h2>
+                        Intelligent Control.
+                        <span>Endless Possibilities.</span>
+                    </h2>
+
+                    <p>
+                        Smart electrical solutions designed to make
+                        everyday living simpler, smarter and more efficient.
+                    </p>
+
+                </div>
+
+
+                <div class="sl-grid">
+
+                    <!-- CARD 1 -->
+
+                    <div class="sl-image-card sl-reveal" tabindex="0">
+                        <img src="https://cdn.phototourl.com/anon/2026-11-30-b5fb91b1-afcb-4012-908b-57126bc3dc69.jpg" alt="Smart Switches and Dimmers">
+                        <div class="sl-image-title">
+                            <h3>Smart Switches & Dimmers</h3>
+                        </div>
+                        <div class="sl-image-details">
+                            <h3>Smart Switches & Dimmers</h3>
+                            <p>
+                                Control lighting intensity and electrical
+                                switches with intelligent smart devices.
+                                Adjust brightness and create customized
+                                lighting scenes for every occasion.
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <!-- CARD 2 -->
+
+                    <div class="sl-image-card sl-reveal" tabindex="0">
+
+                        <img src="https://cdn.phototourl.com/anon/2026-11-30-414905b6-b754-4542-8cb0-56ed58e53215.jpg" alt="Automated Lighting Schedules">
+                        <div class="sl-image-title">
+                            <h3>Automated Lighting Schedules</h3>
+                        </div>
+                        <div class="sl-image-details">
+
+                            <h3>Automated Lighting Schedules</h3>
+                            <p> Schedule lights to turn on and off
+                                automatically. Use occupancy-based
+                                automation to manage lighting based
+                                on room activity and everyday routines.
+                             </p>
+                        </div>
+                    </div>
+
+
+                    <!-- CARD 3 -->
+
+                    <div class="sl-image-card sl-reveal" tabindex="0">
+
+                        <img src="https://cdn.phototourl.com/anon/2026-11-30-d1dcba1c-2e50-4838-8921-138e68f76fe6.jpg" alt="Centralised Smart Control">
+
+                        <div class="sl-image-title">
+                            <h3>Centralised Smart Control</h3>
+                        </div>
+                        <div class="sl-image-details">
+                            <h3>Centralised Smart Control</h3>
+                            <p>
+                                Manage connected lighting through mobile
+                                applications, smart touch panels and
+                                compatible voice assistants from one
+                                convenient interface.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- CARD 4 -->
+
+                    <div class="sl-image-card sl-reveal" tabindex="0">
+                        <img src="https://cdn.phototourl.com/anon/2026-11-30-b7b04cd5-cd38-45cf-9a28-74a2b44bb6c8.jpg" alt="Energy Efficient Lighting">
+                        <div class="sl-image-title">
+                            <h3>Energy-Efficient Management</h3>
+                        </div>
+                        <div class="sl-image-details">
+                            <h3>Energy-Efficient Management</h3>
+                            <p>
+                                Create energy-conscious lighting
+                                schedules and monitor usage to
+                                encourage efficient electricity
+                                consumption.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="sl-living">
+
+            <div class="sl-container">
+
+                <div class="sl-living-wrapper">
+
+                    <div class="sl-living-content sl-reveal">
+
+                        <span class="sl-section-label">
+                            Smarter Everyday Living
+                        </span>
+
+                        <h2>
+                            More Control More Comfort. <br>
+                            <span>Smarter Spaces.</span>
+                        </h2>
+
+                        <p>
+                            Bring your lighting and electrical systems
+                            together through intelligent automation.
+                            Create personalized environments that
+                            respond to your everyday needs.
+                        </p>
+
+
+                        <div class="sl-benefit">
+
+                            <div class="sl-benefit-icon">
+                                <i class="fa-solid fa-hand-pointer"></i>
+                            </div>
+
+                            <div>
+                                <h4>Effortless Control</h4>
+
+                                <p>
+                                    Manage connected lights and switches
+                                    through convenient smart interfaces.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="sl-benefit">
+
+                            <div class="sl-benefit-icon">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+
+                            <div>
+                                <h4>Personalized Experiences</h4>
+
+                                <p>
+                                    Create customized lighting scenes
+                                    that match different activities and moods.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="sl-benefit">
+
+                            <div class="sl-benefit-icon">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+
+                            <div>
+                                <h4>Smarter Energy Usage</h4>
+
+                                <p>
+                                    Use scheduled automation and
+                                    usage monitoring to manage electricity
+                                    more consciously.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="sl-living-visual sl-reveal">
+
+                        <!-- <div class="sl-visual-circle"></div>
+
+                        <div class="sl-light-icon">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div> -->
+
+                        <img src="https://cdn.phototourl.com/anon/2026-11-30-32ac34ec-b653-4802-97a8-e3d7d8402775.png">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             HOW IT WORKS
+        ================================= -->
+
+        <section class="sl-process">
+
+            <div class="sl-container">
+
+                <div class="sl-process-heading sl-reveal">
+
+                    <span class="sl-section-label">
+                        Simple. Smart. Connected.
+                    </span>
+
+                    <h2>
+                        A Better Way To
+                        <span>Control Your Space</span>
+                    </h2>
+
+                    <p>
+                        Experience intelligent lighting through
+                        simple and convenient control.
+                    </p>
+
+                </div>
+
+
+                <div class="sl-process-grid">
+
+                    <div class="sl-process-item sl-reveal">
+                        <h3>Connect Your Devices</h3>
+
+                        <p>
+                            Integrate compatible smart switches,
+                            dimmers and lighting devices into
+                            your smart home system.
+                        </p>
+
+                    </div>
+
+
+                    <div class="sl-process-item sl-reveal">
+                        <h3>Customize Your Settings</h3>
+
+                        <p>
+                            Configure lighting schedules,
+                            personalized scenes and automation
+                            preferences based on your needs.
+                        </p>
+
+                    </div>
+
+
+                    <div class="sl-process-item sl-reveal">
+                        <h3>Control With Ease</h3>
+
+                        <p>
+                            Manage your connected lighting
+                            through mobile apps, touch panels
+                            or compatible voice assistants.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             CTA SECTION
+        ================================= -->
+
+        <section class="sl-cta">
+
+            <div class="sl-container sl-reveal">
+
+                <span class="sl-section-label">
+                    The Future Of Smart Living
+                </span>
+
+                <h2>
+                    Make Every Space <span>Smarter.</span>
+                </h2>
+
+                <p>
+                    Discover intelligent lighting and electrical
+                    automation solutions designed for convenience,
+                    comfort and efficient everyday living.
+                </p>
+
+                <a href="#sl-home" class="sl-hero-btn">
+                    Explore Smart Living
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- =================================
+         SCROLL REVEAL SCRIPT
+    ================================= -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const revealElements = document.querySelectorAll(".sl-reveal");
+
+            const observer = new IntersectionObserver((entries) => {
+
+                entries.forEach((entry) => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("sl-visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+
+            });
+
+            revealElements.forEach((element) => {
+                observer.observe(element);
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

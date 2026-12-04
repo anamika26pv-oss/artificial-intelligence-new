@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Digital Presence & Creative Services</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            font-family: "Poppins", sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* FIXED BACKGROUND FOR DESKTOP AND MOBILE */
+
+        .winners-container {
+            position: relative;
+            isolation: isolate;
+            width: 100%;
+            min-height: 100vh;
+            padding: 70px 20px;
+            color: #fff;
+        }
+
+        .winners-container::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: radial-gradient(ellipse at 5% 30%, rgb(244 16 7 / 56%), #87252500 35%), radial-gradient(ellipse at 95% 80%, rgb(244 16 7 / 36%), #00000000 35%), #000;
+        }
+
+        .winners-container::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background: linear-gradient(180deg,
+                    rgba(0, 0, 0, 0.08),
+                    rgba(0, 0, 0, 0.35) 35%,
+                    rgba(0, 0, 0, 0.35) 70%,
+                    rgba(0, 0, 0, 0.12));
+        }
+
+        .content-wrapper {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* DIGITAL PRESENCE SECTION */
+
+        .creative-services {
+            width: 100%;
+            padding: 55px 30px;
+            border-radius: 22px;
+
+        }
+
+        .creative-heading {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 38px;
+        }
+
+        .creative-heading small {
+            display: inline-block;
+            color: #f41007;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .creative-heading h1 {
+            color: #fff;
+            font-size: clamp(25px, 3.5vw, 38px);
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 14px;
+        }
+
+        .creative-heading h1 span {
+            color: #f41007;
+        }
+
+        .creative-heading p {
+            color: #c5c5c5;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* SERVICE CARDS */
+
+        .creative-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .creative-card {
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 20px;
+            min-height: 145px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 15px;
+            background: linear-gradient(3deg, rgb(52 9 9 / 90%), rgb(0 0 0 / 95%));
+    transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+        }
+
+        .creative-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: #f41007;
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.35s ease;
+        }
+
+        .creative-card:hover {
+            transform: translateY(-6px);
+            border-color: #f41007;
+            background: linear-gradient(135deg,
+                    rgba(90, 5, 5, 0.85),
+                    rgba(8, 8, 8, 0.98));
+        }
+
+        .creative-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .creative-icon {
+            flex-shrink: 0;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: rgba(244, 16, 7, 0.13);
+            border: 1px solid rgba(244, 16, 7, 0.4);
+        }
+
+        .creative-icon i {
+            color: #f41007;
+            font-size: 21px;
+            transition: color 0.3s ease;
+        }
+
+        .creative-card:hover .creative-icon {
+            background: #f41007;
+        }
+
+        .creative-card:hover .creative-icon i {
+            color: #fff;
+        }
+
+        .creative-card h3 {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .creative-card p {
+            color: #bcbcbc;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .centered-image {
+            width: 100%;
+            max-width: 320px;
+            height: auto;
+            object-fit: contain;
+        }
+
+
+        .serial-number {
+            color: #f41007;
+            font-weight: 700;
+        }
+
+        .winner-name {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .prize {
+            display: inline-block;
+            padding: 5px 13px;
+            border-radius: 20px;
+            background: rgba(244, 16, 7, 0.17);
+            border: 1px solid rgba(244, 16, 7, 0.5);
+            color: #ff514b;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* 1024px */
+
+        @media (max-width: 1024px) {
+            .winners-container {
+                padding: 55px 18px;
+            }
+
+            .creative-services {
+                padding: 40px 25px;
+            }
+
+            .creative-card {
+                padding: 20px;
+            }
+        }
+
+        /* 768px */
+
+        @media (max-width: 768px) {
+            .winners-container {
+                padding: 40px 15px;
+            }
+
+            .winners-container::before {
+                background-position: center center;
+                background-size: cover;
+            }
+
+            .creative-services {
+                padding: 35px 20px;
+                margin-bottom: 40px;
+            }
+
+            .creative-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .creative-heading {
+                margin-bottom: 28px;
+            }
+
+            .creative-heading p {
+                font-size: 13px;
+            }
+
+            .creative-card {
+                min-height: auto;
+            }
+
+        }
+
+        /* 480px */
+
+        @media (max-width: 480px) {
+
+            .creative-services {
+                padding: 28px 15px;
+                border-radius: 16px;
+            }
+
+            .creative-heading h1 {
+                font-size: 25px;
+            }
+
+            .creative-heading small {
+                font-size: 9px;
+                letter-spacing: 2px;
+            }
+
+            .creative-card {
+                gap: 13px;
+                padding: 17px 14px;
+            }
+
+            .creative-icon {
+                width: 43px;
+                height: 43px;
+            }
+
+            .creative-icon i {
+                font-size: 18px;
+            }
+
+            .creative-card h3 {
+                font-size: 14px;
+            }
+
+            .creative-card p {
+                font-size: 12px;
+            }
+
+            .centered-image {
+                max-width: 240px;
+            }
+        }
+
+        /* REDUCED MOTION */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+
+        /* CREATIVE VISUAL SERVICES */
+
+        .creative-visual-section {
+            width: 100%;
+            padding: 55px 30px;
+            margin-bottom: 60px;
+            border-radius: 22px;
+            backdrop-filter: blur(12px);
+        }
+
+        .creative-visual-heading {
+            max-width: 750px;
+            margin: 0 auto 40px;
+            text-align: center;
+        }
+
+        .creative-visual-heading small {
+            color: #f41007;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .creative-visual-heading h2 {
+            color: #fff;
+            font-size: clamp(25px, 3vw, 36px);
+            line-height: 1.3;
+            margin: 12px 0;
+        }
+
+        .creative-visual-heading h2 span {
+            color: #f41007;
+        }
+
+        .creative-visual-heading p {
+            color: #bcbcbc;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .creative-visual-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .creative-visual-card {
+            overflow: hidden;
+            border: 1px solid rgba(244, 16, 7, 0.25);
+            border-radius: 16px;
+            background: linear-gradient(145deg, #240606, #080808 65%);
+            transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+            box-shadow: 0 6px 6px rgb(195 24 24);
+        }
+
+        .creative-visual-card:hover {
+            transform: translateY(-8px);
+            border-color: #f41007;
+            box-shadow: 0 12px 35px rgba(244, 16, 7, 0.2);
+        }
+
+        .creative-visual-image {
+            position: relative;
+            height: 230px;
+            overflow: hidden;
+        }
+
+        .creative-visual-image::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg,
+                    transparent 50%,
+                    rgba(0, 0, 0, .7));
+        }
+
+        .creative-visual-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .6s ease;
+        }
+
+        .creative-visual-card:hover .creative-visual-image img {
+            transform: scale(1.08);
+        }
+
+        .creative-visual-content {
+            padding: 25px 22px 28px;
+        }
+
+        .creative-visual-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            border-radius: 11px;
+            background: rgba(244, 16, 7, .15);
+            border: 1px solid rgba(244, 16, 7, .4);
+        }
+
+        .creative-visual-icon i {
+            color: #f41007;
+            font-size: 19px;
+        }
+
+        .creative-visual-content h3 {
+            color: #fff;
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .creative-visual-content p {
+            color: #bcbcbc;
+            font-size: 12px;
+            line-height: 1.9;
+            min-height: 90px;
+        }
+
+        @media (max-width: 1024px) {
+            .creative-visual-section {
+                padding: 40px 22px;
+            }
+
+            .creative-visual-grid {
+                gap: 15px;
+            }
+
+            .creative-visual-image {
+                height: 190px;
+            }
+
+            .creative-visual-content {
+                padding: 20px 16px;
+            }
+        }
+
+        /* TABLET - 768px */
+
+        @media (max-width: 768px) {
+            .creative-visual-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .creative-visual-image {
+                height: 210px;
+            }
+
+            .creative-visual-content p {
+                min-height: auto;
+            }
+        }
+
+        /* MOBILE - 480px */
+
+        @media (max-width: 480px) {
+            .creative-visual-section {
+                padding: 30px 14px;
+                border-radius: 16px;
+            }
+
+            .creative-visual-heading {
+                margin-bottom: 25px;
+            }
+
+            .creative-visual-heading h2 {
+                font-size: 24px;
+            }
+
+            .creative-visual-heading p {
+                font-size: 12px;
+            }
+
+            .creative-visual-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .creative-visual-image {
+                height: 210px;
+            }
+
+            .creative-visual-content {
+                padding: 20px;
+            }
+        }
+
+        /* =====================================
+   SOCIAL MEDIA CREATIVE SECTION
+===================================== */
+
+        .wa-social-section {
+            position: relative;
+            width: 100%;
+            padding: 75px 20px;
+            overflow: hidden;
+        }
+
+        .wa-social-section .wa-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .wa-social-section .wa-custom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 30px;
+        }
+
+        /* IMAGE */
+
+        .wa-social-section .wa-custom-image {
+            position: relative;
+            width: 100%;
+            height: 480px;
+            overflow: hidden;
+            border-radius: 18px;
+            border: 1px solid rgba(244, 16, 7, 0.35);
+            background: #160606;
+        }
+
+        .wa-social-section .wa-custom-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .wa-social-section .wa-custom-image:hover img {
+            transform: scale(1.06);
+        }
+
+        .wa-social-section .wa-social-image::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg,
+                    transparent 55%,
+                    rgba(0, 0, 0, 0.75));
+            pointer-events: none;
+        }
+
+        .wa-social-image-label {
+            position: absolute;
+            z-index: 2;
+            bottom: 22px;
+            left: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 17px;
+            border: 1px solid rgba(244, 16, 7, 0.5);
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            backdrop-filter: blur(8px);
+        }
+
+        .wa-social-image-label i {
+            color: #f41007;
+            font-size: 17px;
+        }
+
+        /* CONTENT */
+
+        .wa-social-section .wa-custom-content {
+            width: 100%;
+        }
+
+        .wa-social-section .wa-label {
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #f41007;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+        }
+
+        .wa-social-section .wa-heading {
+            color: #fff;
+            font-size: clamp(27px, 3vw, 39px);
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+
+        .wa-social-section .wa-red {
+            display: inline;
+            color: #f41007;
+        }
+
+        .wa-social-section .wa-description {
+            color: #bcbcbc;
+            font-size: 13px;
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        /* SERVICE LIST */
+
+        .wa-social-section .wa-custom-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px 12px;
+            list-style: none;
+            margin-bottom: 28px;
+        }
+
+        .wa-social-section .wa-custom-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: #e4e4e4;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .wa-social-section .wa-custom-list li i {
+            flex-shrink: 0;
+            margin-top: 3px;
+            color: #f41007;
+            font-size: 13px;
+        }
+
+        /* SOCIAL PLATFORMS */
+
+        .wa-social-platforms {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .wa-social-platforms>span {
+            color: #999;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .wa-social-icons {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+        }
+
+        .wa-social-icons i {
+            color: #f41007;
+            font-size: 19px;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .wa-social-icons i:hover {
+            color: #fff;
+            transform: translateY(-4px);
+        }
+
+        /* =====================================
+   TABLET - 1024px
+===================================== */
+
+        @media (max-width: 1024px) {
+
+            .wa-social-section {
+                padding: 60px 25px;
+            }
+
+            .wa-social-section .wa-custom-grid {
+                gap: 30px;
+            }
+
+            .wa-social-section .wa-custom-image {
+                height: 430px;
+            }
+
+            .wa-social-section .wa-heading {
+                font-size: 30px;
+            }
+
+            .wa-social-section .wa-custom-list {
+                gap: 12px 8px;
+            }
+
+        }
+
+        /* =====================================
+   TABLET - 768px
+===================================== */
+
+        @media (max-width: 768px) {
+
+            .wa-social-section {
+                padding: 50px 20px;
+            }
+
+            .wa-social-section .wa-custom-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .wa-social-section .wa-custom-image {
+                height: 380px;
+            }
+
+            .wa-social-section .wa-heading {
+                font-size: 32px;
+            }
+
+            .wa-social-section .wa-description {
+                font-size: 13px;
+            }
+
+            .wa-social-section .wa-custom-list {
+                grid-template-columns: 1fr 1fr;
+            }
+
+        }
+
+        /* =====================================
+   MOBILE - 480px
+===================================== */
+
+        @media (max-width: 480px) {
+
+            .wa-social-section {
+                padding: 40px 15px;
+            }
+
+            .wa-social-section .wa-custom-grid {
+                gap: 25px;
+            }
+
+            .wa-social-section .wa-custom-image {
+                height: 260px;
+                border-radius: 13px;
+            }
+
+            .wa-social-image-label {
+                bottom: 15px;
+                left: 15px;
+                font-size: 11px;
+            }
+
+            .wa-social-section .wa-label {
+                font-size: 9px;
+                letter-spacing: 1.8px;
+            }
+
+            .wa-social-section .wa-heading {
+                font-size: 26px;
+                margin-bottom: 15px;
+            }
+
+            .wa-social-section .wa-description {
+                font-size: 12px;
+                line-height: 1.8;
+            }
+
+            .wa-social-section .wa-custom-list {
+                grid-template-columns: 1fr;
+                gap: 13px;
+            }
+
+            .wa-social-section .wa-custom-list li {
+                font-size: 12px;
+            }
+
+            .wa-social-platforms {
+                flex-wrap: wrap;
+                gap: 14px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="winners-container">
+
+        <div class="content-wrapper">
+
+            <!-- DIGITAL PRESENCE & CREATIVE SERVICES -->
+
+            <section class="creative-services">
+
+                <div class="creative-heading">
+
+                    <small>DESIGN • CREATE • GROW</small>
+
+                    <h1>
+                        Digital Presence &amp;
+                        <span>Creative Services</span>
+                    </h1>
+
+                    <p>
+                        Build a powerful digital identity through creative design,
+                        engaging content and strategic digital experiences.
+                    </p>
+
+                </div>
+
+                <div class="creative-grid">
+
+                    <div class="creative-card">
+
+                        <div class="creative-icon">
+                            <i class="fa-solid fa-pen-ruler"></i>
+                        </div>
+
+                        <div>
+                            <h3>Website Design &amp; UI/UX</h3>
+                            <p>
+                                Modern website layouts, intuitive user experiences
+                                and responsive interfaces that make every interaction
+                                meaningful.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="creative-card">
+
+                        <div class="creative-icon">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        </div>
+
+                        <div>
+                            <h3>SEO &amp; Content Strategy</h3>
+                            <p>
+                                Search engine optimisation and strategic content
+                                planning to improve online visibility and reach
+                                the right audience.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="creative-card">
+
+                        <div class="creative-icon">
+                            <i class="fa-solid fa-hashtag"></i>
+                        </div>
+
+                        <div>
+                            <h3>Social Media Creatives</h3>
+                            <p>
+                                Eye-catching social media designs, promotional
+                                creatives and campaign assets that strengthen
+                                brand engagement.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="creative-card">
+
+                        <div class="creative-icon">
+                            <i class="fa-solid fa-photo-film"></i>
+                        </div>
+
+                        <div>
+                            <h3>Photography &amp; Video Editing</h3>
+                            <p>
+                                Professional product photography, engaging video
+                                edits and digital content that highlight your
+                                products and brand.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <section class="creative-visual-section">
+
+                <div class="creative-visual-heading">
+                    <small>OUR CREATIVE EXPERTISE</small>
+                    <h2>Visual Content That <span>Makes an Impact</span></h2>
+                    <p>
+                        Transform your products and ideas into compelling visual
+                        experiences through professional photography, video editing
+                        and creative digital content.
+                    </p>
+                </div>
+
+                <div class="creative-visual-grid">
+
+                    <!-- PRODUCT PHOTOGRAPHY -->
+
+                    <div class="creative-visual-card">
+
+                        <div class="creative-visual-image">
+                            <img src="https://cdn.phototourl.com/anon/2026-12-03-a97489c1-721c-4f21-aaa1-d85cf941712b.webp" alt="Product Photography">
+
+                        </div>
+
+                        <div class="creative-visual-content">
+                            <div class="creative-visual-icon">
+                                <i class="fa-solid fa-camera"></i>
+                            </div>
+
+                            <h3>Product Photography</h3>
+
+                            <p>
+                                Showcase products with professional photography,
+                                detailed compositions and visually appealing
+                                presentations that highlight every feature.
+                            </p>
+
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- VIDEO EDITING -->
+
+                    <div class="creative-visual-card">
+
+                        <div class="creative-visual-image">
+                            <img src="https://cdn.phototourl.com/anon/2026-12-03-fe09c39f-9067-4a6a-ad9d-59afe2a83850.jpg" alt="Professional Video Editing">
+
+                        </div>
+
+                        <div class="creative-visual-content">
+                            <div class="creative-visual-icon">
+                                <i class="fa-solid fa-film"></i>
+                            </div>
+
+                            <h3>Video Editing</h3>
+
+                            <p>
+                                Create engaging promotional videos, product
+                                demonstrations and cinematic content with
+                                professional editing and smooth visual transitions.
+                            </p>
+
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DIGITAL CONTENT -->
+
+                    <div class="creative-visual-card">
+
+                        <div class="creative-visual-image">
+                            <img src="https://cdn.phototourl.com/anon/2026-12-03-f5c5fe71-c45f-40b1-8b42-454c98d15278.jpg" alt="Digital Content Creation">
+
+                        </div>
+
+                        <div class="creative-visual-content">
+                            <div class="creative-visual-icon">
+                                <i class="fa-solid fa-pen-nib"></i>
+                            </div>
+
+                            <h3>Digital Content Creation</h3>
+
+                            <p>
+                                Design attractive social media creatives,
+                                promotional banners and digital campaign materials
+                                that maintain a consistent and memorable brand identity.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section class="wa-custom wa-social-section">
+
+                <div class="wa-container">
+
+                    <div class="wa-custom-grid wa-reveal">
+
+                        <!-- LEFT IMAGE -->
+
+                        <div class="wa-custom-image wa-social-image">
+
+                            <img src="https://cdn.phototourl.com/anon/2026-12-03-4f706f85-9fda-4202-8253-a0d23c512ded.jpg" alt="Social media creative design and digital campaigns">
+
+                            <div class="wa-social-image-label">
+                                <i class="fa-solid fa-bullhorn"></i>
+                                Creative Campaigns
+                            </div>
+
+                        </div>
+
+                        <!-- RIGHT CONTENT -->
+
+                        <div class="wa-custom-content">
+
+                            <span class="wa-label">
+                                SOCIAL MEDIA & DIGITAL CAMPAIGNS
+                            </span>
+
+                            <h2 class="wa-heading">
+                                Creative Designs That
+                                <span class="wa-red">Make Your Brand Stand Out</span>
+                            </h2>
+
+                            <p class="wa-description">
+                                Create a strong digital presence with engaging social
+                                media creatives and campaign visuals. From promotional
+                                designs to branded content, we create visuals that
+                                capture attention and strengthen brand identity.
+                            </p>
+
+                            <ul class="wa-custom-list">
+
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Social Media Post Designs
+                                </li>
+
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Promotional Banners & Creatives
+                                </li>
+
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Digital Advertising Campaigns
+                                </li>
+
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Brand Identity & Visual Consistency
+                                </li>
+
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Festival & Seasonal Campaigns
+                                </li>
+
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Social Media Story Designs
+                                </li>
+
+                            </ul>
+
+                            <div class="wa-social-platforms">
+
+                                <span>CREATIVE FOR</span>
+
+                                <div class="wa-social-icons">
+                                    <i class="fa-brands fa-instagram"></i>
+                                    <i class="fa-brands fa-facebook-f"></i>
+                                    <i class="fa-brands fa-linkedin-in"></i>
+                                    <i class="fa-brands fa-youtube"></i>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

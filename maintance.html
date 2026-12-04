@@ -1,0 +1,995 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maintenance & Support | Technology Solutions</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --red: #f41007;
+            --black: #000;
+            --white: #fff;
+            --gray: #aaa;
+            --dark: #101010;
+        }
+
+        .ms-container {
+            width: 90%;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        /* HERO SECTION */
+
+        .ms-hero {
+            min-height: 680px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: #000;
+            padding: 100px 0;
+        }
+
+        .ms-hero::before {
+            content: "";
+            position: absolute;
+            width: 550px;
+            height: 550px;
+            background: var(--red);
+            filter: blur(180px);
+            opacity: .16;
+            right: -150px;
+            top: 10%;
+            border-radius: 50%;
+        }
+
+        .ms-hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            align-items: center;
+            gap: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .ms-eyebrow {
+            color: var(--red);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+            display: inline-block;
+        }
+
+        .ms-hero h1 {
+            font-size:50px;
+            line-height: 1.12;
+            font-weight: 800;
+            margin-bottom: 25px;
+            letter-spacing: -2px;
+        }
+
+        .ms-hero h1 span {
+            color: var(--red);
+            display: inline-block;
+            animation: msTextGlow 2.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes msTextGlow {
+            from {
+                text-shadow: 0 0 5px rgba(244,16,7,.2);
+            }
+            to {
+                text-shadow: 0 0 25px rgba(244,16,7,.7);
+            }
+        }
+
+        .ms-hero-description {
+            color: #aaa;
+            font-size: 16px;
+            line-height: 1.9;
+            max-width: 560px;
+            margin-bottom: 32px;
+        }
+
+        .ms-hero-image {
+            position: relative;
+        }
+
+        .ms-hero-image img {
+            width: 100%;
+            height: 460px;
+            object-fit: cover;
+            border-radius: 12px;
+            filter: brightness(.75);
+            border: 1px solid rgba(244,16,7,.35);
+        }
+
+        .ms-image-glow {
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            background: var(--red);
+            filter: blur(110px);
+            opacity: .3;
+            bottom: -40px;
+            left: -40px;
+            z-index: -1;
+        }
+
+        @keyframes msFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* SECTION COMMON */
+
+        .ms-section {
+            padding: 50px 0;
+            position: relative;
+        }
+
+        .ms-section-heading {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 55px;
+        }
+
+        .ms-section-heading span {
+            color: var(--red);
+            font-size: 13px;
+            letter-spacing: 3px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .ms-section-heading h2 {
+            font-size: clamp(30px, 4vw, 44px);
+            margin: 16px 0;
+            line-height: 1.2;
+        }
+
+        .ms-section-heading h2 strong {
+            color: var(--red);
+        }
+
+        .ms-section-heading p {
+            color: var(--gray);
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        /* INTRO SECTION */
+
+        .ms-intro {
+            background: #080808;
+        }
+
+        .ms-intro-grid {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .ms-intro-image img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid #292929;
+        }
+
+        .ms-intro-content h2 {
+            font-size: 38px;
+            line-height: 1.25;
+            margin-bottom: 22px;
+        }
+
+        .ms-intro-content h2 span {
+            color: var(--red);
+        }
+
+        .ms-intro-content p {
+            color: #aaa;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 18px;
+        }
+
+        .ms-intro-points {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 28px;
+        }
+
+        .ms-intro-point {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            color: #ddd;
+            font-size: 14px;
+        }
+
+        .ms-intro-point i {
+            color: var(--red);
+            font-size: 17px;
+        }
+
+        /* SERVICES */
+
+        .ms-services {
+            background: #000;
+        }
+
+        .ms-service-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .ms-service-card {
+            background: #101010;
+            border: 1px solid #252525;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: .4s ease;
+        }
+
+        .ms-service-card:hover {
+            transform: translateY(-9px);
+            border-color: var(--red);
+            box-shadow: 0 15px 40px rgba(244,16,7,.12);
+        }
+
+        .ms-service-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            filter: brightness(.75);
+            transition: .5s ease;
+        }
+
+        .ms-service-card:hover img {
+            transform: scale(1.04);
+            filter: brightness(1);
+        }
+
+        .ms-service-content {
+            padding: 15px;
+            position: relative;
+        }
+
+        .ms-service-icon {
+            width: 52px;
+            height: 52px;
+            background: rgba(244,16,7,.12);
+            color: var(--red);
+            border: 1px solid rgba(244,16,7,.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 22px;
+            margin-bottom: 13px;
+        }
+
+        .ms-service-content h3 {
+            font-size: 18px;
+            margin-bottom: 13px;
+        }
+
+        .ms-service-content p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .ms-service-list {
+            list-style: none;
+        }
+
+        .ms-service-list li {
+            color: #ccc;
+            font-size: 13px;
+            margin-top: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .ms-service-list i {
+            color: var(--red);
+            margin-top: 3px;
+        }
+
+        /* WHY CHOOSE US */
+
+        .ms-why {
+            background: #090909;
+        }
+
+        .ms-why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .ms-why-card {
+            background: #111;
+            border: 1px solid #252525;
+            padding: 30px 22px;
+            border-radius: 8px;
+            text-align: center;
+            transition: .35s;
+        }
+
+        .ms-why-card:hover {
+            border-color: var(--red);
+            transform: translateY(-7px);
+        }
+
+        .ms-why-card i {
+            color: var(--red);
+            font-size: 32px;
+            margin-bottom: 22px;
+        }
+
+        .ms-why-card h3 {
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .ms-why-card p {
+            color: #999;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* PROCESS */
+
+        .ms-process {
+            background: #000;
+        }
+
+        .ms-process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .ms-process-card {
+            position: relative;
+            padding: 30px 23px;
+            border-top: 2px solid var(--red);
+            background: #101010;
+            border-radius: 5px;
+        }
+
+        .ms-process-number {
+            font-size: 38px;
+            font-weight: 800;
+            color: rgba(244,16,7,.35);
+            margin-bottom: 18px;
+        }
+
+        .ms-process-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .ms-process-card p {
+            color: #999;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* CTA */
+
+        .ms-cta {
+            padding: 85px 20px;
+            background:
+                linear-gradient(rgba(0,0,0,.88), rgba(0,0,0,.92)),
+                url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85");
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+        }
+
+        .ms-cta h2 {
+            font-size: clamp(30px, 4vw, 45px);
+            margin-bottom: 18px;
+        }
+
+        .ms-cta h2 span {
+            color: var(--red);
+        }
+
+        .ms-cta p {
+            color: #bbb;
+            max-width: 650px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        /* SCROLL REVEAL */
+
+        .ms-reveal {
+            opacity: 0;
+            transform: translateY(45px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .ms-reveal.ms-active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .ms-reveal-left {
+            opacity: 0;
+            transform: translateX(-45px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .ms-reveal-left.ms-active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .ms-reveal-right {
+            opacity: 0;
+            transform: translateX(45px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .ms-reveal-right.ms-active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 992px) {
+            .ms-hero-grid {
+                gap: 30px;
+            }
+
+            .ms-why-grid,
+            .ms-process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .ms-intro-grid {
+                gap: 35px;
+            }
+        }
+
+        @media(max-width: 768px) {
+            .ms-container {
+                width: 90%;
+            }
+
+            .ms-hero {
+                padding: 80px 0;
+            }
+
+            .ms-hero-grid,
+            .ms-intro-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ms-hero h1 {
+                font-size: 43px;
+            }
+
+            .ms-hero-image img {
+                height: 350px;
+            }
+
+            .ms-section {
+                padding: 75px 0;
+            }
+
+            .ms-intro-image img {
+                height: 330px;
+            }
+
+            .ms-intro-content h2 {
+                font-size: 31px;
+            }
+
+            .ms-service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ms-section-heading {
+                margin-bottom: 38px;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .ms-hero h1 {
+                font-size: 35px;
+                letter-spacing: -1px;
+            }
+
+            .ms-hero-description {
+                font-size: 14px;
+            }
+
+            .ms-hero-image img {
+                height: 270px;
+            }
+
+            .ms-section {
+                padding: 60px 0;
+            }
+
+            .ms-section-heading h2 {
+                font-size: 29px;
+            }
+
+            .ms-intro-content h2 {
+                font-size: 27px;
+            }
+
+            .ms-intro-points {
+                grid-template-columns: 1fr;
+            }
+
+            .ms-why-grid,
+            .ms-process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ms-service-content {
+                padding: 22px;
+            }
+
+            .ms-service-card img {
+                height: 190px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+
+            .ms-reveal,
+            .ms-reveal-left,
+            .ms-reveal-right {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO SECTION -->
+    <section class="ms-hero">
+        <div class="ms-container ms-hero-grid">
+
+            <div class="ms-hero-content ms-reveal-left">
+                <span class="ms-eyebrow">Reliable Technology Care</span>
+
+                <h1>
+                    Maintenance &<br>
+                    <span>Support</span> That Keeps<br>
+                    You Moving.
+                </h1>
+
+                <p class="ms-hero-description">
+                    Keep your digital systems secure, stable and performing
+                    at their best. From fixing technical issues to regular
+                    updates and continuous monitoring, we help your business
+                    operate without interruptions.
+                </p>
+            </div>
+
+            <div class="ms-hero-image ms-reveal-right">
+                <img
+                    src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1000&q=85"
+                    alt="Technical maintenance and IT support">
+
+                <div class="ms-image-glow"></div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- INTRODUCTION -->
+    <section class="ms-section ms-intro">
+        <div class="ms-container ms-intro-grid">
+
+            <div class="ms-intro-image ms-reveal-left">
+                <img
+                    src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1000&q=85"
+                    alt="IT professionals providing technical support">
+            </div>
+
+            <div class="ms-intro-content ms-reveal-right">
+
+                <span class="ms-eyebrow">Complete Technical Care</span>
+
+                <h2>
+                    Your Technology,<br>
+                    Our <span>Responsibility.</span>
+                </h2>
+
+                <p>
+                    Technology needs continuous attention to remain reliable.
+                    Even a small technical issue can affect productivity,
+                    customer experience and business operations.
+                </p>
+
+                <p>
+                    Our maintenance and support services help prevent
+                    unexpected problems, resolve existing issues and keep
+                    your systems updated. We focus on long-term performance,
+                    security and reliability so you can focus on growing
+                    your business.
+                </p>
+
+                <div class="ms-intro-points">
+                    <div class="ms-intro-point">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Proactive Maintenance
+                    </div>
+
+                    <div class="ms-intro-point">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Reliable Technical Support
+                    </div>
+
+                    <div class="ms-intro-point">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Improved Performance
+                    </div>
+
+                    <div class="ms-intro-point">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Enhanced Security
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SERVICES -->
+    <section class="ms-section ms-services" id="ms-services">
+
+        <div class="ms-container">
+
+            <div class="ms-section-heading ms-reveal">
+                <span>What We Do</span>
+                <h2>Complete <strong>Maintenance</strong> & Support Solutions</h2>
+                <p>
+                    We provide ongoing technical care to maintain the health,
+                    security and efficiency of your digital platforms.
+                </p>
+            </div>
+
+            <div class="ms-service-grid">
+
+                <!-- SERVICE 1 -->
+                <div class="ms-service-card ms-reveal">
+
+                    <div class="ms-service-content">
+
+                        <div class="ms-service-icon">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+
+                        <h3>Bug Fixing & Troubleshooting</h3>
+
+                        <p>
+                            Technical issues can interrupt your business
+                            operations. We identify the root cause of problems
+                            and implement effective solutions to restore
+                            smooth functionality.
+                        </p>
+
+                        <ul class="ms-service-list">
+                            <li><i class="fa-solid fa-check"></i> Bug identification and resolution</li>
+                            <li><i class="fa-solid fa-check"></i> Technical error troubleshooting</li>
+                            <li><i class="fa-solid fa-check"></i> Website and application performance optimisation</li>
+                        </ul>
+
+                    </div>
+                </div>
+
+
+                <!-- SERVICE 2 -->
+                <div class="ms-service-card ms-reveal">
+
+                    <div class="ms-service-content">
+
+                        <div class="ms-service-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+
+                        <h3>Security Updates & Upgrades</h3>
+
+                        <p>
+                            Keep your systems protected and up to date with
+                            regular security improvements, software updates
+                            and technology upgrades.
+                        </p>
+
+                        <ul class="ms-service-list">
+                            <li><i class="fa-solid fa-check"></i> Security patches and vulnerability fixes</li>
+                            <li><i class="fa-solid fa-check"></i> Software and version upgrades</li>
+                            <li><i class="fa-solid fa-check"></i> Feature improvements and enhancements</li>
+                        </ul>
+
+                    </div>
+                </div>
+
+
+                <!-- SERVICE 3 -->
+                <div class="ms-service-card ms-reveal">
+
+                    <div class="ms-service-content">
+
+                        <div class="ms-service-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+
+                        <h3>Monitoring & Backup Planning</h3>
+
+                        <p>
+                            Maintain system stability through continuous
+                            monitoring and structured backup planning.
+                            Identify potential risks before they become
+                            major problems.
+                        </p>
+
+                        <ul class="ms-service-list">
+                            <li><i class="fa-solid fa-check"></i> System health and uptime monitoring</li>
+                            <li><i class="fa-solid fa-check"></i> Regular data backup planning</li>
+                            <li><i class="fa-solid fa-check"></i> Performance and issue tracking</li>
+                        </ul>
+
+                    </div>
+                </div>
+
+
+                <!-- SERVICE 4 -->
+                <div class="ms-service-card ms-reveal">
+                    <div class="ms-service-content">
+
+                        <div class="ms-service-icon">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+
+                        <h3>Technical Support & Documentation</h3>
+
+                        <p>
+                            Get assistance when you need it. We provide
+                            technical guidance, clear documentation and
+                            onboarding support to help users work confidently
+                            with your systems.
+                        </p>
+
+                        <ul class="ms-service-list">
+                            <li><i class="fa-solid fa-check"></i> Ongoing technical assistance</li>
+                            <li><i class="fa-solid fa-check"></i> System documentation and guides</li>
+                            <li><i class="fa-solid fa-check"></i> User onboarding and guidance</li>
+                        </ul>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- WHY CHOOSE US -->
+    <section class="ms-section ms-why">
+
+        <div class="ms-container">
+
+            <div class="ms-section-heading ms-reveal">
+                <span>Why Choose Us</span>
+                <h2>More Than Just <strong>Technical Support</strong></h2>
+                <p>
+                    We take a proactive approach to technology maintenance,
+                    helping your business stay reliable and ready for what
+                    comes next.
+                </p>
+            </div>
+
+            <div class="ms-why-grid">
+
+                <div class="ms-why-card ms-reveal">
+                    <i class="fa-solid fa-bolt"></i>
+                    <h3>Faster Issue Resolution</h3>
+                    <p>
+                        Identify and resolve technical problems efficiently
+                        to reduce downtime.
+                    </p>
+                </div>
+
+                <div class="ms-why-card ms-reveal">
+                    <i class="fa-solid fa-lock"></i>
+                    <h3>Improved Security</h3>
+                    <p>
+                        Keep your platforms protected through regular updates
+                        and security improvements.
+                    </p>
+                </div>
+
+                <div class="ms-why-card ms-reveal">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <h3>Better Performance</h3>
+                    <p>
+                        Optimise system performance for a smoother and more
+                        reliable experience.
+                    </p>
+                </div>
+
+                <div class="ms-why-card ms-reveal">
+                    <i class="fa-solid fa-users"></i>
+                    <h3>Ongoing Assistance</h3>
+                    <p>
+                        Get continued technical guidance and support whenever
+                        your systems need attention.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- OUR PROCESS -->
+    <section class="ms-section ms-process">
+
+        <div class="ms-container">
+
+            <div class="ms-section-heading ms-reveal">
+                <span>Our Approach</span>
+                <h2>A Simple Process for <strong>Reliable Systems</strong></h2>
+                <p>
+                    Our structured maintenance approach helps keep your
+                    technology running smoothly at every stage.
+                </p>
+            </div>
+
+            <div class="ms-process-grid">
+
+                <div class="ms-process-card ms-reveal">
+                    <div class="ms-process-number">01</div>
+                    <h3>Analyse</h3>
+                    <p>
+                        Review your existing systems, identify issues and
+                        understand your technical requirements.
+                    </p>
+                </div>
+
+                <div class="ms-process-card ms-reveal">
+                    <div class="ms-process-number">02</div>
+                    <h3>Maintain</h3>
+                    <p>
+                        Fix bugs, apply updates and optimise system
+                        functionality for better performance.
+                    </p>
+                </div>
+
+                <div class="ms-process-card ms-reveal">
+                    <div class="ms-process-number">03</div>
+                    <h3>Monitor</h3>
+                    <p>
+                        Track system performance, review potential risks
+                        and plan regular backups.
+                    </p>
+                </div>
+
+                <div class="ms-process-card ms-reveal">
+                    <div class="ms-process-number">04</div>
+                    <h3>Support</h3>
+                    <p>
+                        Provide technical assistance, documentation and
+                        user guidance for ongoing operations.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CTA -->
+    <section class="ms-cta">
+        <div class="ms-container ms-reveal">
+
+            <span class="ms-eyebrow">Keep Your Systems Running</span>
+
+            <h2>
+                Need Reliable <span>Maintenance & Support?</span>
+            </h2>
+
+            <p>
+                Let us take care of your technical systems with proactive
+                maintenance, timely updates and dependable support.
+                Focus on your business while we help keep your technology
+                running at its best.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- SCROLL ANIMATION SCRIPT -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const revealElements = document.querySelectorAll(
+                ".ms-reveal, .ms-reveal-left, .ms-reveal-right"
+            );
+
+            const observer = new IntersectionObserver((entries, observer) => {
+
+                entries.forEach((entry) => {
+
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("ms-active");
+                        observer.unobserve(entry.target);
+                    }
+
+                });
+
+            }, {
+                threshold: 0.15
+            });
+
+            revealElements.forEach((element) => {
+                observer.observe(element);
+            });
+
+        });
+    </script>
+
+</body>
+</html>

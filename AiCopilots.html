@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Copilots & Digital Coworkers</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .ai-container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ================= REVEAL ANIMATION ================= */
+        .ai-reveal {
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .ai-reveal.ai-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ai-reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+
+        /* ================= HERO SECTION ================= */
+        .ai-copilots-hero {
+            position: relative;
+            padding: 100px 0 60px;
+            background: #000;
+            overflow: hidden;
+        }
+
+        .ai-copilots-hero::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(244, 16, 7, 0.15) 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+            filter: blur(50px);
+            z-index: 1;
+        }
+
+        .ai-copilots-hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .ai-copilots-hero h1 span {
+            color: #f41007;
+        }
+
+        .ai-copilots-hero p {
+            font-size: 16px;
+            color: #b4b4b4;
+            max-width: 850px;
+            line-height: 1.8;
+        }
+
+        /* ================= TABLE SECTION ================= */
+        .ai-table-section {
+            padding: 20px 0 100px;
+            background: #000;
+        }
+
+        .ai-table-wrapper {
+                background: linear-gradient(90deg, #ff1a00, #000000);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .ai-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .ai-table th {
+            background: rgb(45 32 32 / 95%);
+            padding: 22px 25px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+
+        .ai-table td {
+            padding: 20px 25px;
+            font-size: 14.5px;
+            color: #d1d1d1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            transition: background 0.3s ease;
+        }
+
+        .ai-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .ai-table tr:hover td {
+            background: rgba(244, 16, 7, 0.05);
+            color: #ffffff;
+        }
+
+        .ai-table td:first-child {
+            font-weight: 600;
+            color: #ffffff;
+            width: 35%;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 768px) {
+            .ai-copilots-hero {
+                padding: 70px 0 40px;
+            }
+            
+            .ai-table-wrapper {
+                overflow-x: auto;
+                border-radius: 12px;
+            }
+
+            .ai-table {
+                min-width: 600px;
+            }
+
+            .ai-table th, 
+            .ai-table td {
+                padding: 16px 20px;
+            }
+            
+            .ai-table td {
+                font-size: 13.5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO HEADER -->
+    <section class="ai-copilots-hero">
+        <div class="ai-container">
+            
+            <h1 class="ai-reveal">
+                AI Copilots & <span>Digital Coworkers</span>
+            </h1>
+            <p class="ai-reveal">
+                AI coworkers support employees with information retrieval, document preparation, summaries, analysis and approved workflow actions. They are designed to assist people, not remove the need for human oversight.
+            </p>
+        </div>
+    </section>
+
+    <!-- TABLE SECTION -->
+    <section class="ai-table-section">
+        <div class="ai-container">
+            <div class="ai-table-wrapper ai-reveal">
+                <table class="ai-table">
+                    <thead>
+                        <tr>
+                            <th>AI assistant</th>
+                            <th>Example capabilities</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>HR assistant</td>
+                            <td>Policy questions, onboarding guidance and leave information</td>
+                        </tr>
+                        <tr>
+                            <td>Sales assistant</td>
+                            <td>Lead summaries, follow-up drafts and pipeline insights</td>
+                        </tr>
+                        <tr>
+                            <td>Finance assistant</td>
+                            <td>Invoice extraction, expense categorisation and summaries</td>
+                        </tr>
+                        <tr>
+                            <td>Marketing assistant</td>
+                            <td>Campaign ideas, content drafts and performance summaries</td>
+                        </tr>
+                        <tr>
+                            <td>IT helpdesk assistant</td>
+                            <td>Troubleshooting guidance and ticket creation</td>
+                        </tr>
+                        <tr>
+                            <td>Operations assistant</td>
+                            <td>Task updates, SOP search and operational reports</td>
+                        </tr>
+                        <tr>
+                            <td>Executive assistant</td>
+                            <td>Meeting summaries, action items and management briefs</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const revealElements = document.querySelectorAll(".ai-reveal");
+
+            // Fallback for older browsers
+            if (!("IntersectionObserver" in window)) {
+                revealElements.forEach(function (el) { el.classList.add("ai-visible"); });
+                return;
+            }
+
+            const revealObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("ai-visible");
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px 0px -30px 0px"
+            });
+
+            revealElements.forEach(function (el) { revealObserver.observe(el); });
+        });
+    </script>
+
+</body>
+
+</html>

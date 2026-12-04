@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cloud Computing & DevOps — cybersecurity, cloud platforms and DevOps services.">
+    <title>Cloud Computing &amp; DevOps</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --primary-red: #f41007;
+            --primary-red-hover: #c90d06;
+            --text-main: #ffffff;
+            --text-muted: #96919e;
+            --text-soft: #c5c1cd;
+            --border-color: rgba(244, 16, 7, 0.28);
+            --bg: #050505;
+            --page-pad: clamp(1rem, 5vw, 4rem);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 13px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        picture {
+            display: block;
+        }
+
+        .Cyber-hero,
+        .man-Cyber-hero {
+            position: relative;
+            width: 100%;
+            display: flex;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .Cyber-hero-bg {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .Cyber-hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.85;
+        }
+
+        .Cyber-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .Cyber-hero {
+            align-items: center;
+            min-height: clamp(520px, 72vh, 760px);
+            background: #08070d;
+        }
+
+        .Cyber-hero::before {
+            background: linear-gradient(90deg,
+                    rgba(0, 0, 0, .92) 0%,
+                    rgba(0, 0, 0, .70) 38%,
+                    rgba(0, 0, 0, .15) 68%,
+                    rgba(0, 0, 0, 0) 100%);
+        }
+
+        .Cyber-hero .Cyber-hero-bg img {
+            object-position: center right;
+        }
+
+        .Cyber-hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 650px;
+            padding: clamp(48px, 8vw, 80px) 24px clamp(48px, 8vw, 80px) clamp(24px, 7vw, 96px);
+        }
+
+        .Cyber-eyebrow {
+            color: var(--primary-red);
+            font-size: clamp(9px, 1.1vw, 11px);
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            opacity: 0;
+            animation: fadeUpText .8s ease .2s forwards;
+        }
+
+        .Cyber-hero h1 {
+            font-size: clamp(1.75rem, 3.6vw, 2.6rem);
+            line-height: 1.1;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            margin-bottom: 22px;
+            animation: heroTextReveal 1.2s ease forwards;
+        }
+
+        .Cyber-hero h1 span {
+            display: block;
+            color: var(--primary-red);
+        }
+
+        .Cyber-hero-description {
+            max-width: 440px;
+            color: var(--text-soft);
+            font-size: clamp(.82rem, 1.4vw, .9rem);
+            line-height: 1.9;
+            opacity: 0;
+            animation: fadeUpText .9s ease .7s forwards;
+        }
+
+        .man-Cyber-hero {
+            align-items: center;
+            justify-content: flex-end;
+            min-height: clamp(520px, 70vh, 700px);
+            background: #08070d;
+        }
+
+        .man-Cyber-hero .Cyber-hero-bg img {
+            object-position: left center;
+        }
+
+        .Man-hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 620px;
+            padding: clamp(48px, 8vw, 80px) clamp(24px, 7vw, 96px) clamp(48px, 8vw, 80px) 24px;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .Man-eyebrow {
+            color: var(--primary-red);
+            font-size: clamp(9px, 1.1vw, 11px);
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .Man-hero-content h1 {
+            font-size: clamp(1.75rem, 3.6vw, 2.6rem);
+            line-height: 1.12;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+        }
+
+        .Man-hero-content h1 .cyber-white {
+            display: block;
+            color: #ffffff;
+        }
+
+        .Man-hero-content h1 .cyber-red {
+            display: block;
+            color: var(--primary-red);
+        }
+
+        .Man-hero-description {
+            color: var(--text-soft);
+            font-size: clamp(.82rem, 1.4vw, .9rem);
+            line-height: 1.9;
+            margin-top: 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: clamp(2.5rem, 6vw, 4rem) var(--page-pad);
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: clamp(2rem, 5vw, 4rem);
+            animation: fadeInDown .8s ease-out;
+        }
+
+        .page-header h1 {
+            font-size: clamp(1.6rem, 4vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: -.5px;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .accent-text {
+            color: var(--primary-red);
+            text-shadow: 0 0 15px rgba(255, 0, 51, .4);
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            font-size: clamp(.9rem, 1.6vw, 1.05rem);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: clamp(1rem, 2.5vw, 2rem);
+        }
+
+        .service-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: linear-gradient(2deg, #000000, #830400);
+            transition: transform .3s ease, background .3s ease, border-color .3s ease, box-shadow .3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(2deg, #830400, #000000);
+            border-color: var(--primary-red);
+            box-shadow:
+                0 10px 30px rgba(255, 0, 51, .45),
+                inset 0 0 20px rgba(255, 0, 51, .35);
+        }
+
+        .icon-wrapper {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 5px;
+            border: 1px solid rgba(255, 0, 51, .3);
+            border-radius: 12px;
+            background: rgba(255, 0, 51, .1);
+            transition: background .3s ease, box-shadow .3s ease;
+        }
+
+        .icon-wrapper i {
+            font-size: 1.8rem;
+            color: var(--primary-red);
+            transition: color .3s ease;
+        }
+
+        .service-card:hover .icon-wrapper {
+            background: var(--primary-red);
+            box-shadow: 0 0 15px rgba(255, 0, 51, .5);
+        }
+
+        .service-card:hover .icon-wrapper i {
+            color: #fff;
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 5px;
+            line-height: 1.3;
+        }
+
+        .service-card p {
+            flex-grow: 1;
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .btn {
+            display: inline-block;
+            align-self: flex-start;
+            padding: .6rem 1.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text-main);
+            font-size: .9rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background .3s ease, border-color .3s ease;
+        }
+
+        .btn:hover {
+            background: var(--primary-red-hover);
+            border-color: var(--primary-red-hover);
+        }
+
+        .vip-section {
+            position: relative;
+            padding: clamp(2.5rem, 6vw, 3.5rem) var(--page-pad) clamp(2.5rem, 6vw, 3rem);
+            overflow: hidden;
+            background:
+                linear-gradient(181deg, rgba(0, 0, 0, .95) 0%, rgba(147, 2, 2, .25) 40%, rgba(0, 0, 0, 0) 100%),
+                linear-gradient(2deg, #000000 0%, #080000 35%);
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: clamp(1.75rem, 4vw, 2.4rem);
+        }
+
+        .section-heading small {
+            display: block;
+            color: var(--primary-red);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(1.25rem, 3vw, 1.6rem);
+            font-weight: 700;
+            letter-spacing: -1px;
+            line-height: 1.25;
+        }
+
+        .section-heading p {
+            max-width: 570px;
+            margin: 12px auto 0;
+            color: var(--text-muted);
+            font-size: clamp(.78rem, 1.4vw, .82rem);
+            line-height: 1.8;
+        }
+
+        .vip-container {
+            position: relative;
+            width: 100%;
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: clamp(14px, 3vw, 32px);
+            border-radius: var(--radius-lg);
+            background: linear-gradient(2deg, #000000, #830400);
+        }
+
+        .vip-cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(12px, 2vw, 20px);
+        }
+
+        .vip-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-sm);
+            background: #000;
+            transition: transform .35s ease;
+        }
+
+        .vip-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .vip-card-image {
+            width: 100%;
+            height: clamp(160px, 22vw, 230px);
+            overflow: hidden;
+        }
+
+        .vip-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .5s ease;
+        }
+
+        .vip-card:hover .vip-card-image img {
+            transform: scale(1.07);
+        }
+
+        .vip-card-info {
+            padding: 18px 15px 20px;
+            text-align: center;
+        }
+
+        .vip-card-info h3 {
+            font-size: clamp(.85rem, 1.5vw, .95rem);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .vip-card-info p {
+            color: var(--primary-red);
+            font-size: clamp(.72rem, 1.3vw, .78rem);
+            line-height: 1.7;
+        }
+
+        .bg-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: .4;
+            pointer-events: none;
+        }
+
+        .red-glow {
+            top: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(255, 0, 51, .15) 0%, rgba(5, 5, 5, 0) 70%);
+        }
+
+        .dark-glow {
+            bottom: -10%;
+            right: -10%;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(80, 0, 10, .2) 0%, rgba(5, 5, 5, 0) 70%);
+        }
+
+        @keyframes heroTextReveal {
+            0% {
+                opacity: 0;
+                clip-path: inset(0 0 100% 0);
+                transform: translateY(25px);
+            }
+            100% {
+                opacity: 1;
+                clip-path: inset(0 0 0 0);
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUpText {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cloud-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition:
+                opacity .8s ease var(--delay, 0ms),
+                transform .8s cubic-bezier(.2, .7, .2, 1) var(--delay, 0ms);
+            will-change: opacity, transform;
+            animation: fadeUpText .8s ease .2s forwards;
+        }
+
+        .cloud-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .vip-card:nth-child(1):hover {
+            transform: rotate(-4deg) translateY(-8px);
+        }
+
+        .vip-card:nth-child(3):hover {
+            transform: rotate(4deg) translateY(-8px);
+        }
+
+        .vip-card:nth-child(4):hover {
+            transform: rotate(-4deg) translateY(-8px);
+        }
+
+        .vip-card:nth-child(6):hover {
+            transform: rotate(4deg) translateY(-8px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+            .cloud-reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+
+        .cyber-extra-section {
+            width: 100%;
+            position: relative;
+            padding: 50px 5%;
+            background: #050505;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        .cyber-extra-container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .cyber-extra-heading {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 60px;
+        }
+
+        .cyber-extra-heading>span {
+            color: #f41007;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .cyber-extra-heading h2 {
+            font-size: 48px;
+            font-weight: 700;
+            margin: 18px 0;
+            line-height: 1.2;
+        }
+
+        .cyber-extra-heading h2 strong {
+            color: #f41007;
+        }
+
+        .cyber-extra-heading p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .cyber-accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .cyber-accordion-item {
+            background: linear-gradient(110deg, #141414, #090909);
+            border: 1px solid rgb(255 0 0 / 51%);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: border-color .3s ease, box-shadow .3s ease;
+        }
+        .cyber-accordion-item:hover,
+        .cyber-accordion-item.active {
+            border-color: rgba(244, 16, 7, .7);
+        }
+
+        .cyber-accordion-item.active {
+            box-shadow: 0 10px 35px rgba(244, 16, 7, .08);
+        }
+
+        .cyber-accordion-trigger {
+            width: 100%;
+            min-height: 90px;
+            padding: 20px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: #000;
+            border: none;
+            color: #fff;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .cyber-accordion-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            min-width: 0;
+        }
+
+        .cyber-accordion-icon {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f41007;
+            font-size: 21px;
+            background: rgba(244, 16, 7, .1);
+            border: 1px solid rgba(244, 16, 7, .3);
+            border-radius: 10px;
+            transition: .3s ease;
+        }
+
+        .cyber-accordion-trigger h3 {
+            font-size: 18px;
+            margin: 0;
+            line-height: 1.4;
+            transition: color .3s ease;
+        }
+
+        .cyber-accordion-item.active .cyber-accordion-trigger h3 {
+            color: #f41007;
+        }
+
+        .cyber-accordion-item.active .cyber-accordion-icon {
+            background: #f41007;
+            color: #fff;
+        }
+
+        .cyber-accordion-arrow {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(244, 16, 7, .5);
+            border-radius: 50%;
+            color: #f41007;
+            font-size: 14px;
+            transition: transform .35s ease, background .35s ease;
+        }
+
+        .cyber-accordion-item.active .cyber-accordion-arrow {
+            background: #f41007;
+            color: #fff;
+            transform: rotate(45deg);
+        }
+        .cyber-accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows .4s ease;
+        }
+
+        .cyber-accordion-item.active .cyber-accordion-content {
+            grid-template-rows: 1fr;
+        }
+
+        .cyber-accordion-description {
+            overflow: hidden;
+            min-height: 0;
+            padding: 0 100px;
+            opacity: 0;
+            transition: opacity .3s ease, padding .3s ease;
+        }
+
+        .cyber-accordion-item.active .cyber-accordion-description {
+            opacity: 1;
+            padding: 0 100px 28px;
+            background: linear-gradient(180deg, #000000, #830400);
+        }
+
+        .cyber-accordion-description p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 0 0 15px;
+        }
+
+        .cyber-accordion-description ul {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px 25px;
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+
+        .cyber-accordion-description li {
+            position: relative;
+            padding-left: 22px;
+            color: #ddd;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .cyber-accordion-description li::before {
+            content: "\f00c";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: #f41007;
+            font-size: 11px;
+        }
+
+        .cyber-extra-reveal {
+            opacity: 0;
+            translate: 0 30px;
+            filter: blur(3px);
+            transition:
+                opacity .8s ease,
+                translate .8s ease,
+                filter .8s ease;
+            transition-delay: var(--extra-delay, 0ms);
+        }
+
+        .cyber-extra-reveal.extra-visible {
+            opacity: 1;
+            translate: 0 0;
+            filter: blur(0);
+        }
+
+        .vip-card-info ul {
+            list-style: none;
+            margin: 12px auto 0;
+            padding: 0;
+            display: inline-flex;
+            flex-direction: column;
+            gap: 6px;
+            text-align: left;
+        }
+
+        .vip-card-info li {
+            position: relative;
+            padding-left: 14px;
+            color: #959595;
+            font-size: clamp(.72rem, 1.3vw, .78rem);
+            line-height: 1.7;
+        }
+
+        .vip-card-info li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: .6em;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        @media (max-width: 1024px) {
+            .Cyber-hero {
+                min-height: 600px;
+            }
+            .Cyber-hero::before {
+                background: linear-gradient(90deg,
+                        rgba(0, 0, 0, .95) 0%,
+                        rgba(0, 0, 0, .78) 48%,
+                        rgba(0, 0, 0, .25) 100%);
+            }
+
+            .Cyber-hero-content {
+                max-width: 54%;
+                padding: 60px 24px 60px 5%;
+            }
+
+            .Man-hero-content {
+                max-width: 54%;
+                padding: 60px 5% 60px 24px;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 18px;
+            }
+
+            .vip-section {
+                padding: 55px 4%;
+            }
+
+            .vip-container {
+                padding: 22px;
+            }
+
+            .vip-cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px;
+            }
+
+            .vip-card:nth-child(1),
+            .vip-card:nth-child(3),
+            .vip-card:nth-child(4),
+            .vip-card:nth-child(6) {
+                transform: none;
+            }
+
+            .vip-card:nth-child(1):hover,
+            .vip-card:nth-child(3):hover,
+            .vip-card:nth-child(4):hover,
+            .vip-card:nth-child(6):hover {
+                transform: translateY(-7px);
+            }
+
+            .vip-card-image {
+                height: 190px;
+            }
+
+            .cyber-extra-section {
+                padding: 65px 4%;
+            }
+
+            .cyber-extra-heading {
+                margin-bottom: 45px;
+            }
+
+            .cyber-extra-heading h2 {
+                font-size: clamp(34px, 4vw, 42px);
+            }
+
+            .cyber-accordion-trigger {
+                padding: 20px 22px;
+            }
+
+            .cyber-accordion-left {
+                gap: 18px;
+            }
+
+            .cyber-accordion-description {
+                padding-left: 85px;
+                padding-right: 35px;
+            }
+
+            .cyber-accordion-item.active .cyber-accordion-description {
+                padding: 0 35px 25px 85px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .Cyber-hero {
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: flex-start;
+                min-height: 620px;
+                background: #000;
+            }
+
+            .Cyber-hero .Cyber-hero-bg {
+                inset: auto 0 0 0;
+                height: 65%;
+            }
+
+            .Cyber-hero .Cyber-hero-bg img {
+                object-position: center bottom;
+            }
+
+            .Cyber-hero::before {
+                background: linear-gradient(180deg,
+                        rgba(0, 0, 0, .98) 0%,
+                        rgba(0, 0, 0, .72) 35%,
+                        rgba(0, 0, 0, .12) 68%,
+                        rgba(0, 0, 0, 0) 100%);
+            }
+
+            .Cyber-hero-content {
+                width: 100%;
+                max-width: 100%;
+                padding: 52px var(--page-pad) 0;
+                text-align: left;
+            }
+
+            .Cyber-eyebrow {
+                font-size: 9px;
+                letter-spacing: 2px;
+                margin-bottom: 14px;
+            }
+
+            .Cyber-hero h1 {
+                font-size: clamp(1.55rem, 6vw, 2.05rem);
+                letter-spacing: -1.2px;
+                margin-bottom: 16px;
+            }
+
+            .Cyber-hero-description {
+                max-width: 390px;
+                font-size: .78rem;
+                line-height: 1.8;
+            }
+
+            .man-Cyber-hero {
+                align-items: flex-end;
+                justify-content: center;
+                min-height: 620px;
+            }
+
+            .man-Cyber-hero .Cyber-hero-bg {
+                inset: 0;
+                height: 100%;
+            }
+
+            .man-Cyber-hero .Cyber-hero-bg img {
+                object-position: center top;
+            }
+
+            .man-Cyber-hero::before {
+                background: linear-gradient(180deg,
+                        rgba(0, 0, 0, .05) 25%,
+                        rgba(0, 0, 0, .38) 55%,
+                        rgba(0, 0, 0, .92) 100%);
+            }
+
+            .Man-hero-content {
+                width: 100%;
+                max-width: 100%;
+                padding: 40px 24px;
+                margin: 0;
+                text-align: center;
+                top: auto;
+                bottom: 25rem;
+            }
+
+            .Man-eyebrow {
+                font-size: 9px;
+                letter-spacing: 2px;
+                margin-bottom: 14px;
+            }
+
+            .Man-hero-content h1 {
+                font-size: clamp(1.55rem, 6vw, 2.05rem);
+                letter-spacing: -1.2px;
+            }
+
+            .Man-hero-description {
+                max-width: 440px;
+                margin: 15px auto 0;
+                font-size: .78rem;
+                line-height: 1.8;
+            }
+
+            .container {
+                padding: 48px var(--page-pad);
+            }
+
+            .page-header {
+                margin-bottom: 32px;
+            }
+
+            .page-header h1 {
+                font-size: clamp(1.6rem, 5vw, 2.2rem);
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .vip-section {
+                padding: 50px var(--page-pad);
+            }
+
+            .vip-container {
+                padding: 16px;
+            }
+
+            .vip-cards {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .vip-card-image {
+                height: 210px;
+            }
+
+            .vip-card-info {
+                padding: 16px 12px 18px;
+            }
+
+            .cyber-extra-section {
+                padding: 58px 18px;
+            }
+
+            .cyber-extra-heading {
+                margin-bottom: 35px;
+            }
+
+            .cyber-extra-heading>span {
+                font-size: 10px;
+                letter-spacing: 2px;
+            }
+
+            .cyber-extra-heading h2 {
+                font-size: clamp(27px, 5.5vw, 34px);
+                margin: 14px 0;
+            }
+
+            .cyber-extra-heading p {
+                font-size: 12px;
+            }
+
+            .cyber-accordion {
+                gap: 12px;
+            }
+
+            .cyber-accordion-trigger {
+                min-height: 75px;
+                padding: 16px 14px;
+                gap: 10px;
+            }
+
+            .cyber-accordion-left {
+                gap: 11px;
+            }
+
+            .cyber-accordion-icon {
+                width: 39px;
+                height: 39px;
+                min-width: 39px;
+                font-size: 17px;
+            }
+
+            .cyber-accordion-trigger h3 {
+                font-size: 14px;
+            }
+
+            .cyber-accordion-arrow {
+                width: 30px;
+                height: 30px;
+                min-width: 30px;
+                font-size: 12px;
+            }
+
+            .cyber-accordion-description {
+                padding: 0 18px;
+            }
+
+            .cyber-accordion-item.active .cyber-accordion-description {
+                padding: 0 18px 22px;
+            }
+
+            .cyber-accordion-description p,
+            .cyber-accordion-description li {
+                font-size: 12px;
+            }
+
+            .cyber-accordion-description ul {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .Cyber-hero {
+                min-height: 650px;
+            }
+
+            .Cyber-hero-content {
+                padding-top: 44px;
+            }
+
+            .Cyber-hero h1,
+            .Man-hero-content h1 {
+                font-size: 1.55rem;
+            }
+
+            .Cyber-hero-description,
+            .Man-hero-description {
+                font-size: .74rem;
+            }
+
+            .man-Cyber-hero {
+                min-height: 660px;
+            }
+
+            .Man-hero-content {
+                padding: 32px 18px;
+            }
+
+            .icon-wrapper {
+                width: 48px;
+                height: 48px;
+            }
+
+            .icon-wrapper i {
+                font-size: 1.5rem;
+            }
+
+            .service-card {
+                padding: 18px;
+            }
+
+            .vip-section {
+                padding: 45px 16px;
+            }
+
+            .vip-container {
+                padding: 12px;
+            }
+
+            .vip-card-image {
+                height: 180px;
+            }
+
+            .section-heading h2 {
+                font-size: 1.3rem;
+            }
+
+            .cyber-extra-section {
+                padding: 48px 14px;
+            }
+
+            .cyber-extra-heading h2 {
+                font-size: 27px;
+            }
+
+            .cyber-accordion-trigger {
+                padding: 14px 11px;
+            }
+
+            .cyber-accordion-left {
+                gap: 9px;
+            }
+
+            .cyber-accordion-icon {
+                width: 35px;
+                height: 35px;
+                min-width: 35px;
+                font-size: 15px;
+            }
+
+            .cyber-accordion-trigger h3 {
+                font-size: 12px;
+            }
+
+            .cyber-accordion-arrow {
+                width: 27px;
+                height: 27px;
+                min-width: 27px;
+            }
+
+            .cyber-accordion-description {
+                padding: 0 13px;
+            }
+
+            .cyber-accordion-item.active .cyber-accordion-description {
+                padding: 0 13px 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cyber-extra-reveal {
+                opacity: 1;
+                translate: none;
+                filter: none;
+                transition: none;
+            }
+
+            .cyber-accordion-content,
+            .cyber-accordion-description,
+            .cyber-accordion-arrow {
+                transition: none;
+            }
+        }
+
+        .scroll-text-reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            filter: blur(4px);
+            transition:
+                opacity 0.8s ease,
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.8s ease;
+            transition-delay: var(--text-delay, 0ms);
+            will-change: opacity, transform, filter;
+        }
+
+        .scroll-text-reveal.text-visible {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
+        }
+
+        .cloud-reveal,
+        .cyber-extra-reveal {
+            animation: none;
+        }
+
+        .page-header {
+            animation: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .scroll-text-reveal {
+                opacity: 1 !important;
+                transform: none !important;
+                filter: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="Cyber-hero">
+        <picture class="Cyber-hero-bg">
+            <source media="(max-width: 768px)" srcset="https://cdn.phototourl.com/anon/2026-12-03-9e7968bb-44de-45fd-89d6-6efd5dda8862.png">
+            <img src="https://cdn.phototourl.com/anon/2026-12-03-c5afa231-4b6b-4539-b40c-b1b4fcb9ffda.png" alt="Cybersecurity shield protecting a digital network" width="1920"
+                height="1080">
+        </picture>
+
+        <div class="Cyber-hero-content">
+            <p class="Cyber-eyebrow">Secure Cyber Shield</p>
+            <h1>
+                Secure Every Connection
+                <span>Protect Every Possibility</span>
+            </h1>
+            <p class="Cyber-hero-description">
+                Strengthen your digital infrastructure through security assessments, vulnerability testing,
+                firewalls and access controls. Ensure continuous protection with system hardening, security
+                monitoring, and incident-readiness planning.
+            </p>
+        </div>
+    </section>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>Comprehensive <span class="accent-text">Security</span> Solutions</h1>
+            <p>Protecting your infrastructure with industry-leading practices and proactive threat mitigation.</p>
+        </header>
+
+        <main class="services-grid">
+            <div class="service-card">
+                <div class="icon-wrapper">
+                    <i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i>
+                </div>
+                <h3>Security Reviews</h3>
+                <p>Security reviews and vulnerability assessments to identify weaknesses before malicious actors do.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon-wrapper">
+                    <i class="fa-solid fa-network-wired" aria-hidden="true"></i>
+                </div>
+                <h3>Access Control</h3>
+                <p>Firewall, endpoint and access-control configuration to ensure only authorized access is permitted.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon-wrapper">
+                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                </div>
+                <h3>System Hardening</h3>
+                <p>Security hardening and patch management to close known vulnerabilities and secure your operating
+                    environment.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon-wrapper">
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                </div>
+                <h3>Monitoring &amp; Incident Readiness</h3>
+                <p>Security monitoring and incident-readiness planning to ensure rapid response to any active threats.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon-wrapper">
+                    <i class="fa-solid fa-bug" aria-hidden="true"></i>
+                </div>
+                <h3>Penetration Testing</h3>
+                <p>Penetration testing through qualified specialists and with written authorisation to safely test
+                    your defenses.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon-wrapper">
+                    <i class="fa-solid fa-bug" aria-hidden="true"></i>
+                </div>
+                <h3>Firewall</h3>
+                <p>Penetration testing through qualified specialists and with written authorisation to safely test
+                    your defenses.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- ================= HERO 2 : image left / text right ================= -->
+
+    <section class="man-Cyber-hero">
+        <picture class="Cyber-hero-bg">
+            <source media="(max-width: 768px)" srcset="https://cdn.phototourl.com/anon/2026-11-30-ec6e2230-53d6-4d4e-a3d7-3bcd825af16b.png">
+            <img src="https://cdn.phototourl.com/anon/2026-11-30-ba2fcfda-1098-4d89-bb51-00b9f6002238.png" alt="Cybersecurity specialist protecting a digital world" width="1920"
+                height="1080">
+        </picture>
+        <div class="Man-hero-content">
+            <p class="Man-eyebrow">Secure Cyber Shield</p>
+            <h1>
+                <span class="cyber-white">Secure Your</span>
+                <span class="cyber-red">Digital World Safely</span>
+            </h1>
+            <p class="Man-hero-description">
+                Protect your digital world with advanced cybersecurity solutions designed to safeguard your data,
+                systems, and networks. Stay secure, prevent potential threats, and keep your business one step ahead
+                with reliable, proactive protection.
+            </p>
+        </div>
+    </section>
+
+    <section class="vip-section" id="vip-rooms">
+        <div class="section-heading">
+            <h2>Complete Protection Across Every Digital Layer</h2>
+            <p>
+                Protect your data, systems and digital infrastructure with advanced security solutions designed to
+                prevent threats and ensure complete protection.
+            </p>
+        </div>
+
+        <div class="vip-container">
+            <div class="vip-cards">
+                <article class="vip-card">
+                    <div class="vip-card-image">
+                        <img src="https://cdn.phototourl.com/anon/2026-11-30-4b0bb732-2bd1-49f6-a0f9-999c6eb6bf5e.webp" alt="Amazon Web Services cloud platform" loading="lazy">
+                    </div>
+                    <div class="vip-card-info">
+                        <h3>Network Security Management</h3>
+                        <p>Protect business networks from unauthorised access, network attacks and suspicious
+                            activities.</p>
+                        <ul>
+                            <li>Network traffic monitoring.</li>
+                            <li>Firewall and network protection.</li>
+                            <li>Intrusion detection and prevention.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="vip-card">
+                    <div class="vip-card-image">
+                        <img src="https://cdn.phototourl.com/anon/2026-12-03-5cd32197-24ff-4755-bd59-f570098b0299.webp" alt="Microsoft Azure cloud platform" loading="lazy">
+                    </div>
+                    <div class="vip-card-info">
+                        <h3>Security Awareness Training</h3>
+                        <p>Educate employees about cyber threats and safe digital practices to reduce security risks.
+                        </p>
+                        <ul>
+                            <li>Phishing awareness training.</li>
+                            <li>Password security practices.</li>
+                            <li>Employee cybersecurity education.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="vip-card">
+                    <div class="vip-card-image">
+                        <img src="https://cdn.phototourl.com/anon/2026-12-03-75869c0b-1b06-41c8-a10c-f60c70f57a7c.jpg" alt="Google Cloud platform" loading="lazy">
+                    </div>
+                    <div class="vip-card-info">
+                        <h3>Endpoint Security Protection</h3>
+                        <p>Secure computers, laptops, mobile devices and other connected endpoints against malware and
+                            cyber threats.</p>
+                        <ul>
+                            <li>Malware and ransomware protection.</li>
+                            <li>Device security monitoring.</li>
+                            <li>Endpoint threat detection.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="vip-card">
+                    <div class="vip-card-image">
+                        <img src="https://cdn.phototourl.com/anon/2026-12-03-9249a9c7-4ae8-4399-be3c-877a6037fc2c.jpg" alt="Google Cloud platform" loading="lazy">
+                    </div>
+                    <div class="vip-card-info">
+                        <h3>Incident Response & Threat Management</h3>
+                        <p>Offers cloud-based solutions for data storage, application hosting, AI, and analytics,
+                            helping businesses improve performance, scalability, and operational efficiency.</p>
+                    </div>
+                </article>
+
+                <article class="vip-card">
+                    <div class="vip-card-image">
+                        <img src="https://cdn.phototourl.com/anon/2026-12-03-4b9c6251-b746-470b-823a-ce651ac54aa1.webp" alt="Google Cloud platform" loading="lazy">
+                    </div>
+                    <div class="vip-card-info">
+                        <h3>Security Compliance & Risk Management</h3>
+                        <p>Offers cloud-based solutions for data storage, application hosting, AI, and analytics,
+                            helping businesses improve performance, scalability, and operational efficiency.</p>
+                    </div>
+                </article>
+
+                <article class="vip-card">
+                    <div class="vip-card-image">
+                        <img src="https://cdn.phototourl.com/anon/2026-12-03-9b3c351c-fbcb-4c16-9d76-f6bdda5ff175.jpg" alt="Google Cloud platform" loading="lazy">
+                    </div>
+                    <div class="vip-card-info">
+                        <h3>Vulnerability Management</h3>
+                        <p>Offers cloud-based solutions for data storage, application hosting, AI, and analytics,
+                            helping businesses improve performance, scalability, and operational efficiency.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="cyber-extra-section" id="cyber-extra">
+        <div class="cyber-extra-container">
+            <!-- SECTION HEADING -->
+            <div class="cyber-extra-heading cyber-extra-reveal">
+                <span>COMPLETE DIGITAL PROTECTION</span>
+                <h2>
+                    Beyond Basic
+                    <strong>Cybersecurity.</strong>
+                </h2>
+                <p>
+                    Explore additional security solutions designed to protect
+                    your business data, users, applications and digital assets.
+                </p>
+            </div>
+
+            <!-- ACCORDION -->
+            <div class="cyber-accordion">
+                <!-- ITEM 01 -->
+                <div class="cyber-accordion-item cyber-extra-reveal">
+                    <button class="cyber-accordion-trigger" type="button" aria-expanded="false">
+                        <div class="cyber-accordion-left">
+                            <div class="cyber-accordion-icon">
+                                <i class="fa-solid fa-lock"></i>
+                            </div>
+                            <h3>Data Encryption & Protection</h3>
+                        </div>
+                        <span class="cyber-accordion-arrow">
+                            <i class="fa-solid fa-plus"></i>
+                        </span>
+                    </button>
+                    <div class="cyber-accordion-content">
+                        <div class="cyber-accordion-description">
+                            <p>
+                                Data Encryption & Protection helps keep sensitive business information safe by
+                                converting data into a secure format that cannot be easily accessed or understood by
+                                unauthorised users.
+                            </p>
+                            <ul>
+                                <li>Encrypt sensitive business and customer data.</li>
+                                <li>Secure data during storage and transmission.</li>
+                                <li>Prevent unauthorised access to confidential information.</li>
+                                <li>Protect important files, records and digital assets.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ITEM 02 -->
+                <div class="cyber-accordion-item cyber-extra-reveal">
+                    <button class="cyber-accordion-trigger" type="button" aria-expanded="false">
+                        <div class="cyber-accordion-left">
+                            <div class="cyber-accordion-icon">
+                                <i class="fa-solid fa-user-shield"></i>
+                            </div>
+                            <h3>Identity & Access Management</h3>
+                        </div>
+                        <span class="cyber-accordion-arrow">
+                            <i class="fa-solid fa-plus"></i>
+                        </span>
+                    </button>
+                    <div class="cyber-accordion-content">
+                        <div class="cyber-accordion-description">
+                            <p>
+                                Identity & Access Management ensures that only authorised users can access business
+                                systems, applications and sensitive information through secure identity verification and
+                                permission controls.
+                            </p>
+                            <ul>
+                                <li>Verify user identities through secure authentication.</li>
+                                <li>Manage user roles and access permissions.</li>
+                                <li>Restrict unauthorised access to business resources.</li>
+                                <li>Monitor and control user access activities.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ITEM 03 -->
+                <div class="cyber-accordion-item cyber-extra-reveal">
+                    <button class="cyber-accordion-trigger" type="button" aria-expanded="false">
+                        <div class="cyber-accordion-left">
+                            <div class="cyber-accordion-icon">
+                                <i class="fa-solid fa-cloud"></i>
+                            </div>
+                            <h3>Cloud Security Management</h3>
+                        </div>
+                        <span class="cyber-accordion-arrow">
+                            <i class="fa-solid fa-plus"></i>
+                        </span>
+                    </button>
+                    <div class="cyber-accordion-content">
+                        <div class="cyber-accordion-description">
+                            <p>
+                                Cloud Security Management protects cloud-based applications, infrastructure and business
+                                data from cyber threats through secure configurations, access controls and continuous
+                                monitoring.
+                            </p>
+                            <ul>
+                                <li>Secure cloud infrastructure and applications.</li>
+                                <li>Manage cloud data access and permissions.</li>
+                                <li>Monitor cloud environments for security risks.</li>
+                                <li>Protect business data from unauthorised access and cyber threats.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ITEM 04 -->
+                <div class="cyber-accordion-item cyber-extra-reveal">
+                    <button class="cyber-accordion-trigger" type="button" aria-expanded="false">
+                        <div class="cyber-accordion-left">
+                            <div class="cyber-accordion-icon">
+                                <i class="fa-solid fa-envelope-open-text"></i>
+                            </div>
+                            <h3>Email & Phishing Protection</h3>
+                        </div>
+                        <span class="cyber-accordion-arrow">
+                            <i class="fa-solid fa-plus"></i>
+                        </span>
+                    </button>
+                    <div class="cyber-accordion-content">
+                        <div class="cyber-accordion-description">
+                            <p>Email & Phishing Protection safeguards business email communication from
+                                phishing attacks, malicious links, suspicious attachments and fraudulent messages that
+                                could compromise sensitive information.
+                            </p>
+                            <ul>
+                                <li>Detect and prevent phishing emails.</li>
+                                <li>Block malicious links and suspicious attachments.</li>
+                                <li>Filter spam and fraudulent messages.</li>
+                                <li>Protect business email accounts from cyber threats.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ITEM 05 -->
+                <div class="cyber-accordion-item cyber-extra-reveal">
+                    <button class="cyber-accordion-trigger" type="button" aria-expanded="false">
+                        <div class="cyber-accordion-left">
+                            <div class="cyber-accordion-icon">
+                                <i class="fa-solid fa-database"></i>
+                            </div>
+                            <h3>Data Backup & Disaster Recovery</h3>
+                        </div>
+                        <span class="cyber-accordion-arrow">
+                            <i class="fa-solid fa-plus"></i>
+                        </span>
+                    </button>
+                    <div class="cyber-accordion-content">
+                        <div class="cyber-accordion-description">
+                            <p>
+                                Data Backup & Disaster Recovery ensures that important business data remains safe and
+                                recoverable in case of accidental data loss, system failures, cyberattacks or unexpected
+                                disruptions.
+                            </p>
+                            <ul>
+                                <li>Perform regular and secure data backups.</li>
+                                <li>Restore lost or damaged business data.</li>
+                                <li>Prepare recovery plans for unexpected failures.</li>
+                                <li>- Minimise downtime and maintain business continuity.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Background Glow Effects -->
+    <div class="bg-glow red-glow" aria-hidden="true"></div>
+    <div class="bg-glow dark-glow" aria-hidden="true"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const textTargets = document.querySelectorAll(`
+                h1,
+                h2,
+                h3,
+                h4,
+                p,
+                small,
+                li,
+                .Cyber-eyebrow,
+                .Man-eyebrow,
+                .btn,
+                .cyber-extra-heading > span,
+                .cyber-accordion-trigger
+            `);
+
+            // Remove the old reveal classes so they don't hide their containers
+            document.querySelectorAll(".cloud-reveal").forEach(el => {
+                el.classList.remove("cloud-reveal", "visible");
+            });
+
+            document.querySelectorAll(".cyber-extra-reveal").forEach(el => {
+                el.classList.remove("cyber-extra-reveal", "extra-visible");
+            });
+
+            // Apply the animation class + slight stagger
+            textTargets.forEach((element, index) => {
+                element.classList.add("scroll-text-reveal");
+                element.style.setProperty("--text-delay", `${(index % 4) * 100}ms`);
+            });
+
+            function revealElement(el) {
+                el.classList.add("text-visible");
+            }
+
+            let textObserver = null;
+
+            if ("IntersectionObserver" in window) {
+                textObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            revealElement(entry.target);
+                            // ✅ Stop observing → animation never replays on scroll up/down
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.12,
+                    rootMargin: "0px 0px -30px 0px"
+                });
+
+                textTargets.forEach(element => textObserver.observe(element));
+            } else {
+                // Fallback: no IntersectionObserver support
+                textTargets.forEach(revealElement);
+            }
+
+            /* =====================================
+               2. CYBERSECURITY ACCORDION
+            ===================================== */
+
+            const cyberAccordionItems = document.querySelectorAll(
+                ".cyber-extra-section .cyber-accordion-item"
+            );
+
+            cyberAccordionItems.forEach(item => {
+                const trigger = item.querySelector(".cyber-accordion-trigger");
+                if (!trigger) return;
+
+                trigger.addEventListener("click", function () {
+                    const isOpen = item.classList.contains("active");
+
+                    // Close all other items
+                    cyberAccordionItems.forEach(otherItem => {
+                        otherItem.classList.remove("active");
+                        otherItem.querySelector(".cyber-accordion-trigger")
+                            .setAttribute("aria-expanded", "false");
+                    });
+
+                    // Open the clicked item
+                    if (!isOpen) {
+                        item.classList.add("active");
+                        trigger.setAttribute("aria-expanded", "true");
+
+                        // ✅ The collapsed panel has zero height, so the observer
+                        //    never fires for its inner text. Reveal it manually.
+                        item.querySelectorAll(".scroll-text-reveal").forEach(el => {
+                            revealElement(el);
+                            if (textObserver) textObserver.unobserve(el);
+                        });
+                    }
+                });
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>

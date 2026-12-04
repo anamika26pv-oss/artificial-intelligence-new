@@ -1,0 +1,1392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>UI/UX Design | Digital Experiences</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* GLOBAL STYLES */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #171717;
+            background: #fff;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --ux-red: #f41007;
+            --ux-black: #171717;
+            --ux-grey: #686868;
+            --ux-light: #f6f6f6;
+            --ux-border: #e9e9e9;
+            --ux-blue: #42c5ff;
+        }
+
+        .ux-container {
+            width: 90%;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .ux-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--ux-red);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .ux-label::before {
+            content: "";
+            width: 25px;
+            height: 2px;
+            background: var(--ux-red);
+        }
+
+        .ux-heading {
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.2;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            margin-bottom: 22px;
+            color: #fff;
+        }
+
+        .ux-red {
+            color: var(--ux-red);
+        }
+
+        .ux-description {
+            color: var(--ux-grey);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .ux-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 16px 26px;
+            background: #f41007;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: .35s;
+        }
+
+        .ux-btn:hover {
+            background: #c90d06;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px #f4100730;
+        }
+
+        /* HERO */
+
+        .ux-hero {
+            padding: 50px 0;
+            background:
+                radial-gradient(circle at 80% 20%, #020000 0%, transparent 35%),
+                radial-gradient(circle at 10% 90%, #000000 0%, transparent 35%),
+                linear-gradient(125deg, #5e0101, #000000, #000000);
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .ux-hero-grid {
+            display: grid;
+            align-items: center;
+            gap: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .ux-hero-content {
+            padding: 42px 35px;
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 22px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow:
+                0 8px 35px rgba(0, 0, 0, 0.2),
+                inset 0 1px 1px rgba(255, 255, 255, 0.2);
+
+            /* Hero animation on page load */
+            animation: uxSlideUp 1s ease both;
+        }
+
+        .ux-hero h1 {
+            font-size: clamp(43px, 5vw, 65px);
+            line-height: 1.12;
+            font-weight: 700;
+            letter-spacing: -2.5px;
+            color: white;
+            margin-bottom: 24px;
+        }
+
+        .ux-hero h1 span {
+            color: #f41007;
+            display: inline-block;
+        }
+
+        .ux-hero-content p {
+            font-size: 14px;
+            line-height: 1.9;
+            color: #d0e2f3;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .ux-hero .ux-label {
+            color: #f41007;
+        }
+
+        .ux-hero .ux-label::before {
+            background: #f41007;
+        }
+
+        .ux-floating-tag {
+            position: absolute;
+            right: -20px;
+            top: 35px;
+            background: rgba(255, 255, 255, 0.16);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            padding: 14px 17px;
+            box-shadow: 0 8px 25px #00000020;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .ux-floating-tag i {
+            color: var(--ux-blue);
+            font-size: 18px;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes uxSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes uxImageAppear {
+            from {
+                opacity: 0;
+                transform: translateX(35px) rotate(1deg);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0) rotate(1deg);
+            }
+        }
+
+        @keyframes uxFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        /* INTRO */
+
+        .ux-intro {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .ux-section-header {
+            max-width: 750px;
+            margin-bottom: 55px;
+        }
+
+        .ux-card-image {
+            height: 245px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ux-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .6s;
+        }
+
+        .ux-card-number {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--ux-red);
+            color: white;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 800;
+            border-radius: 6px;
+        }
+
+        .ux-card-content {
+            padding: 20px;
+        }
+
+        .ux-card-content h3 {
+            font-size: 20px;
+            margin-bottom: 14px;
+            color: #c1c1c1;
+        }
+
+        .ux-card-content p {
+            color: var(--ux-grey);
+            font-size: 13px;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .ux-card-list {
+            list-style: none;
+            display: grid;
+            gap: 9px;
+        }
+
+        .ux-card-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: #777777;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .ux-card-list i {
+            color: var(--ux-red);
+            margin-top: 3px;
+        }
+
+        /* USER RESEARCH */
+
+        .ux-research {
+            padding: 50px 0;
+            background: #000;
+        }
+
+        .ux-research-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .ux-research-image {
+            position: relative;
+        }
+
+        .ux-research-image img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .ux-research-image::after {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-right: 5px solid var(--ux-red);
+            border-bottom: 5px solid var(--ux-red);
+            right: -15px;
+            bottom: -15px;
+            z-index: -1;
+        }
+
+        .ux-research-content h2 {
+            margin-bottom: 20px;
+        }
+
+        .ux-research-content > p {
+            margin-bottom: 28px;
+        }
+
+        .ux-research-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .ux-research-feature {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .ux-research-feature i {
+            color: var(--ux-red);
+            font-size: 18px;
+            margin-top: 3px;
+        }
+
+        .ux-research-feature strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: #fff;
+        }
+
+        .ux-research-feature span {
+            color: var(--ux-grey);
+            font-size: 11px;
+            line-height: 1.7;
+            display: block;
+        }
+
+        .ux-color-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .ux-color {
+            flex: 1;
+            height: 65px;
+            border-radius: 7px;
+            border: 1px solid #ffffff30;
+        }
+
+        .ux-red-color {
+            background: #f41007;
+        }
+
+        .ux-dark-color {
+            background: #171717;
+        }
+
+        .ux-grey-color {
+            background: #888;
+        }
+
+        .ux-white-color {
+            background: #fff;
+        }
+
+        .ux-type-example {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid #ffffff15;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .ux-type-example span {
+            display: block;
+            color: #ff655e;
+            font-size: 10px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .ux-type-example strong {
+            font-size: 27px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .ux-type-example p {
+            color: #bcbcbc;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .ux-component {
+            padding: 14px 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid #ffffff18;
+            text-align: center;
+            border-radius: 7px;
+        }
+
+        .ux-component i {
+            color: #ff655e;
+            display: block;
+            margin-bottom: 9px;
+        }
+
+        .ux-component span {
+            font-size: 10px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        .ux-responsive {
+            padding: 50px 0;
+            background: #000;
+        }
+
+        .ux-responsive-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .ux-responsive-image {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .ux-responsive-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .ux-responsive-content p {
+            margin-bottom: 25px;
+        }
+
+        .ux-responsive-points {
+            display: grid;
+            gap: 18px;
+        }
+
+        .ux-responsive-points div {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .ux-responsive-points i {
+            color: var(--ux-red);
+            font-size: 18px;
+        }
+
+        /* DESIGN PROCESS */
+
+        .ux-process {
+            padding: 50px 0;
+            background: #000;
+        }
+
+        .ux-process-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .ux-process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .ux-process-card {
+            padding: 25px 22px;
+            border: 1px solid rgba(0, 0, 0, 0.07);
+            border-radius: 10px;
+            background: rgb(34 34 34 / 75%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: .35s;
+        }
+
+        .ux-process-card:hover {
+            border-color: var(--ux-red);
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px #0000000c;
+        }
+
+        .ux-process-number {
+            font-size: 38px;
+            font-weight: 900;
+            color: var(--ux-red);
+            margin-bottom: 23px;
+        }
+
+        .ux-process-card h3 {
+            font-size: 17px;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .ux-process-card p {
+            color: var(--ux-grey);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* SCROLL REVEAL ANIMATION */
+
+        .ux-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition:
+                opacity 0.9s ease,
+                transform 0.9s ease;
+            will-change: opacity, transform;
+        }
+
+        .ux-reveal.ux-active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* TABLET - 768px */
+
+        @media screen and (max-width: 768px) {
+
+            .ux-container {
+                width: 92%;
+            }
+
+            .ux-hero {
+                padding: 75px 0 90px;
+            }
+
+            .ux-hero-grid {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .ux-hero-content {
+                max-width: 100%;
+            }
+
+            .ux-hero h1 {
+                font-size: 52px;
+            }
+
+            .ux-showcase {
+                width: 90%;
+                margin: auto;
+            }
+
+            .ux-intro,
+            .ux-approach,
+            .ux-research,
+            .ux-system,
+            .ux-responsive,
+            .ux-process {
+                padding: 75px 0;
+            }
+
+            .ux-approach-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px;
+            }
+
+            .ux-card-image {
+                height: 200px;
+            }
+
+            .ux-card-content {
+                padding: 22px;
+            }
+
+            .ux-card-content h3 {
+                font-size: 17px;
+            }
+
+            .ux-research-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .ux-research-image img {
+                height: 350px;
+            }
+
+            .ux-system-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .ux-responsive-grid {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .ux-responsive-image {
+                max-width: 650px;
+                width: 100%;
+                margin: auto;
+            }
+
+            .ux-desktop {
+                height: 220px;
+            }
+
+            .ux-tablet {
+                height: 160px;
+            }
+
+            .ux-mobile {
+                height: 120px;
+            }
+
+            .ux-process-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px;
+            }
+
+            .ux-cta {
+                padding: 30px 0 75px;
+            }
+        }
+
+        /* MOBILE - 480px */
+
+        @media screen and (max-width: 480px) {
+
+            .ux-container {
+                width: 91%;
+            }
+
+            .ux-hero {
+                padding: 55px 0 75px;
+            }
+
+            .ux-hero-grid {
+                gap: 45px;
+            }
+
+            .ux-hero-content {
+                padding: 27px 22px;
+                border-radius: 15px;
+            }
+
+            .ux-hero h1 {
+                font-size: 25px;
+                letter-spacing: -0.6px;
+            }
+
+            .ux-hero-content p {
+                font-size: 12px;
+                line-height: 1.8;
+            }
+
+            .ux-hero-buttons {
+                gap: 15px;
+            }
+
+            .ux-btn {
+                padding: 13px 17px;
+                font-size: 11px;
+            }
+
+            .ux-showcase {
+                width: 95%;
+                padding: 7px;
+                transform: none;
+            }
+
+            .ux-showcase:hover {
+                transform: translateY(-5px);
+            }
+
+            .ux-floating-tag {
+                right: -8px;
+                top: -22px;
+                padding: 9px 12px;
+                font-size: 9px;
+            }
+
+            .ux-showcase-caption {
+                left: -8px;
+                bottom: -30px;
+                padding: 11px 14px;
+            }
+
+            .ux-showcase-caption strong {
+                font-size: 13px;
+            }
+
+            .ux-showcase-caption span {
+                font-size: 9px;
+            }
+
+            .ux-intro,
+            .ux-approach,
+            .ux-research,
+            .ux-system,
+            .ux-responsive,
+            .ux-process {
+                padding: 30px 0;
+            }
+
+            .ux-heading {
+                font-size: 30px;
+                letter-spacing: -1px;
+            }
+
+            .ux-label {
+                font-size: 10px;
+                letter-spacing: 1.5px;
+            }
+
+            .ux-description {
+                font-size: 12px;
+                line-height: 1.8;
+            }
+
+            .ux-approach-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .ux-card-image {
+                height: 220px;
+            }
+
+            .ux-card-content {
+                padding: 23px;
+            }
+
+            .ux-card-content h3 {
+                font-size: 19px;
+            }
+
+            .ux-card-content p {
+                font-size: 12px;
+            }
+
+            .ux-card-list li {
+                font-size: 11px;
+            }
+
+            .ux-research-grid {
+                gap: 35px;
+            }
+
+            .ux-research-image img {
+                height: 260px;
+            }
+
+            .ux-research-features {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .ux-system-grid {
+                gap: 35px;
+            }
+
+            .ux-system-visual {
+                padding: 18px;
+            }
+
+            .ux-color {
+                height: 45px;
+            }
+
+            .ux-type-example {
+                padding: 16px;
+            }
+
+            .ux-type-example strong {
+                font-size: 22px;
+            }
+
+            .ux-system-components {
+                gap: 8px;
+            }
+
+            .ux-responsive-image {
+                gap: 7px;
+            }
+
+            .ux-desktop {
+                width: 72%;
+                height: 150px;
+            }
+
+            .ux-tablet {
+                width: 19%;
+                height: 115px;
+            }
+
+            .ux-mobile {
+                width: 17%;
+                height: 85px;
+            }
+
+            .ux-responsive-points div {
+                font-size: 11px;
+            }
+
+            .ux-process-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .ux-process-card {
+                padding: 20px 15px;
+            }
+
+            .ux-process-number {
+                font-size: 29px;
+                margin-bottom: 15px;
+            }
+
+            .ux-process-card h3 {
+                font-size: 14px;
+            }
+
+            .ux-process-card p {
+                font-size: 10px;
+            }
+
+            .ux-cta {
+                padding: 20px 0 60px;
+            }
+
+            .ux-cta-box {
+                padding: 48px 18px;
+            }
+
+            .ux-cta-box h2 {
+                font-size: 28px;
+            }
+
+            .ux-cta-box p {
+                font-size: 12px;
+            }
+        }
+
+        /* SMALL MOBILE - 320px */
+
+        @media screen and (max-width: 320px) {
+
+            .ux-container {
+                width: 92%;
+            }
+
+            .ux-hero {
+                padding: 45px 0 65px;
+            }
+
+            .ux-hero-content {
+                padding: 23px 17px;
+            }
+
+            .ux-hero h1 {
+                font-size: 32px;
+                letter-spacing: -1px;
+            }
+
+            .ux-hero-content p {
+                font-size: 11px;
+            }
+
+            .ux-hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .ux-btn {
+                padding: 12px 14px;
+                font-size: 10px;
+            }
+
+            .ux-secondary-link {
+                font-size: 11px;
+            }
+
+            .ux-showcase {
+                width: 100%;
+            }
+
+            .ux-floating-tag {
+                font-size: 8px;
+                padding: 7px 9px;
+            }
+
+            .ux-showcase-caption {
+                padding: 9px 11px;
+            }
+
+            .ux-showcase-caption strong {
+                font-size: 11px;
+            }
+
+            .ux-showcase-caption span {
+                font-size: 8px;
+            }
+
+            .ux-heading {
+                font-size: 26px;
+            }
+
+            .ux-label {
+                font-size: 9px;
+                letter-spacing: 1px;
+            }
+
+            .ux-intro,
+            .ux-approach,
+            .ux-research,
+            .ux-system,
+            .ux-responsive,
+            .ux-process {
+                padding: 48px 0;
+            }
+
+            .ux-card-image {
+                height: 180px;
+            }
+
+            .ux-card-content {
+                padding: 19px;
+            }
+
+            .ux-card-content h3 {
+                font-size: 16px;
+            }
+
+            .ux-card-content p,
+            .ux-card-list li {
+                font-size: 10px;
+            }
+
+            .ux-research-image img {
+                height: 210px;
+            }
+
+            .ux-research-feature strong {
+                font-size: 11px;
+            }
+
+            .ux-research-feature span {
+                font-size: 10px;
+            }
+
+            .ux-system-visual {
+                padding: 13px;
+            }
+
+            .ux-system-visual h3 {
+                font-size: 14px;
+            }
+
+            .ux-color {
+                height: 35px;
+            }
+
+            .ux-type-example strong {
+                font-size: 19px;
+            }
+
+            .ux-component {
+                padding: 11px 5px;
+            }
+
+            .ux-component span {
+                font-size: 8px;
+            }
+
+            .ux-responsive-image {
+                gap: 5px;
+            }
+
+            .ux-device {
+                padding: 4px;
+                border-width: 3px;
+            }
+
+            .ux-desktop {
+                height: 115px;
+            }
+
+            .ux-tablet {
+                height: 90px;
+            }
+
+            .ux-mobile {
+                height: 65px;
+            }
+
+            .ux-process-grid {
+                grid-template-columns: 1fr;
+                gap: 13px;
+            }
+
+            .ux-process-card {
+                padding: 20px;
+            }
+
+            .ux-process-number {
+                font-size: 26px;
+            }
+
+            .ux-process-card h3 {
+                font-size: 15px;
+            }
+
+            .ux-process-card p {
+                font-size: 11px;
+            }
+
+            .ux-cta-box {
+                padding: 38px 15px;
+            }
+
+            .ux-cta-box h2 {
+                font-size: 24px;
+            }
+
+            .ux-cta-box p {
+                font-size: 11px;
+            }
+        }
+
+        /* ACCESSIBILITY */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO SECTION -->
+
+    <section class="ux-hero">
+        <div class="ux-container">
+            <div class="ux-hero-grid">
+
+                <div class="ux-hero-content">
+
+                    <span class="ux-label">
+                        Creative Digital Experiences
+                    </span>
+
+                    <h1>
+                        Great Design Starts With Understanding People
+                        <span>Creating Impact.</span>
+                    </h1>
+
+                    <p>
+                        We create meaningful digital experiences
+                        through thoughtful user research, intuitive
+                        interfaces and user-centered design.
+                        Transform complex ideas into simple,
+                        engaging and beautiful experiences.
+                    </p>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- USER RESEARCH SECTION -->
+
+    <section class="ux-research">
+        <div class="ux-container">
+
+            <!-- Removed ux-active -->
+            <div class="ux-research-grid ux-reveal">
+
+                <div class="ux-research-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1000"
+                        alt="UX research and team collaboration">
+                </div>
+
+                <div class="ux-research-content">
+
+                    <span class="ux-label">
+                        Understand Before Designing
+                    </span>
+
+                    <h2 class="ux-heading">
+                        Design Around
+                        <span class="ux-red">Real User Needs.</span>
+                    </h2>
+
+                    <p class="ux-description">
+                        Effective design begins with understanding
+                        the people who use your product. We study
+                        user expectations, identify challenges and
+                        organize information to create intuitive
+                        navigation and meaningful user journeys.
+                    </p>
+
+                    <div class="ux-research-features">
+
+                        <div class="ux-research-feature">
+                            <i class="fa-solid fa-users"></i>
+                            <div>
+                                <strong>User Personas</strong>
+                                <span>Understand your target audience and their needs.</span>
+                            </div>
+                        </div>
+
+                        <div class="ux-research-feature">
+                            <i class="fa-solid fa-route"></i>
+                            <div>
+                                <strong>User Journeys</strong>
+                                <span>Map interactions from the first visit to completion.</span>
+                            </div>
+                        </div>
+
+                        <div class="ux-research-feature">
+                            <i class="fa-solid fa-sitemap"></i>
+                            <div>
+                                <strong>Information Structure</strong>
+                                <span>Organize content for easy navigation.</span>
+                            </div>
+                        </div>
+
+                        <div class="ux-research-feature">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <div>
+                                <strong>Problem Identification</strong>
+                                <span>Identify usability issues and improvement opportunities.</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESPONSIVE DESIGN SECTION -->
+
+    <section class="ux-responsive">
+        <div class="ux-container">
+
+            <!-- Removed ux-active -->
+            <div class="ux-responsive-grid ux-reveal">
+
+                <div class="ux-responsive-image">
+                    <img
+                        src="https://cdn.phototourl.com/anon/2026-11-30-a52e6ea1-5b9f-47c8-85b0-705dc73d6bb2.png"
+                        alt="Responsive design preview">
+                </div>
+
+                <div class="ux-responsive-content">
+
+                    <span class="ux-label">
+                        Every Screen Matters
+                    </span>
+
+                    <h2 class="ux-heading">
+                        One Experience.
+                        <span class="ux-red">Every Device.</span>
+                    </h2>
+
+                    <p class="ux-description">
+                        Users access digital platforms from
+                        different devices and screen sizes.
+                        Responsive design ensures that interfaces
+                        remain functional, readable and visually
+                        consistent wherever users interact.
+                    </p>
+
+                    <div class="ux-responsive-points">
+
+                        <div>
+                            <i class="fa-solid fa-desktop"></i>
+                            Desktop and laptop layouts
+                        </div>
+
+                        <div>
+                            <i class="fa-solid fa-tablet-screen-button"></i>
+                            Tablet-friendly interfaces
+                        </div>
+
+                        <div>
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                            Mobile-first user experiences
+                        </div>
+
+                        <div>
+                            <i class="fa-solid fa-universal-access"></i>
+                            Accessible and usable interfaces
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DESIGN PROCESS SECTION -->
+
+    <section class="ux-process" id="ux-process">
+        <div class="ux-container">
+
+            <!-- Removed ux-active -->
+            <div class="ux-process-header ux-reveal">
+
+                <span class="ux-label">
+                    How We Work
+                </span>
+
+                <h2 class="ux-heading">
+                    Our Journey From
+                    <span class="ux-red">Research To Design.</span>
+                </h2>
+
+                <p class="ux-description">
+                    A structured design process that transforms
+                    user requirements into thoughtful digital
+                    experiences.
+                </p>
+
+            </div>
+
+            <div class="ux-process-grid">
+
+                <!-- Removed ux-active from every card -->
+
+                <div class="ux-process-card ux-reveal">
+                    <div class="ux-process-number">01</div>
+                    <h3>Research</h3>
+                    <p>
+                        Understand users, business objectives
+                        and project requirements through research
+                        and analysis.
+                    </p>
+                </div>
+
+                <div class="ux-process-card ux-reveal">
+                    <div class="ux-process-number">02</div>
+                    <h3>Structure</h3>
+                    <p>
+                        Define information architecture,
+                        user flows and wireframes to establish
+                        a clear application structure.
+                    </p>
+                </div>
+
+                <div class="ux-process-card ux-reveal">
+                    <div class="ux-process-number">03</div>
+                    <h3>Design</h3>
+                    <p>
+                        Create visual interfaces, interactive
+                        prototypes and reusable design components.
+                    </p>
+                </div>
+
+                <div class="ux-process-card ux-reveal">
+                    <div class="ux-process-number">04</div>
+                    <h3>Test &amp; Improve</h3>
+                    <p>
+                        Evaluate usability, gather feedback
+                        and refine the experience for better
+                        user interactions.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SCROLL ANIMATION SCRIPT -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const revealElements = document.querySelectorAll(".ux-reveal");
+
+            // Fallback for browsers without IntersectionObserver
+            if (!("IntersectionObserver" in window)) {
+                revealElements.forEach(function (element) {
+                    element.classList.add("ux-active");
+                });
+                return;
+            }
+
+            const observer = new IntersectionObserver(
+                function (entries, observer) {
+
+                    entries.forEach(function (entry) {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add("ux-active");
+
+                            // Animate only once
+                            observer.unobserve(entry.target);
+                        }
+
+                    });
+
+                },
+                {
+                    root: null,
+                    threshold: 0.01,
+                    rootMargin: "0px 0px -40px 0px"
+                }
+            );
+
+            revealElements.forEach(function (element) {
+                observer.observe(element);
+            });
+
+        });
+    </script>
+
+</body>
+</html>

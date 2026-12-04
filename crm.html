@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Relationship Management | CRM Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --red: #f41007;
+            --white: #fff;
+            --grey: #aaa;
+            --black: #000;
+            --dark: #0b0b0b;
+            --card: #111;
+            --border: rgba(255, 255, 255, 0.09);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background: var(--black);
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .crm-page {
+            position: relative;
+            isolation: isolate;
+            width: 100%;
+            overflow: hidden;
+            background: var(--black);
+        }
+
+        .crm-container {
+            width: 90%;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .crm-section-label {
+            color: var(--red);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .crm-section-heading {
+            font-size: 38px;
+            line-height: 1.2;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+        }
+
+        .crm-section-heading span {
+            color: var(--red);
+        }
+
+        .crm-section-description {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 700px;
+            margin-top: 18px;
+        }
+
+        .crm-banner {
+            position: relative;
+            width: 100%;
+            min-height: 500px;
+            height: 39.6vw;
+            max-height: 713px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .crm-banner-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .crm-banner-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+        }
+
+        .crm-banner-content {
+            position: relative;
+            z-index: 2;
+            width: 70%;
+            max-width: 650px;
+            padding: 60px 0 60px 7%;
+        }
+
+        .crm-banner-eyebrow {
+            color: var(--red);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .crm-banner-content h1 {
+            font-size: 40px;
+            line-height: 1.08;
+            font-weight: 700;
+            letter-spacing: -2px;
+            margin-bottom: 22px;
+        }
+
+        .crm-banner-content h1 span {
+            display: block;
+            color: var(--red);
+        }
+
+        .crm-banner-description {
+            color: #c5c1cd;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .crm-reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition:
+                opacity .8s ease,
+                transform .8s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .crm-reveal.crm-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .crm-reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+
+        /* =====================================
+           CRM OVERVIEW
+        ===================================== */
+
+        .crm-overview {
+            position: relative;
+            padding: 50px 0;
+            background:
+                radial-gradient(ellipse at 85% 50%, rgba(244, 16, 7, 0.10), transparent 38%),
+                #080808;
+        }
+
+        .crm-overview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .crm-overview-content h2 {
+            font-size: 38px;
+            line-height: 1.2;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            margin-bottom: 22px;
+        }
+
+        .crm-overview-content h2 span {
+            color: var(--red);
+        }
+
+        .crm-overview-content p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 16px;
+        }
+
+        .crm-overview-points {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .crm-overview-point {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #ddd;
+            font-size: 13px;
+        }
+
+        .crm-overview-point i {
+            color: var(--red);
+            font-size: 15px;
+        }
+
+        /* OVERVIEW VISUAL */
+
+        .crm-overview-visual {
+            position: relative;
+            min-height: 360px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            border: 1px solid rgba(244, 16, 7, 0.3);
+            border-radius: 18px;
+            background:
+                linear-gradient(145deg, #171717, #080808);
+            box-shadow: 0 15px 40px rgb(244 29 29 / 46%);
+        }
+
+        .crm-dashboard {
+            width: 100%;
+            max-width: 430px;
+            padding: 22px;
+            border: 1px solid #292929;
+            border-radius: 13px;
+            background: #101010;
+            box-shadow: 0 1px 4px rgb(244 29 29 / 46%);
+        }
+
+        .crm-dashboard-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #292929;
+        }
+
+        .crm-dashboard-top h3 {
+            font-size: 15px;
+        }
+
+        .crm-dashboard-top i {
+            color: var(--red);
+        }
+
+        .crm-dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .crm-stat-box {
+            padding: 17px;
+            border: 1px solid #292929;
+            border-radius: 9px;
+            background: #171717;
+        }
+
+        .crm-stat-box small {
+            display: block;
+            color: #999;
+            font-size: 10px;
+            margin-bottom: 10px;
+        }
+
+        .crm-stat-box strong {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .crm-stat-box span {
+            display: block;
+            color: #f41007;
+            font-size: 10px;
+            margin-top: 7px;
+        }
+
+        .crm-dashboard-bottom {
+            margin-top: 18px;
+            padding: 17px;
+            border: 1px solid #292929;
+            border-radius: 9px;
+            background: #171717;
+        }
+
+        .crm-dashboard-bottom h4 {
+            font-size: 12px;
+            margin-bottom: 17px;
+        }
+
+        .crm-progress-item {
+            margin-bottom: 14px;
+        }
+
+        .crm-progress-info {
+            display: flex;
+            justify-content: space-between;
+            color: #aaa;
+            font-size: 10px;
+            margin-bottom: 7px;
+        }
+
+        .crm-progress-track {
+            height: 6px;
+            border-radius: 10px;
+            background: #303030;
+            overflow: hidden;
+        }
+
+        .crm-progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: var(--red);
+        }
+
+        .crm-features {
+            position: relative;
+            padding: 50px 0;
+            background: #000;
+        }
+
+        .crm-features-header {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 55px;
+        }
+
+        .crm-features-header .crm-section-description {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .crm-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .crm-feature-card {
+            position: relative;
+            padding: 25px 20px;
+            min-height: 235px;
+            overflow: hidden;
+            border-radius: 13px;
+            background: linear-gradient(137deg, rgb(96 0 0 / 95%), rgb(0 0 0 / 95%));
+            transition: .4s ease;
+        }
+
+        .crm-feature-card:hover::before {
+            transform: scale(1.8);
+        }
+
+        .crm-feature-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            color: var(--red);
+            font-size: 21px;
+            background: rgba(244, 16, 7, 0.12);
+            border: 1px solid rgb(255 171 168 / 29%);
+            margin-bottom: 15px;
+        }
+
+        .crm-feature-card h3 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 13px;
+        }
+
+        .crm-feature-card p {
+            color: #999;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .crm-pipeline {
+            position: relative;
+            padding: 50px 0;
+            background: radial-gradient(ellipse at 50% 100%, rgb(244 16 7 / 34%), transparent 50%), #000;
+        }
+
+        .crm-pipeline-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .crm-pipeline-header .crm-section-description {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .crm-pipeline-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            position: relative;
+        }
+
+        .crm-pipeline-card {
+            position: relative;
+            padding: 20px 15px;
+            ;
+            min-height: 220px;
+            border-radius: 12px;
+            background: linear-gradient(0deg, #ff301996, #0f0706);
+            transition: .35s ease;
+        }
+
+        .crm-pipeline-card:hover {
+            border-color: var(--red);
+            transform: translateY(-6px);
+        }
+
+        .crm-pipeline-step {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .crm-pipeline-step i {
+            color: #f41007;
+            font-size: 23px;
+        }
+
+        .crm-pipeline-card h3 {
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .crm-pipeline-card p {
+            color: #999;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .crm-benefits {
+            padding: 50px 0;
+            background: radial-gradient(ellipse at 50% 0%, rgb(244 16 7 / 34%), transparent 50%), #000;
+        }
+
+        .crm-benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .crm-benefits-content h2 {
+            font-size: 36px;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .crm-benefits-content h2 span {
+            color: var(--red);
+        }
+
+        .crm-benefits-content>p {
+            color: #999;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 28px;
+        }
+
+        .crm-benefit-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .crm-benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .crm-benefit-icon {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--red);
+            border-radius: 9px;
+            background: rgb(255 10 0 / 30%);
+        }
+
+        .crm-benefit-item h4 {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .crm-benefit-item p {
+            color: #888;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .crm-benefits-visual {
+            position: relative;
+            min-height: 350px;
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 1px solid rgba(244, 16, 7, 0.3);
+            border-radius: 16px;
+            background: linear-gradient(145deg, #181818, #080808);
+        }
+
+        .crm-report-card {
+            padding: 22px;
+            border: 1px solid #303030;
+            border-radius: 12px;
+            background: #101010;
+        }
+
+        .crm-report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .crm-report-header h3 {
+            font-size: 15px;
+        }
+
+        .crm-report-header span {
+            color: var(--red);
+            font-size: 11px;
+        }
+
+        .crm-report-bars {
+            height: 150px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .crm-report-bar {
+            width: 10%;
+            min-height: 15px;
+            border-radius: 5px 5px 0 0;
+            background: linear-gradient(to top, #a50904, #f41007);
+            transition: .3s ease;
+        }
+
+        .crm-report-labels {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 12px;
+            color: #777;
+            font-size: 10px;
+        }
+
+        .crm-cta {
+            position: relative;
+            padding: 80px 20px;
+            text-align: center;
+            background: radial-gradient(ellipse at center, rgb(244 16 7 / 45%), transparent 65%), #000000;
+        }
+
+        .crm-cta h2 {
+            font-size: 35px;
+            line-height: 1.3;
+            margin-bottom: 15px;
+        }
+
+        .crm-cta h2 span {
+            color: var(--red);
+        }
+
+        .crm-cta p {
+            color: #999;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* =====================================
+           RESPONSIVE - 1024px
+        ===================================== */
+
+        @media (max-width: 1024px) {
+
+            .crm-banner-content {
+                width: 75%;
+            }
+
+            .crm-banner-content h1 {
+                font-size: 36px;
+            }
+
+            .crm-overview-grid,
+            .crm-benefits-grid {
+                gap: 25px;
+            }
+
+            .crm-section-heading,
+            .crm-overview-content h2 {
+                font-size: 33px;
+            }
+
+            .crm-feature-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* =====================================
+           RESPONSIVE - 768px
+        ===================================== */
+
+        @media (max-width: 768px) {
+
+            .crm-container {
+                width: 88%;
+            }
+
+            .crm-banner {
+                width: 100%;
+                height: 150vw;
+                min-height: 560px;
+                max-height: none;
+                align-items: flex-start;
+            }
+
+            .crm-banner-bg img {
+                object-fit: contain;
+                object-position: center top;
+            }
+
+            .crm-banner-content {
+                width: 100%;
+                max-width: 100%;
+                padding: 45px 6% 35px;
+            }
+
+            .crm-banner-eyebrow {
+                font-size: 10px;
+                letter-spacing: 2px;
+            }
+
+            .crm-banner-content h1 {
+                font-size: 34px;
+                line-height: 1.15;
+                letter-spacing: -1px;
+            }
+
+            .crm-banner-description {
+                font-size: 13px;
+            }
+
+            .crm-overview,
+            .crm-features,
+            .crm-pipeline,
+            .crm-benefits {
+                padding: 75px 0;
+            }
+
+            .crm-overview-grid,
+            .crm-benefits-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .crm-overview-content h2,
+            .crm-benefits-content h2,
+            .crm-section-heading {
+                font-size: 31px;
+            }
+
+            .crm-overview-visual,
+            .crm-benefits-visual {
+                min-height: 320px;
+            }
+
+            .crm-feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+
+            .crm-feature-card {
+                padding: 24px 20px;
+                min-height: 225px;
+            }
+
+            .crm-pipeline-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .crm-cta h2 {
+                font-size: 30px;
+            }
+        }
+
+        /* =====================================
+           RESPONSIVE - 480px
+        ===================================== */
+
+        @media (max-width: 480px) {
+
+            .crm-container {
+                width: 90%;
+            }
+
+            .crm-banner {
+                height: 150vw;
+                min-height: 520px;
+            }
+
+            .crm-banner-content {
+                padding: 65px 6% 30px;
+            }
+
+            .crm-banner-eyebrow {
+                font-size: 9px;
+                letter-spacing: 1.8px;
+                margin-bottom: 12px;
+            }
+
+            .crm-banner-content h1 {
+                font-size: 28px;
+                line-height: 1.15;
+                letter-spacing: -1px;
+                margin-bottom: 16px;
+            }
+
+            .crm-banner-description {
+                font-size: 12px;
+                line-height: 1.7;
+            }
+
+            .crm-overview,
+            .crm-features,
+            .crm-pipeline,
+            .crm-benefits {
+                padding: 30px 0;
+            }
+
+            .crm-section-label {
+                font-size: 9px;
+                letter-spacing: 2px;
+                margin-bottom: 12px;
+            }
+
+            .crm-overview-content h2,
+            .crm-benefits-content h2,
+            .crm-section-heading {
+                font-size: 27px;
+                letter-spacing: -1px;
+            }
+
+            .crm-overview-content p,
+            .crm-benefits-content>p {
+                font-size: 12px;
+            }
+
+            .crm-overview-points {
+                grid-template-columns: 1fr;
+                gap: 13px;
+            }
+
+            .crm-overview-point {
+                font-size: 12px;
+            }
+
+            .crm-overview-visual {
+                min-height: auto;
+                padding: 15px;
+            }
+
+            .crm-dashboard {
+                padding: 15px;
+            }
+
+            .crm-stat-box {
+                padding: 13px;
+            }
+
+            .crm-stat-box strong {
+                font-size: 20px;
+            }
+
+            .crm-features-header {
+                margin-bottom: 35px;
+            }
+
+            .crm-feature-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .crm-feature-card {
+                min-height: auto;
+                padding: 24px;
+            }
+
+            .crm-feature-card h3 {
+                font-size: 16px;
+            }
+
+            .crm-feature-card p {
+                font-size: 12px;
+            }
+
+            .crm-feature-icon {
+                width: 46px;
+                height: 46px;
+                font-size: 18px;
+                margin-bottom: 18px;
+            }
+
+            .crm-pipeline-header {
+                margin-bottom: 35px;
+            }
+
+            .crm-pipeline-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+
+            .crm-pipeline-card {
+                min-height: auto;
+                padding: 23px;
+            }
+
+            .crm-pipeline-card h3 {
+                font-size: 16px;
+            }
+
+            .crm-benefits-visual {
+                min-height: auto;
+                padding: 15px;
+            }
+
+            .crm-report-card {
+                padding: 16px;
+            }
+
+            .crm-benefit-item h4 {
+                font-size: 13px;
+            }
+
+            .crm-benefit-item p {
+                font-size: 11px;
+            }
+
+            .crm-cta {
+                padding: 60px 6%;
+            }
+
+            .crm-cta h2 {
+                font-size: 25px;
+            }
+
+            .crm-cta p {
+                font-size: 12px;
+            }
+        }
+
+         .crm-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .crm-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .crm-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .crm-delay-4 {
+            transition-delay: 0.4s;
+        }
+         .crm-delay-5 {
+            transition-delay: 0.5s;
+        }
+
+        .crm-delay-6 {
+            transition-delay: 0.6s;
+        }
+        
+    </style>
+</head>
+
+<body>
+
+    <div class="crm-page">
+        <section class="crm-banner">
+            <picture class="crm-banner-bg crm-reveal">
+                <source media="(max-width: 768px)" srcset="https://cdn.phototourl.com/anon/2026-12-03-581bed21-9285-414e-a9c1-c8582a518db9.png">
+                <img src="https://cdn.phototourl.com/anon/2026-12-03-a53e6a3f-4aa7-4d4a-b0a8-1617c9843c94.png" alt="Customer Relationship Management">
+            </picture>
+
+            <div class="crm-banner-content crm-reveal">
+
+                <p class="crm-banner-eyebrow">
+                    Customer Relationship Management
+                </p>
+
+                <h1>
+                    Build Stronger Relationships
+                    <span>Drive Better Sales</span>
+                </h1>
+
+                <p class="crm-banner-description crm-reveal crm-delay-2">
+                    Manage leads, organise customer information, track sales opportunities
+                    and streamline follow-ups with a centralised CRM platform designed
+                    to improve customer engagement and sales performance.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- =====================================
+             CRM OVERVIEW
+        ====================================== -->
+
+        <section class="crm-overview">
+            <div class="crm-container">
+                <div class="crm-overview-grid">
+                    <div class="crm-overview-content crm-reveal">
+
+                        <p class="crm-section-label"> Smarter Customer Management </p>
+
+                        <h2>
+                            Every Customer Interaction.
+                            <span>One Connected Platform.</span>
+                        </h2>
+
+                        <p>
+                            Bring your customer relationships, sales activities and
+                            communication workflows together in one organised system.
+                            From capturing new leads to managing customer interactions,
+                            CRM helps your team maintain visibility throughout the
+                            entire sales journey.
+                        </p>
+
+                        <p>
+                            Access customer profiles, monitor opportunities, schedule
+                            follow-ups and understand sales performance through
+                            centralised information and reporting.
+                        </p>
+
+                        <div class="crm-overview-points">
+                            <div class="crm-overview-point crm-reveal crm-delay-1">
+                                <i class="fa-solid fa-check-circle"></i>
+                                <span>Centralised Customer Data</span>
+                            </div>
+
+                            <div class="crm-overview-point crm-reveal crm-delay-1">
+                                <i class="fa-solid fa-check-circle"></i>
+                                <span>Organised Sales Activities</span>
+                            </div>
+
+                            <div class="crm-overview-point crm-reveal crm-delay-2">
+                                <i class="fa-solid fa-check-circle"></i>
+                                <span>Structured Follow-ups</span>
+                            </div>
+
+                            <div class="crm-overview-point crm-reveal crm-delay-2">
+                                <i class="fa-solid fa-check-circle"></i>
+                                <span>Performance Visibility</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <!-- DASHBOARD VISUAL -->
+
+                    <div class="crm-overview-visual crm-reveal">
+                        <div class="crm-dashboard crm-reveal">
+                            <div class="crm-dashboard-top">
+                                <h3>CRM Overview</h3>
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+
+                            <div class="crm-dashboard-stats crm-reveal">
+                                <div class="crm-stat-box crm-reveal">
+                                    <small>Total Leads</small>
+                                    <strong>1,248</strong>
+                                    <span>Lead management</span>
+                                </div>
+
+                                <div class="crm-stat-box crm-reveal">
+                                    <small>Opportunities</small>
+                                    <strong>386</strong>
+                                    <span>Sales pipeline</span>
+                                </div>
+
+                                <div class="crm-stat-box crm-reveal">
+                                    <small>Customers</small>
+                                    <strong>892</strong>
+                                    <span>Customer profiles</span>
+                                </div>
+
+                                <div class="crm-stat-box crm-reveal">
+                                    <small>Follow-ups</small>
+                                    <strong>124</strong>
+                                    <span>Scheduled activities</span>
+                                </div>
+                            </div>
+
+                            <div class="crm-dashboard-bottom crm-reveal">
+                                <h4>Sales Pipeline Overview</h4>
+
+                                <div class="crm-progress-item crm-reveal">
+                                    <div class="crm-progress-info crm-reveal">
+                                        <span>New Leads</span>
+                                        <span>85%</span>
+                                    </div>
+                                    <div class="crm-progress-track">
+                                        <div class="crm-progress-fill" style="width:85%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="crm-progress-item crm-reveal">
+                                    <div class="crm-progress-info crm-reveal">
+                                        <span>Qualified Leads</span>
+                                        <span>65%</span>
+                                    </div>
+                                    <div class="crm-progress-track">
+                                        <div class="crm-progress-fill" style="width:65%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="crm-progress-item crm-reveal">
+                                    <div class="crm-progress-info crm-reveal">
+                                        <span>Closed Opportunities</span>
+                                        <span>45%</span>
+                                    </div>
+                                    <div class="crm-progress-track">
+                                        <div class="crm-progress-fill" style="width:45%"></div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =====================================
+             CRM FEATURES
+        ====================================== -->
+
+        <section class="crm-features">
+            <div class="crm-container">
+                <div class="crm-features-header crm-reveal">
+
+                    <p class="crm-section-label crm-reveal">
+                        CRM Capabilities
+                    </p>
+
+                    <h2 class="crm-section-heading crm-reveal">
+                        Manage Every Stage of
+                        <span>Customer Relationships</span>
+                    </h2>
+
+                    <p class="crm-section-description crm-reveal">
+                        Organise customer information, manage sales activities and
+                        coordinate communication with practical CRM capabilities
+                        that support your business operations.
+                    </p>
+                </div>
+
+
+                <div class="crm-feature-grid">
+                    <!-- FEATURE 01 -->
+
+                    <div class="crm-feature-card crm-reveal crm-delay-1">
+                        <div class="crm-feature-icon">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
+
+                        <h3>Lead Capture & Qualification</h3>
+
+                        <p>
+                            Capture incoming leads, assign them to the right team
+                            members and qualify prospects based on their business
+                            requirements and sales potential.
+                        </p>
+                    </div>
+
+
+                    <!-- FEATURE 02 -->
+
+                    <div class="crm-feature-card crm-reveal crm-delay-2">
+                        <div class="crm-feature-icon">
+                            <i class="fa-solid fa-address-card"></i>
+                        </div>
+
+                        <h3>Customer Profiles & History</h3>
+
+                        <p>
+                            Maintain organised customer profiles with contact details,
+                            previous interactions and communication history for
+                            better customer understanding.
+                        </p>
+                    </div>
+
+
+                    <!-- FEATURE 03 -->
+
+                    <div class="crm-feature-card crm-reveal crm-delay-3">
+                        <div class="crm-feature-icon">
+                            <i class="fa-solid fa-chart-simple"></i>
+                        </div>
+
+                        <h3>Sales Pipeline Tracking</h3>
+
+                        <p>
+                            Track sales opportunities, monitor deal progress and
+                            maintain clear visibility into every stage of the
+                            sales pipeline.
+                        </p>
+                    </div>
+
+
+                    <!-- FEATURE 04 -->
+
+                    <div class="crm-feature-card crm-reveal crm-delay-4">
+                        <div class="crm-feature-icon">
+                            <i class="fa-solid fa-bell"></i>
+                        </div>
+
+                        <h3>Follow-up & Communication</h3>
+
+                        <p>
+                            Schedule follow-up reminders, organise customer
+                            communication and coordinate workflows to keep
+                            important interactions on track.
+                        </p>
+                    </div>
+
+
+                    <!-- FEATURE 05 -->
+
+                    <div class="crm-feature-card crm-reveal crm-delay-5">
+                        <div class="crm-feature-icon">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+
+                        <h3>Sales & Support Reporting</h3>
+
+                        <p>
+                            Review sales performance, monitor customer support
+                            activities and access reports that help teams
+                            understand business performance.
+                        </p>
+                    </div>
+
+
+                    <!-- FEATURE 06 -->
+
+                    <div class="crm-feature-card crm-reveal crm-delay-6">
+                        <div class="crm-feature-icon">
+                            <i class="fa-solid fa-users-gear"></i>
+                        </div>
+
+                        <h3>Team & Activity Coordination</h3>
+
+                        <p>
+                            Keep sales activities organised with lead assignments,
+                            task visibility and coordinated customer communication
+                            across your team.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =====================================
+             SALES PIPELINE
+        ====================================== -->
+
+        <section class="crm-pipeline">
+            <div class="crm-container">
+                <div class="crm-pipeline-header crm-reveal crm-delay-1">
+
+                    <p class="crm-section-label crm-reveal crm-delay-2">
+                        Sales Process
+                    </p>
+
+                    <h2 class="crm-section-heading crm-reveal">
+                        A Clear View of Your
+                        <span>Sales Journey</span>
+                    </h2>
+
+                    <p class="crm-section-description crm-reveal">
+                        Follow opportunities from initial lead capture through
+                        qualification, active engagement and successful conversion.
+                    </p>
+                </div>
+
+
+                <div class="crm-pipeline-grid">
+                    <div class="crm-pipeline-card crm-reveal crm-delay-2 ">
+                        <div class="crm-pipeline-step">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
+
+                        <h3>Lead Capture</h3>
+
+                        <p>
+                            Collect prospective customer information and organise
+                            incoming leads in one central location.
+                        </p>
+                    </div>
+
+
+                    <div class="crm-pipeline-card crm-reveal crm-delay-3">
+                        <div class="crm-pipeline-step">
+                            <i class="fa-solid fa-filter-circle-dollar"></i>
+                        </div>
+
+                        <h3>Lead Qualification</h3>
+
+                        <p>
+                            Evaluate customer requirements, assign leads and
+                            identify suitable sales opportunities.
+                        </p>
+                    </div>
+
+
+                    <div class="crm-pipeline-card crm-reveal crm-delay-4">
+                        <div class="crm-pipeline-step">
+                            <i class="fa-solid fa-handshake"></i>
+                        </div>
+
+                        <h3>Opportunity Tracking</h3>
+
+                        <p>
+                            Monitor customer interactions, schedule follow-ups
+                            and track progress through the sales pipeline.
+                        </p>
+                    </div>
+
+
+                    <div class="crm-pipeline-card crm-reveal crm-delay-5">
+                        <div class="crm-pipeline-step">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+
+                        <h3>Performance Review</h3>
+
+                        <p>
+                            Review sales outcomes, customer support activities
+                            and performance reports.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =====================================
+             CRM BENEFITS
+        ====================================== -->
+
+        <section class="crm-benefits">
+            <div class="crm-container">
+                <div class="crm-benefits-grid">
+                    <div class="crm-benefits-content crm-reveal">
+
+                        <p class="crm-section-label crm-reveal crm-delay-3">
+                            Connected Business Insights
+                        </p>
+
+                        <h2>
+                            Turn Customer Information Into
+                            <span>Meaningful Insights</span>
+                        </h2>
+
+                        <p>
+                            Bring customer interactions, sales activities and
+                            performance information together to support better
+                            visibility and more organised business operations.
+                        </p>
+
+
+                        <div class="crm-benefit-list">
+                            <div class="crm-benefit-item crm-reveal crm-delay-1">
+                                <div class="crm-benefit-icon">
+                                    <i class="fa-solid fa-database"></i>
+                                </div>
+
+                                <div>
+                                    <h4>Organised Customer Information</h4>
+                                    <p>
+                                        Keep customer profiles and interaction
+                                        history accessible in one place.
+                                    </p>
+                                </div>
+                            </div>
+
+
+                            <div class="crm-benefit-item crm-reveal crm-delay-2">
+                                <div class="crm-benefit-icon">
+                                    <i class="fa-solid fa-arrow-trend-up"></i>
+                                </div>
+
+                                <div>
+                                    <h4>Sales Pipeline Visibility</h4>
+                                    <p>
+                                        Monitor opportunities and understand
+                                        progress across sales activities.
+                                    </p>
+                                </div>
+                            </div>
+
+
+                            <div class="crm-benefit-item crm-reveal crm-delay-3">
+                                <div class="crm-benefit-icon">
+                                    <i class="fa-solid fa-clock"></i>
+                                </div>
+
+                                <div>
+                                    <h4>Consistent Follow-up Management</h4>
+                                    <p>
+                                        Organise reminders and communication
+                                        workflows for timely customer engagement.
+                                    </p>
+                                </div>
+                            </div>
+
+
+                            <div class="crm-benefit-item crm-reveal crm-delay-4">
+                                <div class="crm-benefit-icon">
+                                    <i class="fa-solid fa-chart-column"></i>
+                                </div>
+
+                                <div>
+                                    <h4>Performance Reporting</h4>
+                                    <p>
+                                        Review sales and customer support
+                                        performance through organised reporting.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <!-- REPORT VISUAL -->
+
+                    <div class="crm-benefits-visual crm-reveal">
+                        <div class="crm-report-card">
+                            <div class="crm-report-header crm-reveal">
+                                <h3>Performance Overview</h3>
+                                <span>
+                                    <i class="fa-solid fa-chart-line"></i>
+                                    CRM Insights
+                                </span>
+                            </div>
+
+                            <div class="crm-report-bars crm-reveal ">
+
+                                <div class="crm-report-bar" style="height:35%"></div>
+                                <div class="crm-report-bar" style="height:48%"></div>
+                                <div class="crm-report-bar" style="height:40%"></div>
+                                <div class="crm-report-bar" style="height:65%"></div>
+                                <div class="crm-report-bar" style="height:55%"></div>
+                                <div class="crm-report-bar" style="height:82%"></div>
+                                <div class="crm-report-bar" style="height:95%"></div>
+
+                            </div>
+
+                            <div class="crm-report-labels">
+                                <span>Mon</span>
+                                <span>Tue</span>
+                                <span>Wed</span>
+                                <span>Thu</span>
+                                <span>Fri</span>
+                                <span>Sat</span>
+                                <span>Sun</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =====================================
+             FINAL CTA
+        ====================================== -->
+
+        <section class="crm-cta crm-reveal crm-delay-1">
+            <h2>
+                Manage Relationships.
+                <span>Move Business Forward.</span>
+            </h2>
+
+            <p>
+                Bring leads, customer information, sales opportunities and
+                communication workflows together with a connected CRM solution.
+            </p>
+        </section>
+
+    </div>
+
+
+    <!-- ===================================== JAVASCRIPT ====================================== -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const revealElements = document.querySelectorAll(".crm-reveal");
+
+            if (!("IntersectionObserver" in window)) {
+                revealElements.forEach(element => {
+                    element.classList.add("crm-visible");
+                });
+                return;
+            }
+
+            const observer = new IntersectionObserver((entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("crm-visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+                threshold: 0.12,
+                rootMargin: "0px 0px -35px 0px"
+            });
+
+            revealElements.forEach(element => {
+                observer.observe(element);
+            });
+
+        });
+
+    </script>
+</body>
+
+</html>

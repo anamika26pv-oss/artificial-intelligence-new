@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .myg-home-automation {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            color: #ffffff;
+            background-color: #0b1b2b;
+            aspect-ratio: 1920 / 620;
+            min-height: 420px;
+        }
+        .myg-ha-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .myg-ha-bg img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            user-select: none;
+        }
+        .myg-ha-header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 10px 3.8%;
+            position: relative;
+            z-index: 5;
+            font-family: 'Inter', sans-serif;
+        }
+        .myg-ha-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+        .myg-ha-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .myg-logo {
+            display: block;
+            width: 80px;
+            height: 38px;
+            object-fit: contain;
+            object-position: center;
+        }
+        .myg-ha-brand-divider {
+            width: 1px;
+            height: 35px;
+            background: rgb(151 147 147 / 40%);
+            flex-shrink: 0;
+        }
+        .myg-ha-brand-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .myg-ha-brand-info h2 {
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin: 0;
+            white-space: nowrap;
+        }
+        .myg-ha-brand-info p {
+            font-size: 12px;
+            line-height: 1.4;
+            margin: 3px 0 0;
+            color: #7f8389;
+            white-space: nowrap;
+        }
+        .myg-ha-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(18px, 3vw, 40px);
+        }
+        .myg-ha-nav a {
+            color: #333333;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 500;
+            white-space: nowrap;
+            position: relative;
+            padding: 8px 0;
+            transition: color 0.3s ease;
+        }
+        .myg-ha-nav a:hover {
+            color: #0074e6;
+        }
+        .myg-ha-nav a.active::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #0074e6;
+            border-radius: 5px;
+        }
+        .myg-ha-tagline {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+        .myg-ha-tagline i {
+            font-size: 35px;
+            font-weight: 300;
+        }
+        .myg-ha-tagline p {
+            font-size: 12px;
+            line-height: 1.5;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .myg-ha-content {
+            position: relative;
+            z-index: 2;
+            max-width: 470px;
+            padding: 37px 0 40px 4.3%;
+        }
+        .myg-ha-eyebrow {
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+        .myg-ha-title {
+            font-size: clamp(27px, 3vw, 34px);
+            font-weight: 800;
+            line-height: 1.23;
+            letter-spacing: -0.7px;
+            margin-bottom: 16px;
+        }
+        .myg-ha-title span {
+            color: #ff7b32;
+            display: block;
+        }
+        .myg-ha-description {
+            font-size: 12px;
+            line-height: 1.65;
+            color: #f0f3f7;
+            max-width: 400px;
+        }
+        /* Endless Features Carousel */
+        .myg-ha-features-wrapper {
+            width: 100%;
+            position: relative;
+            padding: 16px;
+        }
+        /* Scrolling track */
+        .myg-ha-features-wrapper .myg-ha-features {
+            display: flex;
+            flex-wrap: nowrap;
+            width: max-content;
+            gap: 12px;
+            animation: mygHaEndlessScroll 28s linear infinite;
+            will-change: transform;
+        }
+        /* Individual feature */
+        .myg-ha-features-wrapper .myg-ha-feature {
+            flex: 0 0 200px;
+            width: 200px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 15px 10px;
+            border: 1px solid #cecece;
+            border-radius: 12px;
+        }
+        .feature-headings {
+            align-items: center;
+            justify-content: center;
+            display: flex;
+            margin-bottom: 27px;
+            font-size: 23px;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            margin-top: 2rem;
+            gap: 8px;
+        }
+        /* Feature icons */
+        .myg-ha-features-wrapper .myg-ha-feature i {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #f75922;
+        }
+        /* Feature text */
+        .myg-ha-features-wrapper .myg-ha-feature span {
+            font-size: 14px;
+            line-height: 1.5;
+            font-family: system-ui;
+        }
+        /* Seamless infinite movement */
+        @keyframes mygHaEndlessScroll {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(-50%);
+            }
+        }
+        /* Pause when hovered */
+        .myg-ha-features-wrapper:hover .myg-ha-features {
+            animation-play-state: paused;
+        }
+        .myg-ha-feature {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 0 17px;
+            border-right: 1px solid rgba(255, 255, 255, 0.3);
+            gap: 5px;
+            min-width: 0;
+        }
+        .myg-ha-feature:first-child {
+            padding-left: 0;
+        }
+        .myg-ha-feature:last-child {
+            border-right: none;
+        }
+        .myg-ha-feature i {
+            font-size: 25px;
+            margin-bottom: 3px;
+        }
+        .myg-ha-feature span {
+            font-size: 12px;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+        .myg-solutions-section {
+            width: 100%;
+            padding: 22px 0;
+            background: #ffffff;
+            font-family: 'Inter', sans-serif;
+            color: #102b46;
+        }
+        .myg-solutions-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .myg-solutions-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .myg-solutions-heading {
+            font-size: 23px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin: 0;
+            color: #102b46;
+        }
+        .myg-solutions-subheading {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #536579;
+            margin: 0 0 19px;
+        }
+        .myg-solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .myg-solution-card {
+            min-width: 0;
+            overflow: hidden;
+            position: relative;
+            background: #ffffff;
+            border: 1px solid #dfe5eb;
+            border-radius: 9px;
+            box-shadow: 0 1px 3px rgba(20, 40, 60, 0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .myg-solution-card:hover {
+            transform: translateY(-4px);
+            border-color: #3b93ff;
+            box-shadow: 0 7px 20px rgba(20, 40, 60, 0.10);
+        }
+        .myg-solution-image {
+            width: 100%;
+            height: 125px;
+            overflow: hidden;
+            background: #e9edf1;
+        }
+        .myg-solution-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.4s ease;
+        }
+        .myg-solution-card:hover .myg-solution-image img {
+            transform: scale(1.04);
+        }
+        .myg-solution-content {
+            position: relative;
+            padding: 24px 13px 15px;
+            min-height: 108px;
+        }
+        .myg-solution-icon {
+            position: absolute;
+            top: -22px;
+            left: 0;
+            width: 51px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            border-radius: 0 10px 0 0;
+            color: #0074E7;
+            font-size: 23px;
+        }
+        .myg-solution-title {
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.5;
+            margin: 0 0 8px;
+            color: #102b46;
+        }
+        .myg-solution-description {
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 1.65;
+            color: #586a7d;
+            margin: 0;
+        }
+        .myg-requirement-wrap {
+            position: relative;
+        }
+        .myg-requirement-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 50px;
+            background: #0074E7;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background .25s ease, transform .25s ease, box-shadow .25s ease;
+        }
+        .myg-requirement-toggle:hover {
+            background: #3b9bfb;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px rgba(15, 23, 42, .18);
+        }
+        .myg-requirement-toggle:focus-visible {
+            outline: 3px solid rgba(15, 23, 42, .25);
+            outline-offset: 3px;
+        }
+        .myg-requirement-toggle i {
+            font-size: 12px;
+            transition: transform .3s ease;
+        }
+        .myg-requirement-toggle[aria-expanded="true"] i {
+            transform: rotate(180deg);
+        }
+        .myg-requirement-dropdown {
+            position: absolute;
+            top: calc(100% + 14px);
+            right: 0;
+            width: 380px;
+            max-width: calc(100vw - 40px);
+            padding: 24px;
+            background: #ebf3fc;
+            border: 1px solid rgba(15, 23, 42, .08);
+            border-radius: 16px;
+            box-shadow: 0 24px 50px rgba(15, 23, 42, .18);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
+        }
+        .myg-requirement-dropdown.myg-open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .myg-requirement-dropdown::before {
+            content: "";
+            position: absolute;
+            top: -7px;
+            right: 34px;
+            width: 14px;
+            height: 14px;
+            background: #ebf3fc;
+            border-left: 1px solid rgba(15, 23, 42, .08);
+            border-top: 1px solid rgba(15, 23, 42, .08);
+            transform: rotate(45deg);
+        }
+        .form-text {
+            font-size: 12px;
+        }
+        .myg-requirement-form {
+            display: grid;
+            gap: 14px;
+        }
+        .myg-form-field {
+            display: grid;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .myg-form-field label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .myg-form-field .myg-optional {
+            font-weight: 400;
+            color: #64748b;
+        }
+        .myg-form-field input,
+        .myg-form-field select,
+        .myg-form-field textarea {
+            width: 100%;
+            padding: 5px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            color: #0f172a;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+        }
+        .myg-form-field textarea {
+            resize: vertical;
+            min-height: 76px;
+        }
+        .myg-form-field input:focus,
+        .myg-form-field select:focus,
+        .myg-form-field textarea:focus {
+            outline: none;
+            background: #ffffff;
+            border-color: #0f172a;
+            box-shadow: 0 0 0 3px rgba(15, 23, 42, .08);
+        }
+        .myg-requirement-submit {
+            width: 100%;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 50px;
+            background: #0074e6;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .25s ease, transform .25s ease;
+        }
+        .myg-requirement-submit:hover {
+            background: #1e293b;
+            transform: translateY(-1px);
+        }
+        .myg-requirement-success {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #16a34a;
+            text-align: center;
+        }
+        .myg-why-choose-section {
+            position: relative;
+            padding: 50px 20px;
+            font-family: 'Inter', sans-serif;
+            background-image: url('https://www.myg.in/images/Home-Automation/smart-home.jpg?_t=1792038899');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: scroll;
+        }
+        .myg-why-choose-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(93, 93, 93, 0.65);
+            z-index: 0;
+        }
+        .myg-why-choose-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        .myg-why-choose-heading {
+            font-size: 32px;
+            font-weight: 800;
+            color: #fff;
+            margin: 0 0 12px 0;
+            line-height: 1.3;
+            text-align: center;
+            display: block;
+        }
+        .myg-why-choose-subheading {
+            font-size: 16px;
+            color: #fff;
+            margin: 0 auto 22px auto;
+            line-height: 1.6;
+            text-align: center;
+            max-width: 650px;
+        }
+        .myg-why-choose-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            align-items: stretch;
+        }
+        .myg-why-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 35px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(15, 23, 42, 0.03);
+        }
+        .myg-why-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.1);
+        }
+        .myg-why-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #ffffff;
+            margin-bottom: 22px;
+            background: linear-gradient(135deg, #f26522 0%, #ff8a4c 100%);
+            box-shadow: 0 8px 20px rgba(242, 101, 34, 0.25);
+            transition: transform 0.3s ease;
+        }
+        .myg-why-card:hover .myg-why-icon {
+            transform: scale(1.1);
+        }
+        .myg-why-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0 0 12px 0;
+            line-height: 1.3;
+        }
+        .myg-why-desc {
+            font-size: 14px;
+            color: #64748b;
+            margin: 0;
+            line-height: 1.6;
+            max-width: 220px;
+        }
+        .myg-text {
+            color: #FF5604;
+        }
+        .myg-contact-strip {
+            background-color: #000;
+            color: #ffffff;
+            padding: 24px 40px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 35px;
+            box-shadow: 0 15px 35px rgba(13, 27, 42, 0.2);
+            font-family: 'Inter', sans-serif;
+        }
+        .myg-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .myg-contact-item i {
+            font-size: 22px;
+            color: #0074E7;
+            width: 24px;
+            text-align: center;
+        }
+        .myg-contact-label {
+            display: block;
+            font-size: 11px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 3px;
+            font-weight: 600;
+        }
+        .myg-contact-value {
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        a.myg-contact-value:hover {
+            color: #f26522;
+        }
+        .myg-contact-divider {
+            width: 1px;
+            height: 35px;
+            background-color: #334155;
+        }
+        .myg-social-icons {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+        .myg-social-icons a {
+            color: #cbd5e1;
+            font-size: 18px;
+            transition: color 0.3s ease, transform 0.3s ease;
+            text-decoration: none;
+        }
+        .myg-social-icons a:hover {
+            color: #0074E7;
+            transform: translateY(-2px);
+        }
+        @media (max-width: 1024px) {
+            .myg-ha-header {
+                padding: 16px 3%;
+                gap: 15px;
+            }
+            .myg-logo {
+                width: 70px;
+                height: 34px;
+            }
+            .myg-ha-brand-info h2 {
+                font-size: 13px;
+            }
+            .myg-ha-brand-info p {
+                font-size: 9px;
+            }
+            .myg-ha-nav {
+                gap: 17px;
+            }
+            .myg-ha-nav a {
+                font-size: 10px;
+            }
+            .myg-ha-tagline {
+                display: none;
+            }
+            .myg-ha-content {
+                padding-top: 45px;
+                padding-left: 4%;
+            }
+            .myg-solutions-section {
+                padding: 22px 3%;
+            }
+            .myg-solutions-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 14px;
+            }
+            .myg-solution-image {
+                height: 135px;
+            }
+            .myg-why-choose-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .myg-contact-strip {
+                justify-content: center;
+                padding: 24px 30px;
+            }
+            .myg-contact-divider {
+                display: none;
+            }
+            .myg-why-card {
+                padding: 20px 10px;
+            }
+            .myg-why-icon {
+                width: 55px;
+                height: 55px;
+            }
+            .myg-why-title {
+                font-size: 14px;
+                margin: 0 0 7px 0;
+            }
+            .myg-why-desc {
+                font-size: 12px;
+            }
+            .product-featured {
+                padding: 28px 22px;
+            }
+            .product-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 14px;
+            }
+            .product-heading {
+                margin-top: 10px;
+            }
+        }
+        @media (max-width: 768px) {
+            /* --- Hero --- */
+            .myg-home-automation {
+                aspect-ratio: auto;
+                min-height: 100svh;
+                display: flex;
+                flex-direction: column;
+            }
+            .myg-ha-bg img {
+                object-position: center top;
+            }
+            .myg-ha-header {
+                flex-wrap: wrap;
+                padding: 17px 5%;
+                gap: 15px;
+            }
+            .myg-ha-brand {
+                gap: 9px;
+            }
+            .myg-logo {
+                width: 65px;
+                height: 32px;
+            }
+            .myg-ha-brand-divider {
+                height: 30px;
+            }
+            .myg-ha-brand-info h2 {
+                font-size: 12px;
+            }
+            .myg-ha-brand-info p {
+                font-size: 9px;
+            }
+            .myg-ha-nav {
+                width: 100%;
+                justify-content: flex-start;
+                gap: 22px;
+                overflow-x: auto;
+                padding-bottom: 5px;
+                scrollbar-width: none;
+                -webkit-overflow-scrolling: touch;
+            }
+            .myg-ha-nav::-webkit-scrollbar {
+                display: none;
+            }
+            .myg-ha-nav a {
+                font-size: 11px;
+            }
+            .myg-ha-content {
+                width: 100%;
+                max-width: 460px;
+                padding: 32px 5% 45px;
+                flex: 1 1 auto;
+            }
+            .myg-ha-eyebrow {
+                font-size: 10px;
+                letter-spacing: 2px;
+            }
+            .myg-ha-title {
+                font-size: clamp(26px, 7vw, 34px);
+                line-height: 1.25;
+            }
+            .myg-ha-description {
+                font-size: 12px;
+                max-width: 340px;
+            }
+            .myg-ha-feature {
+                padding: 0 10px;
+            }
+            .myg-ha-feature:first-child {
+                padding-left: 0;
+            }
+            .myg-ha-feature i {
+                font-size: 22px;
+            }
+            .myg-ha-feature span {
+                font-size: 10px;
+            }
+            /* --- Solutions --- */
+            .myg-solutions-section {
+                padding: 20px 12px;
+            }
+            .myg-solutions-header {
+                flex-direction: column;
+                align-items: center;
+                gap: 2px;
+            }
+            .myg-solutions-heading {
+                font-size: 21px;
+                margin-bottom: 7px;
+            }
+            .myg-solutions-subheading {
+                font-size: 12px;
+                margin-bottom: 16px;
+            }
+            .myg-solutions-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 12px;
+            }
+            .myg-solution-card {
+                border-radius: 8px;
+            }
+            .myg-solution-card:hover {
+                transform: none;
+            }
+            .myg-solution-image {
+                height: 105px;
+            }
+            .myg-solution-content {
+                padding: 24px 9px 12px;
+                min-height: 132px;
+            }
+            .myg-solution-icon {
+                width: 43px;
+                height: 39px;
+                top: -20px;
+                font-size: 21px;
+            }
+            .myg-solution-title {
+                font-size: 11px;
+                line-height: 1.5;
+                margin-bottom: 7px;
+            }
+            .myg-solution-description {
+                font-size: 10px;
+                line-height: 1.6;
+            }
+            /* --- Requirement form --- */
+            .myg-requirement-wrap {
+                width: 100%;
+            }
+            .myg-requirement-toggle {
+                width: 100%;
+                justify-content: center;
+            }
+            .myg-requirement-dropdown {
+                width: 100%;
+                max-width: none;
+                left: 0;
+                right: 0;
+                padding: 20px;
+            }
+            .myg-requirement-dropdown::before {
+                right: auto;
+                left: 50%;
+                margin-left: -7px;
+            }
+            .myg-why-choose-heading {
+                font-size: 15px;
+            }
+            .myg-why-choose-subheading {
+                font-size: 11px;
+                margin-bottom: 35px;
+            }
+            .myg-why-choose-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 8px;
+            }
+            .myg-why-card {
+                padding: 12px 5px;
+                border-radius: 10px;
+            }
+            .myg-why-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+                margin-bottom: 12px;
+            }
+            .myg-why-title {
+                font-size: 10px;
+                overflow-wrap: anywhere;
+            }
+            .myg-why-desc {
+                font-size: 8px;
+                line-height: 1.4;
+            }
+            /* --- Contact strip --- */
+            .myg-contact-strip {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px 20px;
+                gap: 2px;
+            }
+            .myg-contact-item {
+                width: 100%;
+            }
+            .myg-contact-item i {
+                font-size: 16px;
+            }
+            .myg-contact-label {
+                font-size: 9px;
+            }
+            .myg-contact-value {
+                font-size: 13px;
+            }
+            .myg-social-icons {
+                width: 100%;
+                justify-content: center;
+                padding-top: 8px;
+                border-top: 1px solid #334155;
+            }
+            .myg-product-section {
+                padding: 15px 8px;
+            }
+            .myg-product-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 8px;
+            }
+            .myg-product-card {
+                padding: 8px 5px;
+                border-radius: 6px;
+            }
+            .myg-product-card h3 {
+                font-size: 12px;
+                line-height: 1.3;
+                margin: 8px 0;
+            }
+            .myg-product-price {
+                font-size: 13px;
+                margin: 8px 0;
+            }
+            .myg-product-btn {
+                padding: 8px 2px;
+                font-size: 10px;
+            }
+        }
+        @media (max-width: 480px) {
+            .myg-solutions-section {
+                padding: 12px 12px 12px;
+            }
+            .myg-solutions-header {
+                margin-bottom: 10px;
+            }
+            .myg-solutions-heading {
+                font-size: 19px;
+                line-height: 1.28;
+            }
+            .myg-solutions-subheading {
+                font-size: 11.5px;
+                line-height: 1.55;
+                margin-bottom: 14px;
+            }
+            /* KEEP 2 COLUMNS */
+            .myg-solutions-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+            .myg-solution-card:hover {
+                transform: none;
+                box-shadow: 0 1px 3px rgba(20, 40, 60, 0.04);
+                border-color: #dfe5eb;
+            }
+            .myg-solution-image {
+                height: 100px;
+            }
+            .myg-solution-content {
+                padding: 22px 8px 10px;
+                min-height: 118px;
+            }
+            .myg-solution-icon {
+                top: -18px;
+                width: 40px;
+                height: 36px;
+                font-size: 19px;
+            }
+            .myg-solution-title {
+                font-size: 10.5px;
+                line-height: 1.45;
+                margin-bottom: 6px;
+            }
+            .myg-solution-description {
+                font-size: 9.5px;
+                line-height: 1.55;
+            }
+            .feature-headings {
+                margin-top: 15px;
+                margin-bottom: 15px;
+                font-size: 16px;
+            }
+            .myg-ha-features-wrapper .myg-ha-feature {
+                flex: 0 0 100px;
+                width: 100px;
+                padding: 9px 8px
+            }
+        }
+        /* MAIN SECTION */
+        .product-featured {
+            width: 100%;
+            padding: 35px 0;
+            box-sizing: border-box;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+        /* SECTION HEADING */
+        .product-heading {
+            font-size: 24px;
+            font-weight: 700;
+            color: #000;
+            margin: 18px 0 30px;
+        }
+        /* PRODUCT GRID - DESKTOP */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 16px;
+            width: 100%;
+            margin: 14px auto;
+        }
+        /* PRODUCT CARD */
+        .product-card {
+            min-width: 0;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #45474817;
+            border-radius: 17px;
+            overflow: hidden;
+            transition: transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .product-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 13px;
+        }
+        .product-fav-btn {
+            position: static;
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            border: none;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 5;
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+        .product-fav-btn svg {
+            width: 21px;
+            height: 21px;
+            fill: none;
+            stroke: #555;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .product-fav-btn.active {
+            background: #fff0f2;
+        }
+        .product-fav-btn.active svg {
+            fill: #ff304f;
+            stroke: #ff304f;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: #2893ff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+        /* PRODUCT IMAGE */
+        .product-image {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #ffffff;
+            border-radius: 11px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .product-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+            background-color: #F3F4F6;
+        }
+        .product-card:hover .product-image img {
+            transform: scale(1.04);
+        }
+        /* PRODUCT NAME */
+        .product-card h3 {
+            color: #000;
+            font-size: 13px;
+            line-height: 1.3;
+            margin: 7px 0 2px;
+            overflow-wrap: anywhere;
+            font-weight: 300;
+        }
+        /* PRODUCT PRICE */
+        .product-price {
+            color: #0074E7;
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0 0 2px;
+            display: block;
+        }
+        .product-buy {
+            display: inline-flex;
+            align-items: center;
+            text-align: center;
+            border-radius: 7px;
+            font-size: 13px;
+            padding: 7px 17px;
+            background-color: #0074E7;
+            font-weight: 600;
+            color: #fff;
+            border: none;
+            text-decoration: none;
+            justify-content: center;
+            width: 100%;
+        }
+        .product-buy:hover {
+            background: #258ef7;
+            color: #fff;
+        }
+        /* MOBILE */
+        @media (max-width: 600px) {
+            .product-featured {
+                padding: 20px 12px;
+            }
+            .product-heading {
+                font-size: 17px;
+                margin: 8px 0 20px;
+            }
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+            .product-card {
+                padding: 8px;
+                border-radius: 12px;
+            }
+            .product-image {
+                border-radius: 8px;
+                margin-bottom: 8px;
+            }
+            .product-card h3 {
+                font-size: 11px;
+            }
+            .product-price {
+                font-size: 12px;
+            }
+            .product-buy {
+                min-height: 17px;
+                font-size: 10px;
+                padding: 3px 11px;
+                border-radius: 3.5px;
+            }
+        }
+        /* SMALL MOBILE */
+        @media (max-width: 360px) {
+            .product-featured {
+                padding: 16px 8px;
+            }
+            .product-grid {
+                gap: 8px;
+            }
+            .product-card {
+                padding: 9px;
+            }
+            .product-card h3 {
+                font-size: 10px;
+            }
+            .product-price {
+                font-size: 13px;
+            }
+            .product-fav-btn svg {
+                width: 14px;
+                height: 14px;
+            }
+            .product-fav-btn {
+                bottom: 10px;
+                right: 10px;
+                width: 25px;
+                height: 25px;
+            }
+            .product-actions {
+                padding-top: 4px;
+            }
+            .myg-solutions-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+            }
+            .myg-solutions-heading {
+                font-size: 17px;
+            }
+            .myg-solution-image {
+                height: 85px;
+            }
+            .myg-solution-content {
+                padding: 20px 7px 9px;
+                min-height: 108px;
+            }
+            .myg-solution-icon {
+                top: -16px;
+                width: 36px;
+                height: 32px;
+                font-size: 17px;
+            }
+            .myg-solution-title {
+                font-size: 10px;
+                line-height: 1.4;
+            }
+            .myg-solution-description {
+                font-size: 9px;
+                line-height: 1.5;
+            }
+            .myg-why-choose-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .feature-headings {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="myg-ha-header">
+        <div class="myg-ha-brand">
+            <div class="myg-ha-brand-info">
+                Home Automation
+                <p>Smart Homes. Better Lives.</p>
+            </div>
+        </div>
+        <!-- Navigation -->
+        <nav class="myg-ha-nav">
+            <a href="#home" class="active">Home</a>
+            <a href="#About Us">About Us</a>
+            <a href="#solutions">Our Solutions</a>
+            <a href="#why-choose-us">Why Choose Us</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <!-- Tagline -->
+        <div class="myg-ha-tagline">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+                <path fill="rgb(41, 68, 173)"
+                    d="M341.8 72.6C329.5 61.2 310.5 61.2 298.3 72.6L74.3 280.6C64.7 289.6 61.5 303.5 66.3 315.7C71.1 327.9 82.8 336 96 336L112 336L112 512C112 547.3 140.7 576 176 576L464 576C499.3 576 528 547.3 528 512L528 336L544 336C557.2 336 569 327.9 573.8 315.7C578.6 303.5 575.4 289.5 565.8 280.6L341.8 72.6zM304 384L336 384C362.5 384 384 405.5 384 432L384 528L256 528L256 432C256 405.5 277.5 384 304 384z">
+                </path>
+            </svg>
+            <p>Smart Living<br>Starts Here</p>
+        </div>
+    </header>
+    <section class="myg-home-automation">
+        <!-- Responsive background image -->
+        <picture class="myg-ha-bg" aria-hidden="true">
+            <source media="(max-width: 768px)"
+                srcset="https://cdn.phototourl.com/anon/2026-12-03-7f35764b-ba61-40b3-b8f1-f58e0a814412.png">
+            <img src="https://cdn.phototourl.com/anon/2026-12-03-0519a834-00a2-46ef-bdbe-939544716f07.png" draggable="false"
+                decoding="async">
+        </picture>
+        <!-- Hero content -->
+        <div class="myg-ha-content" id="home">
+            <p class="myg-ha-eyebrow">
+                SMART HOME AUTOMATION
+            </p>
+            <span class="myg-ha-title">
+                Control Your Home,
+                Anytime, Anywhere.
+            </span>
+            <p class="myg-ha-description">
+                Experience the comfort, security and convenience of a
+                smart home with our advanced home automation solutions.
+                From lighting to security, everything is at your fingertips.
+            </p>
+        </div>
+    </section>
+
+    <!-- Endless Features Carousel -->
+    <div class="myg-ha-features-wrapper">
+        <span class="feature-headings">Smarter Living, Safer Homes<i class="fa-solid fa-house"></i></span>
+
+        <div class="myg-ha-features">
+            <div class="myg-ha-feature">
+                <i class="fa-solid fa-house"></i>
+                <span>More Comfort</span>
+            </div>
+
+            <div class="myg-ha-feature">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Better Security</span>
+            </div>
+
+            <div class="myg-ha-feature">
+                <i class="fa-solid fa-leaf"></i>
+                <span>Energy Savings</span>
+            </div>
+
+            <div class="myg-ha-feature">
+                <i class="fa-regular fa-star"></i>
+                <span>Modern Lifestyle</span>
+            </div>
+
+            <div class="myg-ha-feature">
+                <i class="fa-solid fa-video"></i>
+                <span>Smart Cameras</span>
+            </div>
+
+            <div class="myg-ha-feature">
+                <i class="fa-solid fa-lock"></i>
+                <span>Smart Locks</span>
+            </div>
+
+            <div class="myg-ha-feature">
+                <i class="fa-solid fa-bell"></i>
+                <span>Instant Alerts</span>
+            </div>
+
+            <div class="myg-ha-feature">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Home Safety</span>
+            </div>
+
+            <div class="myg-ha-feature" aria-hidden="true">
+                <i class="fa-solid fa-house"></i>
+                <span>More Comfort</span>
+            </div>
+
+            <div class="myg-ha-feature" aria-hidden="true">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Better Security</span>
+            </div>
+
+            <div class="myg-ha-feature" aria-hidden="true">
+                <i class="fa-solid fa-leaf"></i>
+                <span>Energy Savings</span>
+            </div>
+
+            <div class="myg-ha-feature" aria-hidden="true">
+                <i class="fa-regular fa-star"></i>
+                <span>Modern Lifestyle</span>
+            </div>
+
+            <div class="myg-ha-feature" aria-hidden="true">
+                <i class="fa-solid fa-video"></i>
+                <span>Smart Cameras</span>
+            </div>
+
+            <div class="myg-ha-feature" aria-hidden="true">
+                <i class="fa-solid fa-lock"></i>
+                <span>Smart Locks</span>
+            </div>
+
+            <div class="myg-ha-feature" aria-hidden="true">
+                <i class="fa-solid fa-bell"></i>
+                <span>Instant Alerts</span>
+            </div>
+
+            <div class="myg-ha-feature" aria-hidden="true">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Home Safety</span>
+            </div>
+
+        </div>
+    </div>
+    
+    <section class="myg-solutions-section">
+        <div class="myg-solutions-container">
+            <!-- Heading row with requirement button -->
+            <div class="myg-solutions-header">
+                <span class="myg-solutions-heading">
+                    Our Home Automation Solutions
+                </span>
+                <!-- "Tell Us Your Requirement" + dropdown -->
+                <div class="myg-requirement-wrap">
+                    <button type="button" class="myg-requirement-toggle" id="mygRequirementToggle" aria-expanded="false"
+                        aria-controls="mygRequirementDropdown" aria-haspopup="true" fdprocessedid="tacvw">
+                        Tell Us Your Requirement
+                        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                    </button>
+                    <div class="myg-requirement-dropdown" id="mygRequirementDropdown" role="dialog"
+                        aria-label="Tell us your requirement">
+                        <span class="form-text">
+                            Let us know your needs and our team will
+                            get in touch with the best solution for your home.
+                        </span>
+                        <form class="myg-requirement-form" id="mygRequirementForm">
+                            <div class="myg-form-field">
+                                <label for="mygReqName">Full Name</label>
+                                <input type="text" id="mygReqName" name="name" placeholder="Your name" required=""
+                                    fdprocessedid="gi2f2y">
+                            </div>
+                            <div class="myg-form-field">
+                                <label for="mygReqPhone">Phone Number</label>
+                                <input type="tel" id="mygReqPhone" name="phone" placeholder="+91 00000 00000"
+                                    required="" fdprocessedid="3pygv">
+                            </div>
+                            <div class="myg-form-field">
+                                <label for="mygReqEmail">Email</label>
+                                <input type="email" id="mygReqEmail" name="email" placeholder="you@example.com"
+                                    fdprocessedid="i3xy4x">
+                            </div>
+                            <div class="myg-form-field">
+                                <label for="mygReqService">Requirement</label>
+                                <select id="mygReqService" name="service" required="" fdprocessedid="cc18gp">
+                                    <option value="">Select a solution</option>
+                                    <option>Smart Lighting</option>
+                                    <option>Climate Control</option>
+                                    <option>Security Systems</option>
+                                    <option>Access Control</option>
+                                    <option>Motorized Curtains & Blinds</option>
+                                    <option>Audio & Video</option>
+                                    <option>Energy Management</option>
+                                    <option>Smart Appliances</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="myg-form-field">
+                                <label for="mygReqMessage">Message</label>
+                                <textarea id="mygReqMessage" name="message" rows="3"
+                                    placeholder="Tell us a little about your space..."></textarea>
+                            </div>
+                            <button type="submit" class="myg-requirement-submit" fdprocessedid="jxi9y">
+                                Send Requirement
+                            </button>
+                            <p class="myg-requirement-success" id="mygRequirementSuccess" hidden="">
+                                Thank you! We'll get back to you shortly.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <p class="myg-solutions-subheading">
+                Smart technologies. Seamless living. Everything you need for a connected home.
+            </p>
+            <!-- Solutions grid -->
+            <div class="myg-solutions-grid">
+
+                <!-- 1. Smart Lighting -->
+
+                <div class="myg-solution-card">
+                    <div class="myg-solution-image">
+                        <img src="https://www.myg.in/images/Home-Automation/smart-light.jpg?_t=1791877463"
+                            alt="Modern living room with warm smart lighting" loading="lazy">
+                    </div>
+                    <div class="myg-solution-content">
+                        <div class="myg-solution-icon">
+                            <i class="fa-regular fa-lightbulb"></i>
+                        </div>
+                        <span class="myg-solution-title">Smart Lighting</span>
+                        <p class="myg-solution-description">
+                            Automate your lights, set moods, control with your phone or voice.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 2. Climate Control -->
+
+                <div class="myg-solution-card">
+                    <div class="myg-solution-image">
+                        <img src="https://www.myg.in/images/Home-Automation/Climate-contrl.jpg?_t=1791877696"
+                            alt="Air conditioning and climate control" loading="lazy">
+                    </div>
+                    <div class="myg-solution-content">
+                        <div class="myg-solution-icon">
+                            <i class="fa-solid fa-temperature-half"></i>
+                        </div>
+                        <span class="myg-solution-title">Climate Control</span>
+                        <p class="myg-solution-description">
+                            Smart AC and thermostat control for the perfect comfort, always.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3. Security Systems -->
+
+                <div class="myg-solution-card">
+                    <div class="myg-solution-image">
+                        <img src="https://www.myg.in/images/Home-Automation/security-camera.jpg?_t=1791878061"
+                            alt="Smart home security camera" loading="lazy">
+                    </div>
+                    <div class="myg-solution-content">
+                        <div class="myg-solution-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <span class="myg-solution-title">Security Systems</span>
+                        <p class="myg-solution-description">
+                            CCTV, alarms, motion sensors and smart door locks for complete protection.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 4. Access Control -->
+
+                <div class="myg-solution-card">
+                    <div class="myg-solution-image">
+                        <img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=700&q=80"
+                            alt="Modern smart access control" loading="lazy">
+                    </div>
+                    <div class="myg-solution-content">
+                        <div class="myg-solution-icon">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <span class="myg-solution-title">Access Control</span>
+                        <p class="myg-solution-description">
+                            Biometric, card or mobile access for a safer and smarter entry.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 5. Motorized Curtains & Blinds -->
+
+                <div class="myg-solution-card">
+                    <div class="myg-solution-image">
+                        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=80"
+                            alt="Living room with modern curtains" loading="lazy">
+                    </div>
+                    <div class="myg-solution-content">
+                        <div class="myg-solution-icon">
+                            <i class="fa-solid fa-bars"></i>
+                        </div>
+                        <span class="myg-solution-title">Motorized Curtains & Blinds</span>
+                        <p class="myg-solution-description">
+                            Control your curtains and blinds automatically or with a tap.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 6. Audio & Video -->
+
+                <div class="myg-solution-card">
+                    <div class="myg-solution-image">
+                        <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=700&q=80"
+                            alt="Home entertainment and television system" loading="lazy">
+                    </div>
+                    <div class="myg-solution-content">
+                        <div class="myg-solution-icon">
+                            <i class="fa-solid fa-music"></i>
+                        </div>
+                        <span class="myg-solution-title">Audio & Video</span>
+                        <p class="myg-solution-description">
+                            Immersive entertainment with smart control across your home.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 7. Energy Management -->
+
+                <div class="myg-solution-card">
+                    <div class="myg-solution-image">
+                        <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=700&q=80"
+                            alt="Energy-efficient technology" loading="lazy">
+                    </div>
+                    <div class="myg-solution-content">
+                        <div class="myg-solution-icon">
+                            <i class="fa-solid fa-house"></i>
+                        </div>
+                        <span class="myg-solution-title">Energy Management</span>
+                        <p class="myg-solution-description">
+                            Monitor and optimize energy usage for a sustainable future.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 8. Smart Appliances -->
+                 
+                <div class="myg-solution-card">
+                    <div class="myg-solution-image">
+                        <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=700&q=80"
+                            alt="Modern kitchen with smart appliances" loading="lazy">
+                    </div>
+                    <div class="myg-solution-content">
+                        <div class="myg-solution-icon">
+                            <i class="fa-solid fa-plug"></i>
+                        </div>
+                        <span class="myg-solution-title">Smart Appliances</span>
+                        <p class="myg-solution-description">
+                            Connect and control your home appliances with ease.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="product-featured">
+        <span class="product-heading">Featured Products</span>
+        <div class="product-grid">
+
+            <!-- Product 1 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://www.myg.in/images/Home-Automation/mygzurilock.png?_t=1792410001"
+                        alt="Midnight Oud">
+                </div>
+                <span class="product-price">₹14,499.00</span>
+                <h3>Yale Zuri Smart Door Lock | Fingerprint | PIN | RFID</h3>
+                <div class="product-actions">
+                    <a href="https://www.myg.in/home-automation/yale-zuri-smart-door-lock-fingerprint-pin-rfid-manual-key-bluetooth-digital-smart-lock-with-yale-home-app-access-3-year-warranty-antique-bronze/"
+                        class="product-buy">Buy Now</a>
+                    <button class="product-fav-btn" aria-label="Add to favourites" aria-pressed="false"
+                        fdprocessedid="2uulf">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://www.myg.in/images/Home-Automation/mygcpplus-nxt.png?_t=1792410001" alt="Floria">
+                </div>
+                <span class="product-price">₹2,099.00</span>
+                <h3>CP Plus Ezykam | 2MP Indoor PT Camera | CP-E28Q</h3>
+                <div class="product-actions">
+                    <a href="https://www.myg.in/home-automation/cctv-camera/cp-plus-ezykam-2mp-indoor-pt-camera-cp-e28q/"
+                        class="product-buy">Buy Now</a>
+                    <button class="product-fav-btn" aria-label="Add to favourites" aria-pressed="false"
+                        fdprocessedid="vtp73">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://www.myg.in/images/Home-Automation/mygcpplus.png?_t=1792410001" alt="Craves">
+                </div>
+                <span class="product-price">₹2,777.00</span>
+                <h3>CP PLUS EZYKAM 3MP 4G Outdoor CCTV Camera | White | EZ-R33T</h3>
+                <div class="product-actions">
+                    <a href="https://www.myg.in/home-automation/cctv-camera/cp-plus-ezykam-3mp-4g-outdoor-cctv-camera-white-ez-r33t/"
+                        class="product-buy">Buy Now</a>
+                    <button class="product-fav-btn" aria-label="Add to favourites" aria-pressed="false"
+                        fdprocessedid="h8g13c">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://www.myg.in/images/Home-Automation/mygepsonprojectr.png?_t=1792410001"
+                        alt="Monaco Vibes">
+                </div>
+                <span class="product-price">₹27,190.00</span>
+                <h3>Epson Projector EB-E12 | White</h3>
+                <div class="product-actions">
+                    <a href="https://www.myg.in/home-automation/projectors/epson-projector-eb-e12-white/"
+                        class="product-buy">Buy Now</a>
+                    <button class="product-fav-btn" aria-label="Add to favourites" aria-pressed="false"
+                        fdprocessedid="b6sld">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://www.myg.in/images/Home-Automation/myglapcare.png?_t=1792410001" alt="Velvet Noir">
+                </div>
+                <span class="product-price">₹11,879.00</span>
+                <h3>Lapcare Laplay LED Projector with Auto Keystone | LLP-015</h3>
+                <div class="product-actions">
+                    <a href="https://www.myg.in/home-automation/projectors/lapcare-laplay-led-projector-with-auto-keystone-llp-015/"
+                        class="product-buy">Buy Now</a>
+                    <button class="product-fav-btn" aria-label="Add to favourites" aria-pressed="false"
+                        fdprocessedid="u6p5f8">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://www.myg.in/images/Home-Automation/myglock.png?_t=1792410001" alt="Ocean Breeze">
+                </div>
+                <span class="product-price">₹13,499.00</span>
+                <h3>The Lockify Z17 R | fingerprint | NFC smart card | LFY-Z17</h3>
+                <div class="product-actions">
+                    <a href="https://www.myg.in/home-automation/the-lockify-z17-r-fingerprint-nfc-smart-card-lfy-z17/"
+                        class="product-buy">Buy Now</a>
+                    <button class="product-fav-btn" aria-label="Add to favourites" aria-pressed="false"
+                        fdprocessedid="r322f">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 7 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://www.myg.in/images/Home-Automation/mygprojector.png?_t=1792410001"
+                        alt="Golden Haze">
+                </div>
+                <span class="product-price">₹8,999.00</span>
+                <h3>boAt CineHead E1 Smart Projector | 150 ANSI Lumens | Carbon Black</h3>
+                <div class="product-actions">
+                    <a href="https://www.myg.in/home-automation/projectors/boat-cinehead-e1-smart-projector-150-ansi-lumens-1080p-and-4k-support-carbon-black/"
+                        class="product-buy">Buy Now</a>
+                    <button class="product-fav-btn" aria-label="Add to favourites" aria-pressed="false"
+                        fdprocessedid="an1lbg">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 8 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://www.myg.in/images/Home-Automation/mygqubo-cam.png?_t=1792410001"
+                        alt="Midnight Oud">
+                </div>
+                <span class="product-price">₹2,699.00</span>
+                <h3>Qubo Security Smart Camera 360 PTZ | 2K Prime</h3>
+                <div class="product-actions">
+                    <a href="https://www.myg.in/home-automation/cctv-camera/qubo-security-smart-camera-360-ptz-2k-prime-en/"
+                        class="product-buy">Buy Now</a>
+                    <button class="product-fav-btn" aria-label="Add to favourites" aria-pressed="false"
+                        fdprocessedid="lwyr5g">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 9 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://www.myg.in/images/Home-Automation/mygzebronics.png?_t=1792410001"
+                        alt="Golden Haze">
+                </div>
+                <span class="product-price">₹6,199.00</span>
+                <h3>Zebronics PixaPlay 62 Projector | 3000 Lumens | White & Blue</h3>
+                <div class="product-actions">
+                    <a href="https://www.myg.in/home-automation/projectors/zebronics-pixaplay-62-projector-3000-lumens-white-and-blue/"
+                        class="product-buy">Buy Now</a>
+                    <button class="product-fav-btn" aria-label="Add to favourites" aria-pressed="false"
+                        fdprocessedid="7bo3zf">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product 10 -->
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://www.myg.in/images/Home-Automation/laplay-projectr.png?_t=1792410001"
+                        alt="Mystic Aura">
+                </div>
+                <span class="product-price">₹5,999.00</span>
+                <h3>Lapcare Laplay LED Projector | 2500 Lumens | LLP-012</h3>
+                <div class="product-actions">
+                    <a href="https://www.myg.in/home-automation/projectors/lapcare-laplay-led-projector-2500-lumens-llp-012/"
+                        class="product-buy">Buy Now</a>
+                    <button class="product-fav-btn" aria-label="Add to favourites" aria-pressed="false"
+                        fdprocessedid="bbaqw">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="myg-why-choose-section">
+        <div class="myg-why-choose-container">
+            <!-- Header -->
+            <span class="myg-why-choose-heading">Why Choose <span class="myg-text">myG</span> Home Automation?</span>
+            <p class="myg-why-choose-subheading">
+                We bring together technology, design and service to give you the best smart living experience.
+            </p>
+            <!-- Features grid -->
+            <div class="myg-why-choose-grid">
+                <!-- 1. Trusted Brand -->
+                <div class="myg-why-card">
+                    <div class="myg-why-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <span class="myg-why-title">Trusted Brand</span>
+                    <p class="myg-why-desc">Backed by myG's experience & reliability</p>
+                </div>
+                <!-- 2. Expert Installation -->
+                <div class="myg-why-card">
+                    <div class="myg-why-icon">
+                        <i class="fa-solid fa-gear"></i>
+                    </div>
+                    <span class="myg-why-title">Expert Installation</span>
+                    <p class="myg-why-desc">Professional setup & support</p>
+                </div>
+                <!-- 3. Dedicated Support -->
+                <div class="myg-why-card">
+                    <div class="myg-why-icon">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <span class="myg-why-title">Dedicated Support</span>
+                    <p class="myg-why-desc">Assistance whenever you need it</p>
+                </div>
+                <!-- 4. Custom Solutions -->
+                <div class="myg-why-card">
+                    <div class="myg-why-icon">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <span class="myg-why-title">Custom Solutions</span>
+                    <p class="myg-why-desc">Tailored to your lifestyle and space</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="myg-contact-strip">
+        <div class="myg-contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <div>
+                <span class="myg-contact-label">Call Us</span>
+                <a href="tel:+911234567890" class="myg-contact-value">+91 123 456 7890</a>
+            </div>
+        </div>
+        <div class="myg-contact-divider"></div>
+        <div class="myg-contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <div>
+                <span class="myg-contact-label">Email Us</span>
+                <a href="mailto:automation@myg.in" class="myg-contact-value">automation@myg.in</a>
+            </div>
+        </div>
+        <div class="myg-contact-divider"></div>
+        <div class="myg-contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+                <span class="myg-contact-label">Visit Us</span>
+                <span class="myg-contact-value">myG Showrooms Across Kerala</span>
+            </div>
+        </div>
+        <!-- Social icons -->
+        <div class="myg-social-icons">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const navLinks = document.querySelectorAll('.myg-ha-nav a');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function () {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        });
+
+        (function () {
+            var toggle = document.getElementById('mygRequirementToggle');
+            var dropdown = document.getElementById('mygRequirementDropdown');
+            var form = document.getElementById('mygRequirementForm');
+            var success = document.getElementById('mygRequirementSuccess');
+
+            if (!toggle || !dropdown) return;
+
+            function openDropdown() {
+                toggle.setAttribute('aria-expanded', 'true');
+                dropdown.classList.add('myg-open');
+                var firstField = dropdown.querySelector('input, select, textarea');
+                if (firstField) firstField.focus();
+            }
+
+            function closeDropdown() {
+                toggle.setAttribute('aria-expanded', 'false');
+                dropdown.classList.remove('myg-open');
+            }
+
+            toggle.addEventListener('click', function (e) {
+                e.stopPropagation();
+                if (toggle.getAttribute('aria-expanded') === 'true') {
+                    closeDropdown();
+                } else {
+                    openDropdown();
+                }
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!dropdown.contains(e.target) && !toggle.contains(e.target)) {
+                    closeDropdown();
+                }
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+                    closeDropdown();
+                    toggle.focus();
+                }
+            });
+
+            if (form) {
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    if (typeof form.reportValidity === 'function' && !form.reportValidity()) return;
+                    var data = {
+                        name: form.name.value,
+                        phone: form.phone.value,
+                        email: form.email.value,
+                        service: form.service.value,
+                        message: form.message.value
+                    };
+                    console.log('Requirement submitted:', data);
+
+                    form.reset();
+                    if (success) {
+                        success.hidden = false;
+                        setTimeout(function () {
+                            success.hidden = true;
+                            closeDropdown();
+                        }, 3000);
+                    }
+                });
+            }
+        })();
+
+        document.querySelectorAll('.product-fav-btn').forEach(function (button) {
+
+            button.addEventListener('click', function () {
+
+                button.classList.toggle('active');
+
+                const isFavourite = button.classList.contains('active');
+
+                button.setAttribute('aria-pressed', isFavourite);
+                button.setAttribute(
+                    'aria-label',
+                    isFavourite ? 'Remove from favourites' : 'Add to favourites'
+                );
+
+                button.classList.remove('bounce');
+                void button.offsetWidth;
+                button.classList.add('bounce');
+
+                setTimeout(function () {
+                    button.classList.remove('bounce');
+                }, 450);
+
+            });
+
+        });
+    </script>
+</body>
+
+</html>

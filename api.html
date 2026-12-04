@@ -1,0 +1,2009 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>APIs & System Integration | Digital Solutions</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #171b25;
+    background: #ffffff;
+    overflow-x: hidden;
+}
+
+:root {
+    --api-red: #f41007;
+    --api-dark: #101827;
+    --api-navy: #071323;
+    --api-grey: #687386;
+    --api-light: #f5f6f8;
+    --api-border: #e7e9ed;
+}
+
+.api-container {
+    width: 90%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.api-label {
+    display: inline-block;
+    color: var(--api-red);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.api-heading {
+    font-size: clamp(32px, 4vw, 47px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.api-heading span {
+    color: var(--api-red);
+}
+
+.api-description {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #c9aeae;
+}
+
+.api-hero {
+    background: #000;
+    color: #fff;
+    position: relative;
+    padding: 105px 0 110px;
+    overflow: hidden;
+}
+
+.api-hero::before {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: #f4100714;
+    filter: blur(100px);
+    right: -150px;
+    top: -200px;
+}
+
+.api-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(#ffffff08 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+    background-size: 45px 45px;
+    mask-image: linear-gradient(to right, transparent, black);
+    pointer-events: none;
+}
+
+.api-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+    position: relative;
+    z-index: 2;
+}
+
+.api-hero-content {
+    animation: apiSlideUp 1s ease both;
+}
+
+
+.api-hero h1 {
+    font-size: clamp(43px, 5vw, 66px);
+    line-height: 1.12;
+    font-weight: 900;
+    letter-spacing: -2.5px;
+    margin-bottom: 25px;
+}
+
+.api-hero h1 span {
+    color: var(--api-red);
+    display: inline-block;
+}
+
+.api-hero-content > p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #c9aeae;
+    max-width: 520px;
+    margin-bottom: 32px;
+}
+
+
+.api-hero-link {
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.api-hero-link:hover {
+    color: var(--api-red);
+}
+
+.api-hero-link i {
+    margin-left: 7px;
+}
+
+
+/* =====================================
+   HERO API VISUAL
+===================================== */
+
+.api-visual {
+    min-height: 420px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: apiVisualAppear 1.2s ease both;
+}
+
+.api-visual-glow {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    background: #f410071f;
+    border-radius: 50%;
+    filter: blur(70px);
+}
+
+.api-core {
+    position: relative;
+    z-index: 3;
+    width: 135px;
+    height: 135px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ff4038, #bd0802);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    box-shadow:
+        0 0 35px #f4100755,
+        0 0 90px #f4100730;
+    animation: apiPulse 3s infinite;
+}
+
+.api-core i {
+    font-size: 36px;
+    margin-bottom: 9px;
+}
+
+.api-core strong {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.api-orbit {
+    position: absolute;
+    width: 310px;
+    height: 310px;
+    border: 1px dashed #ffffff40;
+    border-radius: 50%;
+    animation: apiRotate 25s linear infinite;
+}
+
+.api-orbit-two {
+    width: 430px;
+    height: 430px;
+    border-color: #ffffff18;
+    animation-direction: reverse;
+}
+
+.api-node {
+    position: absolute;
+    z-index: 4;
+    width: 75px;
+    height: 75px;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid #ffffff2c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 12px 30px #00000040;
+    animation: apiFloat 4s ease-in-out infinite;
+}
+
+.api-node i {
+    color: #f41007;
+    font-size: 22px;
+}
+
+.api-node span {
+    color: #f41007;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.api-node-one {
+    top: 5%;
+    left: 42%;
+}
+
+.api-node-two {
+    right: 0;
+    top: 38%;
+    animation-delay: .5s;
+}
+
+.api-node-three {
+    bottom: 4%;
+    left: 40%;
+    animation-delay: 1s;
+}
+
+.api-node-four {
+    left: 0;
+    top: 38%;
+    animation-delay: 1.5s;
+}
+
+.api-connection {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--api-red);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--api-red);
+    z-index: 2;
+}
+
+.api-connection-one {
+    top: 26%;
+    left: 28%;
+}
+
+.api-connection-two {
+    top: 28%;
+    right: 25%;
+}
+
+.api-connection-three {
+    bottom: 25%;
+    left: 29%;
+}
+
+.api-connection-four {
+    bottom: 25%;
+    right: 28%;
+}
+
+
+/* =====================================
+   TECH STRIP
+===================================== */
+
+.api-tech-strip {
+    padding: 25px 0;
+    background: #000;
+}
+
+.api-tech-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.api-tech-title {
+    font-size: 11px;
+    color: #f41007;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.api-tech-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.api-tech-item i {
+    color: var(--api-red);
+    font-size: 17px;
+}
+
+
+/* =====================================
+   INTRO
+===================================== */
+
+.api-intro {
+    padding: 50px 0 50px;
+    background-color: #000;
+}
+
+.api-intro-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.api-intro-side {
+    position: sticky;
+    top: 30px;
+}
+
+.api-intro-side h2 {
+    font-size: 42px;
+    line-height: 1.2;
+    font-weight: 800;
+    color: #fff;
+}
+
+.api-intro-content > p {
+    color: #c9aeae;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+
+/* =====================================
+   ARCHITECTURE FLOW
+===================================== */
+
+.api-architecture {
+    padding: 50px 0;
+    background: #000;
+    color: #fff;
+    overflow: hidden;
+}
+
+.api-section-center {
+    max-width: 700px;
+    text-align: center;
+    margin: 0 auto 60px;
+}
+
+.api-section-center > p {
+    color: #c9aeae;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.api-architecture .api-heading {
+    color: #fff;
+}
+
+.api-flow {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    gap: 12px;
+}
+
+.api-flow-card {
+    min-height: 180px;
+    padding: 15px 15px;
+    text-align: center;
+    border: 1px solid #f41007;
+    background: #ffffff09;
+    position: relative;
+    transition: .35s;
+    border-radius: 10px;
+}
+
+.api-flow-card:hover {
+    border-color: var(--api-red);
+    background: #f4100712;
+    transform: translateY(-7px);
+}
+
+.api-flow-card i {
+    font-size: 29px;
+    color: #f41007;
+    margin-bottom: 18px;
+}
+
+.api-flow-card h3 {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.api-flow-card p {
+        font-size: 12px;
+    line-height: 1.6;
+    color: #c9aeae;
+}
+
+.api-flow-arrow {
+    text-align: center;
+    color: var(--api-red);
+    font-size: 18px;
+}
+
+
+/* =====================================
+   SERVICES
+===================================== */
+
+.api-services {
+    padding: 50px 0;
+    background: #000;
+}
+
+.api-services-header {
+    max-width: 750px;
+    margin-bottom: 55px;
+}
+
+.api-services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:10px;
+}
+
+.api-service-card {
+    background: #fff;
+    border: 1px solid #e8eaf0;
+    overflow: hidden;
+    transition: .4s;
+}
+
+.api-service-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--api-red);
+    box-shadow: 0 18px 45px #10182712;
+}
+
+.api-service-image {
+    height: 235px;
+    overflow: hidden;
+    position: relative;
+}
+
+.api-service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .6s;
+}
+
+.api-service-card:hover .api-service-image img {
+    transform: scale(1.06);
+}
+
+.api-service-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 55%, #07132375);
+}
+
+.api-service-number {
+    position: absolute;
+    z-index: 2;
+    top: 18px;
+    left: 18px;
+    padding: 9px 13px;
+    background: var(--api-red);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.api-service-content {
+    padding: 10px;
+}
+
+.api-service-icon {
+    width: 45px;
+    height: 45px;
+    background: #fff0ef;
+    color: var(--api-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.api-service-content h3 {
+        font-size: 15px;
+    margin-bottom: 7px;
+    line-height: 1.4;
+}
+
+.api-service-content > p {
+    color: var(--api-grey);
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.api-service-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 10px;
+}
+
+.api-service-list li {
+    font-size: 11px;
+    color: #465061;
+    display: flex;
+    gap: 9px;
+    line-height: 1.6;
+}
+
+.api-service-list i {
+    color: var(--api-red);
+    margin-top: 3px;
+}
+
+
+.api-security {
+    padding: 50px 0;
+    background: #000;
+}
+
+.api-security-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: center;
+}
+
+.api-security-image img {
+    width: 100%;
+    object-fit: cover;
+        border-radius: 12px;
+}
+
+.api-security-content > p {
+    margin-bottom: 28px;
+}
+
+.api-security-items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.api-security-item {
+    background: white;
+    padding: 20px;
+    border-bottom: 2px solid transparent;
+    transition: .3s;
+}
+
+.api-security-item:hover {
+    border-color: var(--api-red);
+    transform: translateY(-5px);
+}
+
+.api-security-item i {
+    color: var(--api-red);
+    font-size: 20px;
+    margin-bottom: 13px;
+}
+
+.api-security-item h4 {
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.api-security-item p {
+    font-size: 10px;
+    color: var(--api-grey);
+    line-height: 1.7;
+}
+
+.api-process {
+    padding: 50px 0;
+    background-color: #000;
+}
+
+.api-process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.api-process-card {
+       padding: 25px 20px;
+    border-top: 3px solid var(--api-red);
+    background: #000000;
+    transition: .3s;
+}
+
+.api-process-card:hover {
+    background: #151515;
+    color: #fff;
+    transform: translateY(-7px);
+}
+
+.api-process-card span {
+    display: block;
+    color: var(--api-red);
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+.api-process-card h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #fff;
+}
+
+.api-process-card p {
+        font-size: 12px;
+    line-height: 1.5;
+    color: #866868;
+}
+
+.api-process-card:hover p {
+    color: #ceb5b5;
+}
+
+
+@keyframes apiSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes apiVisualAppear {
+    from {
+        opacity: 0;
+        transform: scale(.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes apiPulse {
+    0%, 100% {
+        box-shadow: 0 0 35px #f4100755, 0 0 90px #f4100730;
+    }
+    50% {
+        box-shadow: 0 0 55px #f4100790, 0 0 120px #f4100740;
+    }
+}
+
+@keyframes apiRotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes apiFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.api-reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.api-reveal.api-active {
+    opacity: 1;
+    transform: translateY(0);
+    border-radius: 10px;
+}
+
+@media screen and (max-width: 768px) {
+
+    .api-container {
+        width: 92%;
+    }
+
+    .api-hero {
+        padding: 75px 0 85px;
+    }
+
+    .api-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .api-hero h1 {
+        font-size: 53px;
+    }
+
+    .api-visual {
+        min-height: 430px;
+    }
+
+    .api-intro-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .api-intro-side {
+        position: static;
+    }
+
+    .api-intro-side h2 {
+        font-size: 36px;
+    }
+
+    .api-flow {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+
+    .api-flow-arrow {
+        display: none;
+    }
+
+    .api-services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 17px;
+    }
+
+    .api-service-image {
+        height: 190px;
+    }
+
+    .api-service-content {
+        padding: 22px;
+    }
+
+    .api-service-content h3 {
+        font-size: 17px;
+    }
+
+    .api-service-list {
+        grid-template-columns: 1fr;
+    }
+
+  
+    .api-security-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+ 
+    .api-security-image img {
+        height: 350px;
+    }
+
+    .api-process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .api-tech-inner {
+        justify-content: center;
+    }
+
+}
+
+
+@media screen and (max-width: 480px) {
+
+    .api-container {
+        width: 91%;
+    }
+
+    .api-hero {
+        padding: 60px 0 70px;
+    }
+
+    .api-hero h1 {
+        font-size: 40px;
+        letter-spacing: -1.5px;
+    }
+
+    .api-hero-content > p {
+        font-size: 12px;
+    }
+
+    .api-visual {
+        min-height: 340px;
+        transform: scale(.85);
+        margin: -15px 0;
+    }
+
+    .api-orbit {
+        width: 250px;
+        height: 250px;
+    }
+
+    .api-orbit-two {
+        width: 340px;
+        height: 340px;
+    }
+
+    .api-core {
+        width: 110px;
+        height: 110px;
+    }
+
+    .api-core i {
+        font-size: 29px;
+    }
+
+    .api-node {
+        width: 65px;
+        height: 65px;
+    }
+
+    .api-node i {
+        font-size: 18px;
+    }
+
+    .api-node-one {
+        top: 1%;
+    }
+
+    .api-node-three {
+        bottom: 1%;
+    }
+
+    .api-tech-strip {
+        padding: 22px 0;
+    }
+
+    .api-tech-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+
+    .api-tech-title {
+        grid-column: 1 / -1;
+        text-align: center;
+    }
+
+    .api-tech-item {
+        justify-content: center;
+        font-size: 10px;
+    }
+
+    .api-intro,
+    .api-architecture,
+    .api-services,
+    
+    .api-security,
+    .api-process {
+        padding: 65px 0;
+    }
+
+    .api-heading {
+        font-size: 30px;
+    }
+
+    .api-intro-side h2 {
+        font-size: 31px;
+    }
+
+    .api-intro-content > p {
+        font-size: 12px;
+    }
+
+    .api-flow {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .api-flow-card {
+        min-height: 155px;
+        padding: 20px 12px;
+    }
+
+    .api-flow-card h3 {
+        font-size: 11px;
+    }
+
+    .api-flow-card p {
+        font-size: 9px;
+    }
+
+    .api-services-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .api-service-image {
+        height: 215px;
+    }
+
+    .api-service-content {
+        padding: 22px;
+    }
+
+    .api-service-content h3 {
+        font-size: 18px;
+    }
+
+    .api-service-list {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .api-service-list li {
+        font-size: 10px;
+    }
+
+    
+    .api-security-image img {
+        height: 260px;
+    }
+
+    .api-security-items {
+        gap: 12px;
+    }
+
+    .api-security-item {
+        padding: 15px;
+    }
+
+    .api-process-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .api-process-card {
+        padding: 20px 15px;
+    }
+
+    .api-process-card span {
+        font-size: 27px;
+    }
+
+    .api-process-card h3 {
+        font-size: 13px;
+    }
+
+    .api-process-card p {
+        font-size: 10px;
+    }
+
+}
+
+@media screen and (max-width: 320px) {
+
+    .api-container {
+        width: 92%;
+    }
+
+    .api-hero {
+        padding: 48px 0 60px;
+    }
+
+    .api-hero h1 {
+        font-size: 32px;
+        letter-spacing: -1px;
+    }
+
+    .api-hero-content > p {
+        font-size: 11px;
+    }
+
+
+    .api-visual {
+        min-height: 285px;
+        transform: scale(.72);
+        margin: -30px -20px;
+    }
+
+    .api-tech-item {
+        font-size: 9px;
+    }
+
+    .api-intro,
+    .api-architecture,
+    .api-services,
+    .api-security,
+    .api-process {
+        padding: 50px 0;
+    }
+
+    .api-heading {
+        font-size: 25px;
+        letter-spacing: -1px;
+    }
+
+    .api-intro-side h2 {
+        font-size: 27px;
+    }
+
+    .api-intro-content > p {
+        font-size: 11px;
+    }
+
+    .api-flow {
+        grid-template-columns: 1fr;
+    }
+
+    .api-flow-card {
+        min-height: 130px;
+    }
+
+    .api-service-image {
+        height: 180px;
+    }
+
+    .api-service-content {
+        padding: 18px;
+    }
+
+    .api-service-content h3 {
+        font-size: 16px;
+    }
+
+    .api-service-content > p {
+        font-size: 11px;
+    }
+
+    .api-service-list {
+        grid-template-columns: 1fr;
+    }
+
+    .api-security-image img {
+        height: 210px;
+    }
+
+
+    .api-security-items {
+        grid-template-columns: 1fr;
+    }
+
+    .api-process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .api-process-card {
+        padding: 20px;
+    }
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================
+     HERO
+===================================== -->
+
+<section class="api-hero">
+
+    <div class="api-container">
+
+        <div class="api-hero-grid">
+
+            <div class="api-hero-content">
+
+                <h1>
+                    Connecting
+                    Systems.
+                    <span>Powering Innovation.</span>
+                </h1>
+
+                <p>
+                    Make your applications work together.
+                    We design and develop powerful APIs and
+                    system integrations that connect platforms,
+                    automate workflows and enable secure
+                    data exchange across your business.
+                </p>
+
+            </div>
+
+
+            <!-- API CONNECTION VISUAL -->
+
+            <div class="api-visual">
+
+                <div class="api-visual-glow"></div>
+
+                <div class="api-orbit"></div>
+
+                <div class="api-orbit api-orbit-two"></div>
+
+                <div class="api-core">
+
+                    <i class="fa-solid fa-code-branch"></i>
+
+                    <strong>API HUB</strong>
+
+                </div>
+
+
+                <div class="api-node api-node-one">
+
+                    <i class="fa-solid fa-globe"></i>
+
+                    <span>Website</span>
+
+                </div>
+
+
+                <div class="api-node api-node-two">
+
+                    <i class="fa-solid fa-database"></i>
+
+                    <span>Database</span>
+
+                </div>
+
+
+                <div class="api-node api-node-three">
+
+                    <i class="fa-solid fa-cloud"></i>
+
+                    <span>Cloud</span>
+
+                </div>
+
+
+                <div class="api-node api-node-four">
+
+                    <i class="fa-solid fa-credit-card"></i>
+
+                    <span>Payment</span>
+
+                </div>
+
+
+                <div class="api-connection api-connection-one"></div>
+
+                <div class="api-connection api-connection-two"></div>
+
+                <div class="api-connection api-connection-three"></div>
+
+                <div class="api-connection api-connection-four"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     TECHNOLOGY STRIP
+===================================== -->
+
+<section class="api-tech-strip">
+
+    <div class="api-container">
+
+        <div class="api-tech-inner">
+
+            <div class="api-tech-title">
+                CONNECT YOUR BUSINESS ECOSYSTEM
+            </div>
+
+            <div class="api-tech-item">
+                <i class="fa-solid fa-code"></i>
+                REST APIs
+            </div>
+
+            <div class="api-tech-item">
+                <i class="fa-solid fa-credit-card"></i>
+                Payments
+            </div>
+
+            <div class="api-tech-item">
+                <i class="fa-solid fa-cloud"></i>
+                Cloud
+            </div>
+
+            <div class="api-tech-item">
+                <i class="fa-solid fa-database"></i>
+                Databases
+            </div>
+
+            <div class="api-tech-item">
+                <i class="fa-solid fa-shield-halved"></i>
+                Security
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     INTRODUCTION
+===================================== -->
+
+<section class="api-intro">
+
+    <div class="api-container">
+
+        <div class="api-intro-grid api-reveal">
+
+            <div class="api-intro-side">
+
+                <span class="api-label">
+                    Why System Integration?
+                </span>
+
+                <h2>
+                    Everything
+                    Connected.
+                    <span>One System.</span>
+                </h2>
+
+            </div>
+
+
+            <div class="api-intro-content">
+
+                <p>
+                    Modern businesses depend on multiple
+                    applications and digital platforms to
+                    manage their operations. Without proper
+                    integration, these systems often work
+                    independently, creating disconnected
+                    workflows and duplicated information.
+                </p>
+
+                <p>
+                    APIs and system integration enable
+                    different applications to communicate,
+                    exchange information and perform tasks
+                    together. From online payments to
+                    inventory updates, connected systems
+                    make business operations more efficient
+                    and reliable.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     SYSTEM ARCHITECTURE
+===================================== -->
+
+<section class="api-architecture">
+
+    <div class="api-container">
+
+        <div class="api-section-center api-reveal">
+
+            <span class="api-label">
+                Connected Architecture
+            </span>
+
+            <h2 class="api-heading">
+                How Different Systems
+                <span>Work Together.</span>
+            </h2>
+
+            <p>
+                APIs act as communication channels between
+                different platforms, allowing information
+                to move from one system to another.
+            </p>
+
+        </div>
+
+
+        <div class="api-flow api-reveal">
+
+            <div class="api-flow-card">
+
+                <i class="fa-solid fa-laptop"></i>
+
+                <h3>Frontend</h3>
+
+                <p>
+                    Website, mobile application
+                    or customer portal.
+                </p>
+
+            </div>
+
+
+            <div class="api-flow-arrow">
+                <i class="fa-solid fa-arrow-right"></i>
+            </div>
+
+
+            <div class="api-flow-card">
+
+                <i class="fa-solid fa-code"></i>
+
+                <h3>REST API</h3>
+
+                <p>
+                    Processes requests and
+                    transfers information.
+                </p>
+
+            </div>
+
+
+            <div class="api-flow-arrow">
+                <i class="fa-solid fa-arrow-right"></i>
+            </div>
+
+
+            <div class="api-flow-card">
+
+                <i class="fa-solid fa-server"></i>
+
+                <h3>Backend</h3>
+
+                <p>
+                    Handles application logic
+                    and business operations.
+                </p>
+
+            </div>
+
+
+            <div class="api-flow-arrow">
+                <i class="fa-solid fa-arrow-right"></i>
+            </div>
+
+
+            <div class="api-flow-card">
+
+                <i class="fa-solid fa-database"></i>
+
+                <h3>Database</h3>
+
+                <p>
+                    Stores and retrieves
+                    application information.
+                </p>
+
+            </div>
+
+
+            <div class="api-flow-arrow">
+                <i class="fa-solid fa-arrow-right"></i>
+            </div>
+
+
+            <div class="api-flow-card">
+
+                <i class="fa-solid fa-cloud"></i>
+
+                <h3>External Services</h3>
+
+                <p>
+                    Connects payments,
+                    cloud and third-party tools.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     API SERVICES
+===================================== -->
+
+<section class="api-services" id="api-services">
+
+    <div class="api-container">
+
+        <div class="api-services-header api-reveal">
+
+            <span class="api-label">
+                What We Do
+            </span>
+
+            <h2 class="api-heading">
+                Complete API & System
+                <span>Integration Solutions.</span>
+            </h2>
+
+            <p class="api-description">
+                From developing custom APIs to connecting
+                cloud platforms and third-party services,
+                we help your business applications work
+                together seamlessly.
+            </p>
+
+        </div>
+
+
+        <div class="api-services-grid">
+
+
+            <!-- SERVICE 01 -->
+
+            <div class="api-service-card api-reveal">
+
+                <div class="api-service-image">
+
+                    <img
+                    src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=900"
+                    alt="REST API development and programming">
+
+                    <span class="api-service-number">
+                        01 / DEVELOPMENT
+                    </span>
+
+                </div>
+
+
+                <div class="api-service-content">
+
+                    <div class="api-service-icon">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+
+                    <h3>
+                        REST API Design & Development
+                    </h3>
+
+                    <p>
+                        Develop structured APIs that allow
+                        websites, mobile applications and
+                        backend systems to communicate
+                        through well-defined endpoints.
+                        Build reliable connections for
+                        exchanging application data.
+                    </p>
+
+                    <ul class="api-service-list">
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Custom REST API development
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            API endpoint creation
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            JSON data exchange
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Frontend and backend connectivity
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <!-- SERVICE 02 -->
+
+            <div class="api-service-card api-reveal">
+
+                <div class="api-service-image">
+
+                    <img
+                    src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900"
+                    alt="Third party payment gateway integration">
+
+                    <span class="api-service-number">
+                        02 / CONNECTIVITY
+                    </span>
+
+                </div>
+
+
+                <div class="api-service-content">
+
+                    <div class="api-service-icon">
+                        <i class="fa-solid fa-plug"></i>
+                    </div>
+
+                    <h3>
+                        Third-Party & Payment Integrations
+                    </h3>
+
+                    <p>
+                        Extend application functionality by
+                        connecting external services,
+                        payment providers and business
+                        platforms. Enable applications to
+                        use third-party features and services.
+                    </p>
+
+                    <ul class="api-service-list">
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Razorpay and payment gateways
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Shipping and logistics APIs
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            WhatsApp and email services
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            External software integration
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <!-- SERVICE 03 -->
+
+            <div class="api-service-card api-reveal">
+
+                <div class="api-service-image">
+
+                    <img
+                    src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900"
+                    alt="Cloud database application integration">
+
+                    <span class="api-service-number">
+                        03 / CLOUD & DATA
+                    </span>
+
+                </div>
+
+
+                <div class="api-service-content">
+
+                    <div class="api-service-icon">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+
+                    <h3>
+                        Database & Cloud Application Integration
+                    </h3>
+
+                    <p>
+                        Connect applications with databases
+                        and cloud environments to store,
+                        retrieve and manage information.
+                        Enable authorized systems to access
+                        shared application data.
+                    </p>
+
+                    <ul class="api-service-list">
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Database connectivity
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Cloud application integration
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Data storage and retrieval
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Backend system connectivity
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <!-- SERVICE 04 -->
+
+            <div class="api-service-card api-reveal">
+
+                <div class="api-service-image">
+
+                    <img
+                    src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=900"
+                    alt="Secure data exchange and cybersecurity">
+
+                    <span class="api-service-number">
+                        04 / SECURITY
+                    </span>
+
+                </div>
+
+
+                <div class="api-service-content">
+
+                    <div class="api-service-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <h3>
+                        Secure Data Exchange & Synchronisation
+                    </h3>
+
+                    <p>
+                        Protect information while it moves
+                        between connected applications.
+                        Maintain consistent data across
+                        systems through controlled
+                        synchronization and validation.
+                    </p>
+
+                    <ul class="api-service-list">
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Secure API communication
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Authentication and authorization
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Data synchronization
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Error handling and validation
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<!-- =====================================
+     SECURITY & DATA
+===================================== -->
+
+<section class="api-security">
+
+    <div class="api-container">
+
+        <div class="api-security-grid api-reveal">
+
+
+            <div class="api-security-content">
+
+                <span class="api-label">
+                    Security & Reliability
+                </span>
+
+                <h2 class="api-heading">
+                    Your Data.
+                    Your Systems.
+                    <span>Securely Connected.</span>
+                </h2>
+
+                <p class="api-description">
+                    Connected applications need reliable
+                    communication and controlled access.
+                    Our integration approach considers
+                    data protection, validation and
+                    synchronization to help maintain
+                    accurate information across systems.
+                </p>
+
+
+                <div class="api-security-items">
+
+                    <div class="api-security-item">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <h4>Secure Communication</h4>
+
+                        <p>
+                            Protect data transmission
+                            using secure communication
+                            protocols.
+                        </p>
+
+                    </div>
+
+
+                    <div class="api-security-item">
+
+                        <i class="fa-solid fa-user-shield"></i>
+
+                        <h4>Access Control</h4>
+
+                        <p>
+                            Manage application access
+                            through authentication
+                            and authorization.
+                        </p>
+
+                    </div>
+
+
+                    <div class="api-security-item">
+
+                        <i class="fa-solid fa-arrows-rotate"></i>
+
+                        <h4>Data Synchronisation</h4>
+
+                        <p>
+                            Keep connected systems
+                            updated with consistent
+                            information.
+                        </p>
+
+                    </div>
+
+
+                    <div class="api-security-item">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <h4>Data Validation</h4>
+
+                        <p>
+                            Validate incoming and
+                            outgoing information
+                            during data exchange.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="api-security-image">
+
+                <img
+                src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1000"
+                alt="Cybersecurity and secure data integration">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     WORK PROCESS
+===================================== -->
+
+<section class="api-process" id="api-process">
+
+    <div class="api-container">
+
+        <div class="api-section-center api-reveal">
+
+            <span class="api-label">
+                Our Integration Approach
+            </span>
+
+            <h2 class="api-heading">
+                From Planning To
+                <span>Seamless Connection.</span>
+            </h2>
+
+            <p class="api-description">
+                We follow a structured process to understand
+                your systems, establish connections and
+                ensure reliable data exchange.
+            </p>
+
+        </div>
+
+
+        <div class="api-process-grid">
+
+
+            <div class="api-process-card api-reveal">
+
+                <span>01</span>
+
+                <h3>Analyse</h3>
+
+                <p>
+                    Understand your existing applications,
+                    business requirements and integration
+                    needs.
+                </p>
+
+            </div>
+
+
+            <div class="api-process-card api-reveal">
+
+                <span>02</span>
+
+                <h3>Develop</h3>
+
+                <p>
+                    Design APIs, configure endpoints and
+                    develop the required system connections.
+                </p>
+
+            </div>
+
+
+            <div class="api-process-card api-reveal">
+
+                <span>03</span>
+
+                <h3>Integrate</h3>
+
+                <p>
+                    Connect databases, cloud applications
+                    and third-party platforms.
+                </p>
+
+            </div>
+
+
+            <div class="api-process-card api-reveal">
+
+                <span>04</span>
+
+                <h3>Test & Deploy</h3>
+
+                <p>
+                    Test communication, validate data
+                    exchange and deploy the integration.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const revealElements =
+        document.querySelectorAll(".api-reveal");
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach((entry) => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("api-active");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.12
+    });
+
+    revealElements.forEach((element) => {
+
+        observer.observe(element);
+
+    });
+
+});
+
+</script>
+
+
+</body>
+</html>

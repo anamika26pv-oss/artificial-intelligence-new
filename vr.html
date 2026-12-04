@@ -1,0 +1,945 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Reality Development</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+.vr-page {
+    --vr-red: #f41007;
+    --vr-bg: #08090d;
+    --vr-card: #111319;
+    --vr-text: #ffffff;
+    --vr-muted: #a5a7b0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--vr-bg);
+    color: var(--vr-text);
+    overflow: hidden;
+}
+
+.vr-page * {
+    box-sizing: border-box;
+}
+
+.vr-container {
+    width: 90%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.vr-section {
+    padding: 50px 0;
+}
+
+
+
+.vr-hero {
+    min-height: 690px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background:
+        linear-gradient(90deg, rgba(5,7,12,.97) 0%, rgba(5,7,12,.85) 45%, rgba(5,7,12,.2) 100%),
+        url('https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=2000&q=85') center/cover no-repeat;
+}
+
+.vr-hero::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    background: var(--vr-red);
+    filter: blur(180px);
+    opacity: .18;
+    right: 5%;
+    top: 15%;
+}
+
+.vr-hero-content {
+    max-width: 720px;
+    position: relative;
+    z-index: 2;
+    padding: 5px 0;
+}
+.vr-hero h1 {
+    font-size: 50px;
+    line-height: 1.16;
+    font-weight: 800;
+    margin: 0 0 25px;
+}
+
+.vr-hero h1 span {
+    color: var(--vr-red);
+    display: block;
+}
+
+.vr-hero p {
+    color: #c1c3cb;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 600px;
+    margin-bottom: 35px;
+}
+
+.vr-intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.vr-intro-image {
+    position: relative;
+}
+
+.vr-intro-image img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+.vr-image-accent {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border: 3px solid var(--vr-red);
+    bottom: -15px;
+    right: -15px;
+    z-index: -1;
+    border-radius: 10px;
+}
+
+.vr-intro-content .vr-label {
+    color: var(--vr-red);
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.vr-intro-content h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.3;
+    margin: 15px 0 20px;
+}
+
+.vr-intro-content h2 span {
+    color: var(--vr-red);
+}
+
+.vr-intro-content p {
+    color: var(--vr-muted);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.vr-intro-points {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.vr-intro-point {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #ddd;
+}
+
+.vr-intro-point i {
+    color: var(--vr-red);
+}
+
+/* SERVICES */
+
+.vr-services {
+    background: #0d0f15;
+}
+
+.vr-service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 23px;
+}
+
+.vr-service-card {
+    background: var(--vr-card);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: .4s ease;
+}
+
+.vr-service-card:hover {
+    transform: translateY(-9px);
+    border-color: var(--vr-red);
+    box-shadow: 0 15px 40px rgba(244,16,7,.12);
+}
+
+.vr-service-image {
+    height: 210px;
+    overflow: hidden;
+    position: relative;
+}
+
+.vr-service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s ease;
+}
+
+.vr-service-card:hover .vr-service-image img {
+    transform: scale(1.08);
+}
+
+.vr-service-number {
+    position: absolute;
+    bottom: 12px;
+    left: 15px;
+    background: var(--vr-red);
+    color: white;
+    font-size: 11px;
+    padding: 6px 12px;
+    border-radius: 3px;
+}
+
+.vr-service-info {
+    padding: 25px;
+}
+
+.vr-service-info h3 {
+    font-size: 17px;
+    margin: 0 0 12px;
+}
+
+.vr-service-info p {
+    color: var(--vr-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* EXPERIENCE SECTION */
+
+.vr-experience {
+    position: relative;
+}
+
+.vr-experience-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.vr-experience-image img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.vr-experience-content h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.3;
+    margin: 12px 0 20px;
+}
+
+.vr-experience-content h2 span {
+    color: var(--vr-red);
+}
+
+.vr-experience-content > p {
+    color: var(--vr-muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.vr-feature-list {
+    margin-top: 30px;
+}
+
+.vr-feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    padding: 17px 0;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.vr-feature-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    background: rgba(244,16,7,.12);
+    color: var(--vr-red);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    font-size: 17px;
+}
+
+.vr-feature-item h4 {
+    font-size: 14px;
+    margin: 0 0 5px;
+}
+
+.vr-feature-item p {
+    color: var(--vr-muted);
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.7;
+}
+
+/* APPLICATIONS */
+
+.vr-applications {
+    background: #000;
+}
+
+.vr-app-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.vr-app-card {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 9px;
+}
+
+.vr-app-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .6s ease;
+}
+
+.vr-app-card:hover img {
+    transform: scale(1.1);
+}
+
+.vr-app-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 20%, rgba(0,0,0,.9));
+}
+
+.vr-app-info {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 15px;
+    z-index: 2;
+}
+
+.vr-app-info i {
+    color: var(--vr-red);
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.vr-app-info h3 {
+    font-size: 16px;
+    margin: 0 0 6px;
+}
+
+.vr-app-info p {
+    color: #c5c5c5;
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* PROCESS */
+
+.vr-process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.vr-process-card {
+    padding: 28px 22px;
+    background: #111319;
+    border-radius: 8px;
+    border-bottom: 3px solid var(--vr-red);
+    transition: .3s ease;
+}
+
+.vr-process-card:hover {
+    transform: translateY(-7px);
+}
+
+.vr-process-number {
+    font-size: 35px;
+    font-weight: 800;
+    color: rgba(244,16,7,.35);
+}
+
+.vr-process-card h3 {
+    font-size: 16px;
+    margin: 12px 0;
+}
+
+.vr-process-card p {
+    color: var(--vr-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.vr-reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.vr-reveal.vr-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.vr-reveal-left {
+    opacity: 0;
+    transform: translateX(-45px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.vr-reveal-left.vr-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.vr-reveal-right {
+    opacity: 0;
+    transform: translateX(45px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.vr-reveal-right.vr-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.vr-delay-1 { transition-delay: .15s; }
+.vr-delay-2 { transition-delay: .3s; }
+.vr-delay-3 { transition-delay: .45s; }
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    .vr-service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .vr-app-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .vr-process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 768px) {
+    .vr-section {
+        padding: 70px 0;
+    }
+
+    .vr-hero {
+        min-height: 620px;
+        background-position: 60% center;
+    }
+
+    .vr-hero-content {
+        padding: 80px 0;
+    }
+
+    .vr-hero p {
+        font-size: 13px;
+    }
+
+    .vr-intro-grid,
+    .vr-experience-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .vr-intro-image img {
+        height: 330px;
+    }
+
+    .vr-experience-image img {
+        height: 350px;
+    }
+
+    .vr-image-accent {
+        width: 80px;
+        height: 80px;
+    }
+
+    .vr-section-heading {
+        margin-bottom: 35px;
+    }
+
+    .vr-app-card {
+        height: 260px;
+    }
+}
+
+@media(max-width: 520px) {
+    .vr-container {
+        width: 90%;
+    }
+
+    .vr-hero {
+        min-height: 570px;
+        background-position: 58% center;
+    }
+
+    .vr-hero h1 {
+        font-size: 39px;
+    }
+
+    .vr-service-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .vr-service-image {
+        height: 220px;
+    }
+
+    .vr-intro-points {
+        grid-template-columns: 1fr;
+    }
+
+    .vr-app-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .vr-app-card {
+        height: 220px;
+    }
+
+    .vr-app-info {
+        left: 12px;
+        bottom: 13px;
+    }
+
+    .vr-app-info h3 {
+        font-size: 13px;
+    }
+
+    .vr-app-info p {
+        font-size: 10px;
+    }
+
+    .vr-process-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .vr-page *,
+    .vr-page *::before,
+    .vr-page *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .vr-reveal,
+    .vr-reveal-left,
+    .vr-reveal-right {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="vr-page">
+
+    <!-- HERO -->
+    <section class="vr-hero">
+        <div class="vr-container">
+            <div class="vr-hero-content vr-reveal">
+
+                <h1>
+                    Virtual Reality
+                    <span>Development</span>
+                </h1>
+
+                <p>
+                    Step into a world beyond reality. We create immersive virtual
+                    environments, interactive experiences and realistic simulations
+                    that help businesses connect, explore and experience in entirely
+                    new ways.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- INTRODUCTION -->
+    <section class="vr-section">
+        <div class="vr-container">
+            <div class="vr-intro-grid">
+
+                <div class="vr-intro-image vr-reveal-left">
+                    <img
+                        src="https://images.unsplash.com/photo-1617802690992-15d93263d3a9?auto=format&fit=crop&w=1000&q=85"
+                        alt="Person exploring a virtual reality environment">
+                    <div class="vr-image-accent"></div>
+                </div>
+
+                <div class="vr-intro-content vr-reveal-right">
+                    <span class="vr-label">EXPLORE A NEW REALITY</span>
+
+                    <h2>
+                        Experience the World in
+                        <span>Virtual Reality</span>
+                    </h2>
+
+                    <p>
+                        Virtual Reality transforms the way people interact with
+                        digital content. Through immersive 3D environments and
+                        interactive experiences, users can explore places, visualize
+                        spaces and practise real-world activities in a virtual setting.
+                    </p>
+
+                    <p>
+                        From architectural walkthroughs to virtual showrooms and
+                        guided training simulations, we create experiences designed
+                        around your business goals and audience.
+                    </p>
+
+                    <div class="vr-intro-points">
+                        <div class="vr-intro-point">
+                            <i class="fa-solid fa-circle-check"></i>
+                            Immersive Environments
+                        </div>
+                        <div class="vr-intro-point">
+                            <i class="fa-solid fa-circle-check"></i>
+                            Interactive Experiences
+                        </div>
+                        <div class="vr-intro-point">
+                            <i class="fa-solid fa-circle-check"></i>
+                            Realistic Simulations
+                        </div>
+                        <div class="vr-intro-point">
+                            <i class="fa-solid fa-circle-check"></i>
+                            Custom VR Solutions
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SERVICES -->
+    <section class="vr-section vr-services" id="vr-services">
+        <div class="vr-container">
+
+            <div class="vr-section-heading vr-reveal">
+                <span class="vr-label">WHAT WE CREATE</span>
+                <h2>Our Virtual Reality <span>Services</span></h2>
+                <p>
+                    We design and develop immersive VR solutions that bring
+                    ideas, environments and experiences to life.
+                </p>
+            </div>
+
+            <div class="vr-service-grid">
+
+                <div class="vr-service-card vr-reveal">
+                    <div class="vr-service-image">
+                        <img src="https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=800&q=85"
+                             alt="VR interactive environment">
+                        <span class="vr-service-number">01 / VR</span>
+                    </div>
+                    <div class="vr-service-info">
+                        <h3>VR Environment & Scene Development</h3>
+                        <p>
+                            Custom-built virtual environments and interactive 3D
+                            scenes that allow users to explore and engage with
+                            digital spaces.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="vr-service-card vr-reveal vr-delay-1">
+                    <div class="vr-service-image">
+                        <img src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&w=800&q=85"
+                             alt="Virtual reality showroom experience">
+                        <span class="vr-service-number">02 / 360°</span>
+                    </div>
+                    <div class="vr-service-info">
+                        <h3>360° Virtual Tours & Showrooms</h3>
+                        <p>
+                            Immersive virtual tours and digital showrooms that
+                            let customers explore products and locations from
+                            anywhere.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="vr-service-card vr-reveal vr-delay-2">
+                    <div class="vr-service-image">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=85"
+                             alt="Modern architectural interior">
+                        <span class="vr-service-number">03 / 3D</span>
+                    </div>
+                    <div class="vr-service-info">
+                        <h3>Real Estate & Architectural Walkthroughs</h3>
+                        <p>
+                            Explore properties and architectural designs through
+                            realistic virtual walkthroughs before construction
+                            or physical visits.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="vr-service-card vr-reveal">
+                    <div class="vr-service-image">
+                        <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=800&q=85"
+                             alt="Professional training simulation">
+                        <span class="vr-service-number">04 / SIM</span>
+                    </div>
+                    <div class="vr-service-info">
+                        <h3>Training Simulations</h3>
+                        <p>
+                            Guided virtual training experiences that help users
+                            practise procedures, learn skills and understand
+                            complex processes.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="vr-service-card vr-reveal vr-delay-1">
+                    <div class="vr-service-image">
+                        <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=800&q=85"
+                             alt="Virtual exhibition and event">
+                        <span class="vr-service-number">05 / EVENT</span>
+                    </div>
+                    <div class="vr-service-info">
+                        <h3>Virtual Exhibitions & Events</h3>
+                        <p>
+                            Interactive virtual event spaces and exhibitions
+                            where audiences can discover content and engage
+                            with digital experiences.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="vr-service-card vr-reveal vr-delay-2">
+                    <div class="vr-service-image">
+                        <img src="https://images.unsplash.com/photo-1617802690992-15d93263d3a9?auto=format&fit=crop&w=800&q=85"
+                             alt="Immersive VR product demonstration">
+                        <span class="vr-service-number">06 / DEMO</span>
+                    </div>
+                    <div class="vr-service-info">
+                        <h3>Interactive Product Demonstrations</h3>
+                        <p>
+                            Showcase products through immersive demonstrations
+                            that allow users to inspect features and understand
+                            how products work.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- IMMERSIVE EXPERIENCE -->
+    <section class="vr-section">
+        <div class="vr-container">
+            <div class="vr-experience-grid">
+
+                <div class="vr-experience-content vr-reveal-left">
+                    <span class="vr-label">BEYOND THE SCREEN</span>
+
+                    <h2>
+                        Turn Digital Ideas Into
+                        <span>Real Experiences</span>
+                    </h2>
+
+                    <p>
+                        Our VR development approach focuses on creating experiences
+                        that are engaging, practical and aligned with your objectives.
+                        We combine interactive design, realistic environments and
+                        immersive technology to make every experience meaningful.
+                    </p>
+
+                    <div class="vr-feature-list">
+
+                        <div class="vr-feature-item">
+                            <div class="vr-feature-icon">
+                                <i class="fa-solid fa-cube"></i>
+                            </div>
+                            <div>
+                                <h4>Detailed 3D Environments</h4>
+                                <p>Realistic digital spaces designed around your requirements.</p>
+                            </div>
+                        </div>
+
+                        <div class="vr-feature-item">
+                            <div class="vr-feature-icon">
+                                <i class="fa-solid fa-hand-pointer"></i>
+                            </div>
+                            <div>
+                                <h4>Interactive User Experiences</h4>
+                                <p>Meaningful interactions that make virtual exploration engaging.</p>
+                            </div>
+                        </div>
+
+                        <div class="vr-feature-item">
+                            <div class="vr-feature-icon">
+                                <i class="fa-solid fa-vr-cardboard"></i>
+                            </div>
+                            <div>
+                                <h4>Immersive VR Integration</h4>
+                                <p>Experiences designed for suitable VR devices and platforms.</p>
+                            </div>
+                        </div>
+
+                        <div class="vr-feature-item">
+                            <div class="vr-feature-icon">
+                                <i class="fa-solid fa-gear"></i>
+                            </div>
+                            <div>
+                                <h4>Customised Solutions</h4>
+                                <p>Flexible development based on your project scope and goals.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="vr-experience-image vr-reveal-right">
+                    <img
+                        src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&w=1000&q=85"
+                        alt="Immersive virtual reality technology">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- APPLICATIONS -->
+    <section class="vr-section vr-applications">
+        <div class="vr-container">
+
+            <div class="vr-section-heading vr-reveal">
+                <span class="vr-label">WHERE VR MAKES AN IMPACT</span>
+                <h2>Virtual Reality Across <span>Industries</span></h2>
+                <p>
+                    Create new possibilities for learning, exploring,
+                    presenting and connecting across different industries.
+                </p>
+            </div>
+
+            <div class="vr-app-grid">
+
+                <div class="vr-app-card vr-reveal">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=85"
+                         alt="Real estate">
+                    <div class="vr-app-info">
+                        <i class="fa-solid fa-building"></i>
+                        <h3>Real Estate</h3>
+                        <p>Explore properties through virtual walkthroughs.</p>
+                    </div>
+                </div>
+
+                <div class="vr-app-card vr-reveal vr-delay-1">
+                    <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=700&q=85"
+                         alt="Training and education">
+                    <div class="vr-app-info">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <h3>Education & Training</h3>
+                        <p>Learn and practise through interactive simulations.</p>
+                    </div>
+                </div>
+
+                <div class="vr-app-card vr-reveal vr-delay-2">
+                    <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=700&q=85"
+                         alt="Virtual events">
+                    <div class="vr-app-info">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <h3>Events & Exhibitions</h3>
+                        <p>Connect audiences through virtual event spaces.</p>
+                    </div>
+                </div>
+
+                <div class="vr-app-card vr-reveal vr-delay-3">
+                    <img src="https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=700&q=85"
+                         alt="Product experiences">
+                    <div class="vr-app-info">
+                        <i class="fa-solid fa-cube"></i>
+                        <h3>Product Experiences</h3>
+                        <p>Present products through immersive demonstrations.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const vrRevealElements = document.querySelectorAll(
+        ".vr-reveal, .vr-reveal-left, .vr-reveal-right"
+    );
+
+    const vrObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("vr-visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12,
+        rootMargin: "0px 0px -40px 0px"
+    });
+
+    vrRevealElements.forEach(element => {
+        vrObserver.observe(element);
+    });
+
+});
+</script>
+
+</body>
+</html>

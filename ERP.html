@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>erp</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --red: #f41007;
+            --grey: #aaa;
+            --black: #000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background: #000;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* ================================
+   ERP PAGE
+================================ */
+
+        .erp-page {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            background: #000;
+        }
+
+        /* ================================
+   ERP BANNER
+================================ */
+
+        .erp-banner {
+            position: relative;
+            width: 100%;
+            min-height: 500px;
+            height: 39.6vw;
+            max-height: 713px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .erp-banner-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .erp-banner-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+        }
+
+        .erp-banner-content {
+            position: relative;
+            z-index: 2;
+            width: 70%;
+            max-width: 650px;
+            padding: 60px 0 60px 7%;
+        }
+
+        .erp-banner-eyebrow {
+            color: var(--red);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .erp-banner-content h1 {
+            font-size: 40px;
+            line-height: 1.08;
+            font-weight: 700;
+            letter-spacing: -2px;
+            margin-bottom: 22px;
+        }
+
+        .erp-banner-content h1 span {
+            display: block;
+            color: var(--red);
+        }
+
+        .erp-banner-description {
+            color: #c5c1cd;
+            font-size: 15px;
+            line-height: 1.8;
+            border-radius: 12px;
+            box-shadow:
+                inset 0 1px 1px rgb(255 3 3 / 73%),
+                inset 0 -1px 1px rgb(255 0 0 / 40%),
+                0 8px 32px #000;
+            padding: 20px;
+        }
+
+        /* ================================
+   SCROLL REVEAL
+================================ */
+
+        .erp-reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition:
+                opacity 0.8s ease,
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .erp-reveal.erp-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .erp-reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            .module-card,
+            .module-card::before,
+            .hero-dropdown,
+            .dropdown-icon,
+            .benefit-card {
+                transition: none;
+            }
+        }
+
+        /* ================================
+   ERP HERO
+================================ */
+
+        .erp-hero {
+            padding: 55px 7%;
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            align-items: center;
+            gap: 35px;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 85% 50%,
+                    rgba(244, 16, 7, .10),
+                    transparent 40%),
+                #080808;
+        }
+
+        .erp-hero-content {
+            max-width: 650px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .erp-hero .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--red);
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .erp-hero .eyebrow span {
+            width: 30px;
+            height: 2px;
+            background: var(--red);
+        }
+
+        .erp-hero-content h1 {
+            font-size: 36px;
+            line-height: 1.15;
+            margin-bottom: 17px;
+            letter-spacing: -1px;
+        }
+
+        .erp-hero-content h1 span {
+            color: var(--red);
+        }
+
+        .erp-hero-content>p {
+            max-width: 520px;
+            color: var(--grey);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* HERO DROPDOWNS */
+
+        .erp-hero-dropdowns {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            position: relative;
+        }
+
+        .hero-dropdown {
+            background: linear-gradient(135deg, #000, #7b0000);
+            border: 1px solid #340000;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: .3s ease;
+        }
+
+        .hero-dropdown:hover,
+        .hero-dropdown.active {
+            border-color: rgba(244, 16, 7, .65);
+            box-shadow: 0 8px 35px rgba(244, 16, 7, .08);
+        }
+
+        .hero-dropdown-btn {
+            width: 100%;
+            min-height: 85px;
+            padding: 10px 13px;
+            background: transparent;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #fff;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .dropdown-number {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--red);
+            min-width: 35px;
+        }
+
+        .dropdown-title {
+            flex: 1;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .dropdown-title small {
+            display: block;
+            margin-top: 6px;
+            color: #929292;
+            font-size: 11px;
+            font-weight: 400;
+        }
+
+        .dropdown-icon {
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--red);
+            font-size: 12px;
+            transition: .3s;
+        }
+
+        .hero-dropdown.active .dropdown-icon {
+            background: var(--red);
+            color: #fff;
+            border-color: var(--red);
+            transform: rotate(45deg);
+        }
+
+        .hero-dropdown-content {
+            display: none;
+            padding: 0 24px 24px 70px;
+        }
+
+        .hero-dropdown.active .hero-dropdown-content {
+            display: block;
+            animation: fadeIn .3s ease;
+        }
+
+        .hero-dropdown-content p {
+            color: var(--grey);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .section {
+            padding: 50px 7%;
+        }
+
+        .section-heading {
+            margin: 0 auto 20px;
+        }
+
+        .section-heading .eyebrow {
+            margin-bottom: 6px;
+            color: #f41007;
+            font-size: 20px;
+        }
+
+        .section-heading h2 {
+            margin-bottom: 10px;
+            font-size: 30px;
+        }
+
+        .section-heading h2 span {
+            color: var(--red);
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .intro-image {
+            position: relative;
+            height: 430px;
+            box-shadow: 0 15px 40px rgb(244 29 29 / 46%);
+        }
+
+        .intro-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+            filter: brightness(.8);
+        }
+
+
+        .intro-content h2 {
+            font-size: 37px;
+            line-height: 1.25;
+            margin-bottom: 22px;
+        }
+
+        .intro-content h2 span {
+            color: var(--red);
+        }
+
+        .intro-content p {
+            font-size: 14px;
+            color: var(--grey);
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .intro-points {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .intro-point {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--red);
+        }
+
+        .intro-point i {
+            color: var(--red);
+        }
+
+        .modules-section {
+            background: #000;
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .module-card {
+            background: linear-gradient(178deg, #ff301996, #0f0706);
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: .35s;
+        }
+
+        .module-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0;
+            background: var(--red);
+            transition: .4s;
+        }
+
+        .module-card:hover::before,
+        .module-card.active::before {
+            width: 100%;
+        }
+
+        .module-card:hover,
+        .module-card.active {
+            transform: translateY(-5px);
+            border-color: #6c1b18;
+        }
+
+        .module-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--red);
+            color: #fff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .module-card h3 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .module-card>p {
+            color: #ffd1d1;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* ================================
+   WORKFLOW
+================================ */
+
+        .workflow-section {
+            background: #000;
+        }
+
+        .workflow {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            align-items: center;
+        }
+
+        .workflow-item {
+            text-align: center;
+            position: relative;
+            padding: 20px;
+            border-radius: 13px;
+            border: 1px solid rgb(251 22 0 / 32%);
+            background: rgba(255, 255, 255, .04);
+        }
+
+        .workflow-item i {
+            color: var(--red);
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .workflow-item h4 {
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .workflow-item p {
+            color: var(--red);
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .dashboard-section {
+            background: #000;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .dashboard-content h2 {
+            font-size: 38px;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-content h2 span {
+            color: var(--red);
+        }
+
+        .dashboard-content p {
+            color: var(--grey);
+            line-height: 1.9;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-content ul {
+            list-style: none;
+        }
+
+        .dashboard-content li {
+            margin: 10px 0;
+            font-size: 13px;
+            color: var(--red);
+        }
+
+        .dashboard-image {
+            position: relative;
+            box-shadow: 0 15px 40px rgb(244 29 29 / 46%);
+        }
+
+        .dashboard-image img {
+            width: 100%;
+            border-radius: 12px;
+        }
+
+        /* ================================
+   BENEFITS
+================================ */
+
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .benefit-card {
+            padding: 15px;
+            background: rgba(255, 255, 255, .035);
+            backdrop-filter: blur(2px) saturate(180%);
+            border: 1px solid rgb(255 0 0 / 32%);
+            border-radius: 12px;
+            box-shadow: 0 10px 10px rgb(244 29 29 / 26%);
+            transition: .3s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .benefit-card i {
+            color: var(--red);
+            font-size: 28px;
+            margin-bottom: 13px;
+        }
+
+        .benefit-card h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .benefit-card p {
+            font-size: 12px;
+            line-height: 1.8;
+            color: var(--grey);
+        }
+
+        .cta-section {
+            margin: 20px 7% 40px;
+            padding: 50px 25px;
+            text-align: center;
+            border-radius: 15px;
+            background:
+                linear-gradient(90deg, rgba(97, 2, 2, 0.95), rgba(0, 0, 0, .75)),
+                url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=85&w=1400&auto=format&fit=crop") center/cover;
+            border: 1px solid var(--red);
+        }
+
+        .cta-section h2 {
+            font-size: clamp(26px, 3.5vw, 40px);
+            margin-bottom: 15px;
+        }
+
+        .cta-section h2 span {
+            color: var(--red);
+        }
+
+        .cta-section p {
+            color: #bbb;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        /* CTA BUTTON */
+
+        .primary-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 13px 24px;
+            border-radius: 6px;
+            background: var(--red);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .primary-btn:hover {
+            background: #c90d06;
+            transform: translateY(-3px);
+        }
+
+        /* ================================
+   ANIMATIONS
+================================ */
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ================================
+   RESPONSIVE - 1024px
+================================ */
+
+        @media (max-width: 1024px) {
+
+            .erp-hero {
+                padding: 75px 5%;
+                gap: 25px;
+            }
+
+            .erp-hero-content h1 {
+                font-size: 40px;
+            }
+
+            .hero-dropdown-btn {
+                padding: 20px 16px;
+                gap: 12px;
+            }
+
+            .module-icon {
+                font-size: 15px;
+                width: 40px;
+                height: 40px;
+            }
+
+            .module-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 13px;
+            }
+
+            .module-card {
+                padding: 15px;
+            }
+
+            .module-card h3 {
+                font-size: 15px;
+                margin-bottom: 4px;
+            }
+
+            .module-card>p {
+                color: #a48f8f;
+                font-size: 12px;
+                line-height: 1.5;
+            }
+
+            .workflow-item::after {
+                display: none;
+            }
+
+            .section {
+                padding: 35px 5%;
+            }
+        }
+
+        /* ================================
+   RESPONSIVE - 768px
+================================ */
+
+        @media (max-width: 768px) {
+
+            /* BANNER */
+
+            .erp-banner {
+                width: 100%;
+                height: 150vw;
+                min-height: 0;
+                max-height: none;
+                align-items: flex-start;
+            }
+
+            .erp-banner-bg {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+            }
+
+            .erp-banner-bg img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                object-position: center top;
+            }
+
+            .erp-banner-content {
+                width: 100%;
+                max-width: 100%;
+                padding: 45px 6% 0;
+            }
+
+            .erp-banner-content h1 {
+                font-size: 34px;
+                line-height: 1.15;
+            }
+
+            .erp-banner-description {
+                font-size: 13px;
+                padding: 16px;
+            }
+
+            /* HERO */
+
+            .erp-hero {
+                grid-template-columns: 1fr;
+                gap: 35px;
+                min-height: 0;
+                padding: 70px 6%;
+                align-items: flex-start;
+                background:
+                    linear-gradient(180deg,
+                        #080808 0%,
+                        rgba(8, 8, 8, .96) 38%,
+                        rgba(8, 8, 8, .55) 100%);
+            }
+
+            .erp-hero-content {
+                max-width: 600px;
+            }
+
+            .erp-hero-content h1 {
+                font-size: 42px;
+            }
+
+            .erp-hero-dropdowns {
+                width: 100%;
+                max-width: 650px;
+            }
+
+            /* INTRO - SINGLE COLUMN */
+
+            .intro-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .intro-image {
+                width: 100%;
+                height: 350px;
+            }
+
+            .intro-content {
+                width: 100%;
+            }
+
+            /* DASHBOARD - SINGLE COLUMN */
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .dashboard-content,
+            .dashboard-image {
+                width: 100%;
+            }
+
+            .dashboard-image img {
+                width: 100%;
+                height: auto;
+            }
+
+            .intro-points {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .workflow {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* ================================
+   RESPONSIVE - 480px
+================================ */
+
+        @media (max-width: 480px) {
+
+            .section {
+                padding: 30px 6%;
+            }
+
+            /* BANNER */
+
+            .erp-banner-content {
+                padding: 60px 5% 0;
+            }
+
+            .erp-banner-eyebrow {
+                font-size: 10px;
+                letter-spacing: 2px;
+                margin-bottom: 14px;
+            }
+
+            .erp-banner-content h1 {
+                font-size: 28px;
+                line-height: 1.15;
+                letter-spacing: -1px;
+                margin-bottom: 16px;
+            }
+
+            .erp-banner-description {
+                font-size: 12px;
+                line-height: 1.7;
+                padding: 14px;
+            }
+
+            /* HERO */
+
+            .erp-hero {
+                padding: 50px 6%;
+                gap: 25px;
+            }
+
+            .erp-hero-content h1 {
+                font-size: 28px;
+                letter-spacing: -1px;
+            }
+
+            .erp-hero-content>p {
+                font-size: 13px;
+            }
+
+            .hero-dropdown-btn {
+                min-height: 75px;
+                padding: 15px 12px;
+                gap: 12px;
+            }
+
+            .dropdown-number {
+                font-size: 18px;
+                min-width: 28px;
+            }
+
+            .dropdown-title {
+                font-size: 13px;
+            }
+
+            .dropdown-title small {
+                font-size: 11px;
+            }
+
+            .hero-dropdown-content {
+                padding: 0 18px 20px 54px;
+            }
+
+            /* INTRO */
+
+            .intro-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .intro-image {
+                height: 270px;
+            }
+
+            .intro-content h2,
+            .dashboard-content h2 {
+                font-size: 25px;
+                margin-bottom: 6px;
+            }
+
+            .intro-content p,
+            .dashboard-content p {
+                font-size: 13px;
+                line-height: 1.6;
+            }
+
+            .intro-points {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .module-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .module-card {
+                padding: 15px;
+            }
+
+            /* WORKFLOW */
+
+            .workflow {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .workflow-item {
+                padding: 25px;
+            }
+
+            /* DASHBOARD */
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .dashboard-content h2 {
+                font-size: 29px;
+            }
+
+            .dashboard-content li {
+                font-size: 12px;
+                line-height: 1.6;
+            }
+
+            /* BENEFITS */
+
+            .benefit-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* SECTION HEADINGS */
+
+            .section-heading h2 {
+                font-size: 25px;
+            }
+
+            .cta-section {
+                margin: 10px 5% 40px;
+                padding: 40px 20px;
+            }
+
+            .cta-section h2 {
+                font-size: 26px;
+            }
+
+            .cta-section p {
+                font-size: 13px;
+                line-height: 1.7;
+            }
+        }
+
+        .erp-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .erp-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .erp-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .erp-delay-4 {
+            transition-delay: 0.4s;
+        }
+         .erp-delay-5 {
+            transition-delay: 0.5s;
+        }
+
+        .erp-delay-6 {
+            transition-delay: 0.6s;
+        }
+
+        .erp-delay-7 {
+            transition-delay: 0.7s;
+        }
+
+        .erp-delay-8 {
+            transition-delay: 0.8s;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="erp-page">
+
+
+        <section class="erp-banner">
+
+            <picture class="erp-banner-bg erp-reveal">
+
+                <source media="(max-width: 768px)" srcset="https://cdn.phototourl.com/anon/2026-12-03-3f9fba11-f57a-4661-9853-d6adaff78cfd.png">
+
+                <img src="https://cdn.phototourl.com/anon/2026-12-03-7848e876-0cfb-4199-9983-741bd0529ffe.png" alt="erp Surveillance">
+
+            </picture>
+
+            <div class="erp-banner-content erp-reveal ">
+
+                <p class="erp-banner-eyebrow">
+                    Enterprise Resource Planning
+                </p>
+
+                <h1>
+                    One Platform
+                    <span>Complete Business Control</span>
+                </h1>
+
+                <p class="erp-banner-description erp-reveal">
+                    integrated ERP solutions that streamline finance, procurement, sales, inventory and HR operations.
+                    Our centralised platform improves efficiency, simplifies workflows and enables smarter business
+                    decisions
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="section workflow-section" id="workflow">
+
+            <div class="section-heading erp-reveal">
+                <div class="eyebrow">Connected Business Ecosystem</div>
+                <h2>Everything Works <span>Together</span></h2>
+                <p>
+                    Bring your departments together through one connected
+                    ERP ecosystem with seamless information flow.
+                </p>
+            </div>
+
+            <div class="workflow">
+
+                <div class="workflow-item erp-reveal erp-delay-1">
+                    <i class="fa-solid fa-coins"></i>
+                    <h4>Finance</h4>
+                    <p>Financial transactions and accounting</p>
+                </div>
+
+                <div class="workflow-item erp-reveal erp-delay-1">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <h4>Procurement</h4>
+                    <p>Purchasing and vendor coordination</p>
+                </div>
+
+                <div class="workflow-item erp-reveal erp-delay-2">
+                    <i class="fa-solid fa-warehouse"></i>
+                    <h4>Inventory</h4>
+                    <p>Stock and warehouse operations</p>
+                </div>
+
+                <div class="workflow-item erp-reveal erp-delay-3">
+                    <i class="fa-solid fa-people-group"></i>
+                    <h4>HR & Payroll</h4>
+                    <p>Employee and payroll administration</p>
+                </div>
+
+                <div class="workflow-item erp-reveal erp-delay-4">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <h4>Analytics</h4>
+                    <p>Reports and business insights</p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ERP HERO SECTION -->
+
+        <section class="erp-hero">
+
+            <div class="erp-hero-content erp-reveal">
+
+                <div class="eyebrow erp-reveal">
+                    <span></span> ENTERPRISE RESOURCE PLANNING
+                </div>
+
+                <h1>
+                    One Platform.<br>
+                    Every Business <span>Connected.</span>
+                </h1>
+
+                <p>
+                    Simplify your business operations with intelligent ERP solutions.
+                    Connect finance, procurement, inventory, HR and reporting
+                    through one powerful, centralised platform.
+                </p>
+
+
+
+            </div>
+
+            <!-- RIGHT SIDE DROPDOWNS -->
+
+            <div class="erp-hero-dropdowns erp-reveal">
+
+                <div class="hero-dropdown active erp-reveal">
+
+                    <button class="hero-dropdown-btn">
+                        <span class="dropdown-number">01</span>
+
+                        <span class="dropdown-title erp-reveal">
+                            Unified Business Management
+                            <small>Manage your entire business in one place</small>
+                        </span>
+
+                        <i class="fa-solid fa-plus dropdown-icon"></i>
+                    </button>
+
+                    <div class="hero-dropdown-content erp-reveal">
+                        <p>
+                            Bring your daily business activities together through
+                            a centralised platform that simplifies operations,
+                            improves coordination and reduces manual processes.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="hero-dropdown erp-reveal">
+
+                    <button class="hero-dropdown-btn">
+                        <span class="dropdown-number">02</span>
+
+                        <span class="dropdown-title erp-reveal">
+                            Connected ERP Modules
+                            <small>Every department working together</small>
+                        </span>
+
+                        <i class="fa-solid fa-plus dropdown-icon"></i>
+                    </button>
+
+                    <div class="hero-dropdown-content erp-reveal">
+                        <p>
+                            Connect finance, accounting, procurement, sales,
+                            inventory, warehouse management and HR through
+                            integrated business workflows.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="hero-dropdown erp-reveal">
+
+                    <button class="hero-dropdown-btn">
+                        <span class="dropdown-number">03</span>
+
+                        <span class="dropdown-title erp-reveal">
+                            Real-Time Business Insights
+                            <small>Make smarter, informed decisions</small>
+                        </span>
+
+                        <i class="fa-solid fa-plus dropdown-icon"></i>
+                    </button>
+
+                    <div class="hero-dropdown-content erp-reveal">
+                        <p>
+                            Access centralised reports and operational dashboards
+                            to monitor performance, understand business activities
+                            and improve decision-making.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTRODUCTION -->
+
+        <section class="section">
+            <div class="intro-grid">
+
+                <div class="intro-image erp-reveal">
+                    <img src="https://cdn.phototourl.com/anon/2026-12-03-8da8c6fc-5b68-4b6e-acfe-7a9d38b30bd4.jpg" alt="Business team working with enterprise technology">
+                </div>
+
+                <div class="intro-content erp-reveal">
+                    <div class="eyebrow">Smarter Business Management</div>
+
+                    <h2>
+                        Bring Every Operation Into <span>One System.</span>
+                    </h2>
+
+                    <p>
+                        Our Enterprise Resource Planning (ERP) solutions integrate
+                        and simplify business operations through a centralised platform.
+                        From financial management and procurement to sales, inventory
+                        and employee administration, manage everything seamlessly.
+                    </p>
+
+                    <div class="intro-points erp-reveal">
+                        <div class="intro-point erp-reveal"><i class="fa-solid fa-circle-check"></i> Unified Operations
+                        </div>
+                        <div class="intro-point erp-reveal"><i class="fa-solid fa-circle-check"></i> Real-time Insights
+                        </div>
+                        <div class="intro-point erp-reveal"><i class="fa-solid fa-circle-check"></i> Smarter Workflows
+                        </div>
+                        <div class="intro-point erp-reveal"><i class="fa-solid fa-circle-check"></i> Better Control
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ERP MODULES -->
+
+        <section class="section modules-section" id="modules">
+
+            <div class="section-heading erp-reveal">
+                <div class="eyebrow erp-reveal">Our ERP Capabilities</div>
+                <h2>Powerful Modules for <span>Every Department</span></h2>
+            </div>
+
+            <div class="module-grid">
+
+                <!-- FINANCE -->
+
+                <div class="module-card erp-reveal erp-delay-1" id="finance">
+                    <div class="module-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <h3>Finance & Accounting</h3>
+                    <p>
+                        Manage financial operations, track transactions
+                        and maintain accurate business records.
+                    </p>
+
+                </div>
+
+                <!-- PROCUREMENT -->
+
+                <div class="module-card erp-reveal erp-delay-2" id="procurement">
+                    <div class="module-icon">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+
+                    <h3>Purchase & Procurement</h3>
+                    <p>
+                        Streamline purchasing activities and manage
+                        supplier relationships efficiently.
+                    </p>
+
+
+                </div>
+
+                <!-- SALES -->
+
+                <div class="module-card erp-reveal erp-delay-3" id="sales">
+                    <div class="module-icon">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                    </div>
+
+                    <h3>Sales & Inventory</h3>
+                    <p>
+                        Monitor sales activities, stock availability
+                        and warehouse operations in one place.
+                    </p>
+
+
+                </div>
+
+                <!-- HR -->
+
+                <div class="module-card erp-reveal erp-delay-4" id="hr">
+                    <div class="module-icon">
+                        <i class="fa-solid fa-users-gear"></i>
+                    </div>
+
+                    <h3>HR & Payroll</h3>
+                    <p>
+                        Simplify employee administration, payroll
+                        processing and workforce management.
+                    </p>
+
+
+                </div>
+
+                <!-- REPORTING -->
+
+                <div class="module-card erp-reveal erp-delay-5" id="reporting">
+                    <div class="module-icon">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+
+                    <h3>Reporting & Analytics</h3>
+                    <p>
+                        Gain valuable business insights through
+                        centralised reporting and dashboards.
+                    </p>
+
+                </div>
+
+                <!-- INTEGRATION -->
+
+                <div class="module-card erp-reveal erp-delay-6" id="Integration">
+                    <div class="module-icon">
+                        <i class="fa-solid fa-diagram-project"></i>
+                    </div>
+
+                    <h3>Unified Integration</h3>
+                    <p>
+                        Connect departments and simplify information
+                        flow across your entire organisation.
+                    </p>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- REPORTING SECTION -->
+
+        <section class="section dashboard-section">
+
+            <div class="dashboard-grid erp-reveal">
+
+                <div class="dashboard-content erp-reveal">
+                    <div class="eyebrow erp-reveal">Visibility Meets Intelligence</div>
+
+                    <h2>
+                        Your Business Data.<br>
+                        <span>All In One View.</span>
+                    </h2>
+
+                    <p>
+                        Make informed business decisions with centralised reporting
+                        and operational dashboards. Access essential business
+                        information, monitor performance and gain better visibility
+                        into your organisation.
+                    </p>
+
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Centralised business information</li>
+                        <li><i class="fa-solid fa-check"></i> Real-time operational visibility</li>
+                        <li><i class="fa-solid fa-check"></i> Performance monitoring</li>
+                        <li><i class="fa-solid fa-check"></i> Data-driven decision-making</li>
+                    </ul>
+                </div>
+
+                <div class="dashboard-image erp-reveal">
+                    <img src="https://cdn.phototourl.com/anon/2026-12-03-e832e9eb-896c-4124-a705-0a1213d6366d.jpg" alt="Business analytics and reporting dashboard">
+                </div>
+
+            </div>
+        </section>
+
+        <!-- BENEFITS -->
+
+        <section class="section" id="benefits">
+
+            <div class="section-heading erp-reveal">
+                <div class="eyebrow">Why Choose ERP?</div>
+                <h2>Designed to Drive <span>Business Growth</span></h2>
+                <p>
+                    Simplify complex operations and create a more connected,
+                    productive and efficient business environment.
+                </p>
+            </div>
+
+            <div class="benefit-grid">
+ 
+                <div class="benefit-card erp-reveal erp-delay-1">
+                    <i class="fa-solid fa-gears"></i>
+                    <h3>Process Automation</h3>
+                    <p>Reduce repetitive tasks and streamline everyday business workflows.</p>
+                </div>
+
+                <div class="benefit-card erp-reveal erp-delay-2">
+                    <i class="fa-solid fa-eye"></i>
+                    <h3>Better Visibility</h3>
+                    <p>Access connected business information across different departments.</p>
+                </div>
+
+                <div class="benefit-card erp-reveal erp-delay-3">
+                    <i class="fa-solid fa-clock"></i>
+                    <h3>Improved Efficiency</h3>
+                    <p>Optimise operations and help teams work more productively.</p>
+                </div>
+
+                <div class="benefit-card erp-reveal erp-delay-4">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <h3>Smarter Decisions</h3>
+                    <p>Use meaningful reports and insights to support business decisions.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CTA -->
+
+        <section class="cta-section erp-reveal" id="contact">
+            <div class="eyebrow">Let's Transform Your Business</div>
+
+            <h2>Ready to Build a <span>Smarter Business?</span></h2>
+
+            <p>
+                Connect your operations, simplify your workflows
+                and move your business forward with ERP solutions.
+            </p>
+
+            <a href="mailto:info@example.com" class="primary-btn">
+                Talk to Our Experts <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </section>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const revealElements = document.querySelectorAll(".erp-reveal");
+
+            if (!("IntersectionObserver" in window)) {
+                revealElements.forEach(element => {
+                    element.classList.add("erp-visible");
+                });
+                return;
+            }
+
+            const observer = new IntersectionObserver((entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("erp-visible");
+                        observer.unobserve(entry.target);
+                    }
+
+                });
+
+            }, {
+                threshold: 0.12,
+                rootMargin: "0px 0px -35px 0px"
+            });
+
+            revealElements.forEach(element => {
+                observer.observe(element);
+            });
+
+        });
+
+        // MODULE ACCORDION
+
+        document.querySelectorAll(".module-toggle").forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const card = button.closest(".module-card");
+                const isActive = card.classList.contains("active");
+
+                // Close other modules
+                document.querySelectorAll(".module-card").forEach(item => {
+                    item.classList.remove("active");
+                });
+
+                // Toggle selected module
+                if (!isActive) {
+                    card.classList.add("active");
+                }
+
+            });
+
+        });
+
+
+        // HERO DROPDOWN ACCORDION
+
+        document.querySelectorAll(".hero-dropdown-btn").forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const currentDropdown = button.closest(".hero-dropdown");
+
+                const isActive = currentDropdown.classList.contains("active");
+
+                document.querySelectorAll(".hero-dropdown").forEach(dropdown => {
+                    dropdown.classList.remove("active");
+                });
+
+                if (!isActive) {
+                    currentDropdown.classList.add("active");
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

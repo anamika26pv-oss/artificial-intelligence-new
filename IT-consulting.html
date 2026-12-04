@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Consulting & Managed Services</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            position: relative;
+            min-height: 680px;
+            display: flex;
+            align-items: center;
+            background: #08070d;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 50%;
+            max-width: 620px;
+            padding: 140px 0 100px 7%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .hero-eyebrow {
+            color: #f41007;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            line-height: 1.1;
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            display: block;
+            color: #f41007;
+        }
+
+        .hero-description {
+            max-width: 440px;
+            color: #c5c1cd;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 32px;
+        }
+
+        /* ============================================================
+           ONE COMMON WRAPPER: SERVICES -> ACCORDION -> WHY US -> STEPS
+           This single section carries the radial-gradient background.
+           ============================================================ */
+        .services-wrap {
+            position: relative;
+            padding: 100px 0;
+
+            background:
+                radial-gradient(ellipse at 5% 30%, rgb(244 16 7 / 78%), #87252500 35%),
+                radial-gradient(ellipse at 95% 80%, rgb(244 16 7 / 78%), #00000000 35%),
+                #000;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* inner blocks share the wrapper's gradient, no own padding */
+        .services-wrap > .section {
+            padding: 0;
+            margin-bottom: 100px;
+        }
+
+        .services-wrap > .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 60px;
+        }
+
+        .section-heading .eyebrow {
+            color: #f41007;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .section-heading h2 {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            margin-bottom: 16px;
+        }
+
+        .section-heading p {
+            color: #d3cfdb;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* ========== SERVICES GRID ========== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .service-card {
+            background: rgba(21, 15, 15, 0.82);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid #2a1f1f;
+            border-radius: 12px;
+            padding: 30px 20px;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .service-card:hover {
+            border-color: #f41007;
+            transform: translateY(-4px);
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(244, 16, 7, 0.1);
+            border-radius: 10px;
+            color: #f41007;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -0.3px;
+        }
+
+        .service-card p {
+            color: #b9b5c3;
+            font-size: 13.5px;
+            line-height: 1.7;
+        }
+
+        /* ========== DROPDOWN / ACCORDION ========== */
+        .accordion-wrap {
+            margin: 0 auto;
+        }
+
+        details {
+            background: rgba(21, 15, 15, 0.82);
+            border: 1px solid #2a1f1f;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            overflow: hidden;
+        }
+
+        details[open] {
+            border-color: #f41007;
+        }
+
+        summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 22px 28px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            list-style: none;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary .plus {
+            color: #f41007;
+            font-size: 14px;
+            transition: transform 0.2s;
+        }
+
+        details[open] summary .plus {
+            transform: rotate(45deg);
+        }
+
+        .accordion-content {
+            padding: 22px 28px 24px;
+            color: #c4c0ce;
+            font-size: 14.5px;
+            line-height: 1.8;
+            background: linear-gradient(1deg, #ff301940, #0f0706);
+        }
+
+        /* ========== WHY US ========== */
+        .why-us {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .why-us-text h2 {
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            margin-bottom: 20px;
+        }
+
+        .why-us-text p {
+            color: #c4c0ce;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 28px;
+        }
+
+        .benefit-list {
+            list-style: none;
+        }
+
+        .benefit-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+            font-size: 14.5px;
+            color: #e2dfe8;
+        }
+
+        .benefit-list i {
+            color: #f41007;
+            margin-top: 4px;
+            font-size: 14px;
+        }
+
+        .why-us-image {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .why-us-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            aspect-ratio: 4 / 3;
+        }
+
+        /* ========== PROCESS STEPS ========== */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 36px 24px;
+            background: rgba(15, 15, 21, 0.82);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+        }
+
+        .step-number {
+            width: 44px;
+            height: 44px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f41007;
+            color: #fff;
+            font-weight: 800;
+            font-size: 16px;
+            border-radius: 50%;
+        }
+
+        .step h4 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: #b9b5c3;
+            font-size: 13.5px;
+            line-height: 1.7;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .why-us {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .why-us-image {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .hero {
+                min-height: 600px;
+            }
+
+            .hero-bg {
+                top: auto;
+                height: 70%;
+                bottom: 0;
+            }
+
+            .hero-bg img {
+                object-position: center bottom;
+            }
+
+            .hero-content {
+                width: 100%;
+                max-width: 100%;
+                padding: 110px 7% 0;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+                letter-spacing: -1.2px;
+            }
+
+            .services-wrap {
+                padding: 70px 0;
+            }
+
+            .services-wrap > .section {
+                margin-bottom: 70px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                margin-bottom: 40px;
+            }
+
+            .section-heading h2 {
+                font-size: 28px;
+            }
+
+            .why-us-text h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO (unchanged, above the gradient block) -->
+    <section class="hero">
+        <picture class="hero-bg">
+            <source media="(max-width: 768px)" srcset="https://cdn.phototourl.com/anon/2026-12-03-cf49f692-fdcf-4004-bfe3-1a8b8a9b3a6e.png">
+            <img src="https://cdn.phototourl.com/anon/2026-12-03-1207516e-a28e-484a-83b2-79f9e3922ac7.png" alt="IT consulting and managed services team">
+        </picture>
+
+        <div class="hero-content">
+            <p class="hero-eyebrow">IT Consulting & Managed Services</p>
+            <h1>
+                Smarter IT Management
+                <span>Stronger Business Performance</span>
+            </h1>
+            <p class="hero-description">
+                Optimize your IT operations with expert consulting, proactive infrastructure management
+                and reliable technical support. Ensure seamless performance, improved visibility and
+                long-term technology growth.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== ONE COMBINED SECTION WITH THE SHARED GRADIENT ===== -->
+    <div class="services-wrap">
+
+        <!-- SERVICES GRID -->
+        <section class="section" id="services">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">What We Offer</p>
+                    <h2>End-to-End IT Services</h2>
+                    <p>From strategic assessment to daily support, we cover the full spectrum of IT needs so you can
+                        focus on your business.</p>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+                        <h3>Technology Assessment & IT Consulting</h3>
+                        <p>Gain a clear picture of your current IT landscape and receive a roadmap aligned with your
+                            business goals.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-server"></i></div>
+                        <h3>Infrastructure Maintenance & Remote Support</h3>
+                        <p>Keep your systems running smoothly with proactive monitoring, patching and rapid remote
+                            assistance.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-headset"></i></div>
+                        <h3>Application Maintenance & Service Desk</h3>
+                        <p>Ensure your business applications stay up-to-date and your users get the help they need, when
+                            they need it.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-file-alt"></i></div>
+                        <h3>Documentation, Asset Visibility & Planning</h3>
+                        <p>Build a complete picture of your assets and improvements with structured documentation and
+                            planning.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACCORDION -->
+        <section class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Learn More</p>
+                    <h2>Explore Our Services in Detail</h2>
+                    <p>Click any service below to see how we deliver results.</p>
+                </div>
+
+                <div class="accordion-wrap">
+                    <details>
+                        <summary>
+                            Technology Assessment & IT Consulting
+                            <span class="plus"><i class="fa-solid fa-plus"></i></span>
+                        </summary>
+                        <div class="accordion-content">
+                            We begin by auditing your existing infrastructure, applications and workflows. Our
+                            consultants identify gaps, risks and opportunities, then deliver a prioritized roadmap that
+                            aligns technology investments with your business objectives.
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>
+                            Infrastructure Maintenance & Remote Support
+                            <span class="plus"><i class="fa-solid fa-plus"></i></span>
+                        </summary>
+                        <div class="accordion-content">
+                            Our team proactively monitors servers, networks and endpoints to prevent downtime. When
+                            issues arise, remote support ensures fast resolution without the wait—keeping your
+                            operations uninterrupted.
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>
+                            Application Maintenance & Service Desk Support
+                            <span class="plus"><i class="fa-solid fa-plus"></i></span>
+                        </summary>
+                        <div class="accordion-content">
+                            From patching and updates to user access management, we maintain your critical
+                            applications. Our service desk provides a single point of contact for incidents and
+                            requests, with clear SLAs and reporting.
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>
+                            Documentation, Asset Visibility & Improvement Planning
+                            <span class="plus"><i class="fa-solid fa-plus"></i></span>
+                        </summary>
+                        <div class="accordion-content">
+                            We create and maintain accurate documentation of your assets, configurations and processes.
+                            This visibility enables informed decision-making and a continuous improvement plan that
+                            evolves with your business.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY US -->
+        <section class="section" id="why-us">
+            <div class="container">
+                <div class="why-us">
+                    <div class="why-us-text">
+                        <p class="eyebrow"
+                            style="color:#f41007; font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; margin-bottom:14px;">
+                            Why Choose Us</p>
+                        <h2>Your Trusted IT Partner</h2>
+                        <p>
+                            We combine deep technical expertise with a business-first mindset. Our managed services are
+                            designed to reduce risk, improve efficiency and give you complete confidence in your IT
+                            environment.
+                        </p>
+                        <ul class="benefit-list">
+                            <li><i class="fa-solid fa-check"></i> Proactive maintenance that prevents issues before
+                                they impact you</li>
+                            <li><i class="fa-solid fa-check"></i> Transparent reporting and full asset visibility</li>
+                            <li><i class="fa-solid fa-check"></i> Certified engineers with cross-industry experience
+                            </li>
+                            <li><i class="fa-solid fa-check"></i> Scalable support plans tailored to your business size
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="why-us-image">
+                        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=900&q=80"
+                            alt="IT consulting team collaborating">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROCESS STEPS -->
+        <section class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Our Approach</p>
+                    <h2>A Proven Path to Better IT</h2>
+                    <p>Three simple steps to a more reliable, visible and efficient IT environment.</p>
+                </div>
+
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h4>Assess</h4>
+                        <p>We analyze your current IT setup, identify risks and document every asset and dependency.</p>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h4>Optimize</h4>
+                        <p>We implement improvements, automate maintenance and put proactive monitoring in place.</p>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h4>Support</h4>
+                        <p>We provide ongoing remote support and service desk coverage, with regular reviews and
+                            reporting.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+    <!-- ===== END COMBINED SECTION ===== -->
+
+</body>
+
+</html>

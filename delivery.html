@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>end to End-to-End</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .smart-hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 35px;
+            padding: 16px 28px;
+            background: #f41007;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: .3s;
+        }
+
+        .smart-hero-btn:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        .smart-hero-btn i {
+            transition: transform .3s;
+        }
+
+        .smart-hero-btn:hover i {
+            transform: translateX(5px);
+        }
+
+        .smart-integration-content {
+            position: relative;
+            width: 100%;
+            padding: 8% 8%;
+background: radial-gradient(ellipse at 5% 30%, rgb(244 16 7 / 78%), #87252500 35%), radial-gradient(ellipse at 95% 80%, rgb(244 16 7 / 78%), #00000000 35%), #000;        }
+
+        .smart-content-header {
+            max-width: 750px;
+            margin-bottom: 55px;
+        }
+
+        .smart-content-header small {
+            display: block;
+            color: #f41007;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin-bottom: 18px;
+        }
+
+        .smart-content-header h2 {
+            font-size: clamp(30px, 4vw, 48px);
+            line-height: 1.2;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .smart-content-header h2 span {
+            color: #f41007;
+        }
+
+        .smart-content-header p {
+            color: #999;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .smart-dropdown-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .smart-dropdown-item {
+            width: 100%;
+            border: 1px solid #292929;
+            border-radius: 8px;
+            background: linear-gradient(110deg, #151515, #080808);
+            overflow: hidden;
+            transition: border-color .3s ease;
+        }
+
+        .smart-dropdown-item.active {
+            border-color: #f41007;
+            background: linear-gradient(143deg, #000000, #5a0400);
+        }
+
+        .smart-dropdown-trigger {
+            width: 100%;
+            min-height: 95px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 15px 20px;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: #fff;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .smart-dropdown-left {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .smart-dropdown-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(244, 16, 7, .12);
+            border: 1px solid rgba(244, 16, 7, .25);
+            border-radius: 7px;
+            color: #f41007;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .smart-dropdown-title h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .smart-dropdown-title p {
+            color: #888;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .smart-dropdown-arrow {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: #f41007;
+            transition: .35s ease;
+        }
+
+        .smart-dropdown-item.active .smart-dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .smart-dropdown-panel {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows .4s ease;
+        }
+
+        .smart-dropdown-item.active .smart-dropdown-panel {
+            grid-template-rows: 1fr;
+        }
+
+        .smart-dropdown-inner {
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .smart-dropdown-details {
+            padding: 0 28px 28px 92px;
+        }
+
+        .smart-dropdown-description {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            max-width: 750px;
+        }
+
+
+        .smart-bottom-btn {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 15px 30px;
+            color: #fff;
+            background: #f41007;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 4px;
+            transition: .3s;
+        }
+
+        .smart-bottom-btn:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        .smart-reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .smart-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media(max-width: 768px) {
+
+            .smart-integration-content {
+                padding: 15% 5%;
+            }
+
+            .smart-content-header {
+                margin-bottom: 35px;
+            }
+
+            .smart-content-header h2 {
+                font-size: 23px;
+            }
+
+            .smart-dropdown-trigger {
+                min-height: 85px;
+                padding: 17px 15px;
+                gap: 10px;
+            }
+
+            .smart-dropdown-left {
+                gap: 12px;
+            }
+
+            .smart-dropdown-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 17px;
+            }
+
+            .smart-dropdown-title h3 {
+                font-size: 13px;
+            }
+
+            .smart-dropdown-title p {
+                font-size: 10px;
+            }
+
+            .smart-dropdown-arrow {
+                width: 30px;
+                height: 30px;
+                font-size: 12px;
+            }
+
+            .smart-dropdown-details {
+                padding: 0 15px 22px;
+            }
+
+            .smart-dropdown-description {
+                font-size: 12px;
+            }
+
+        }
+
+        @media(max-width: 380px) {
+
+            .smart-dropdown-title h3 {
+                font-size: 12px;
+            }
+
+        }
+
+        /* Reduced motion */
+
+        @media(prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+
+            .smart-reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .ai-accordion-content {
+            padding-left: 15px;
+        }
+
+        .ai-accordion-content ul li {
+            padding: 5px 0;
+            font-size: 13px;
+            color: #f41007;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .ai-accordion-content h4 {
+            margin-top: 15px;
+        }
+
+        .why-choose-section {
+            width: 100%;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        .why-choose-container {
+            margin: 0 auto;
+            margin-top: 40px;
+        }
+
+        .why-choose-heading {
+            margin-bottom: 30px;
+        }
+
+        .why-choose-tag {
+            display: inline-block;
+            color: #f41007;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin-bottom: 17px;
+        }
+
+        .why-choose-heading h2 {
+            font-size: clamp(32px, 4vw, 52px);
+            font-weight: 700;
+            line-height: 1.15;
+            margin: 0 0 20px;
+            color: #fff;
+        }
+
+        .why-choose-heading h2 span {
+            color: #f41007;
+        }
+
+        .why-choose-heading p {
+            color: #aaa;
+            font-size: 15px;
+            line-height: 1.5;
+            max-width: 650px;
+            margin: 0;
+        }
+
+        .why-choose-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .why-choose-card {
+            opacity: 0;
+            transform: translateY(35px);
+            transition:
+                opacity .7s ease,
+                transform .7s ease,
+                border-color .35s ease,
+                background .35s ease;
+        }
+
+        .why-choose-card.text-visible {
+            opacity: 1;
+            transform: translateY(0);
+            background: linear-gradient(145deg, #ff301940, #0f0706);
+    padding: 12px;
+    border-radius: 12px;
+        }
+
+        .text-reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            filter: blur(4px);
+            transition:
+                opacity 0.8s ease,
+                transform 0.8s cubic-bezier(.2, .65, .3, 1),
+                filter 0.8s ease;
+            transition-delay: var(--reveal-delay, 0ms);
+        }
+
+        .text-reveal.text-visible {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
+        }
+
+        /* List points reveal one by one */
+        .ai-accordion-content li {
+            opacity: 0;
+            transform: translateX(-15px);
+            transition: opacity .6s ease, transform .6s ease;
+            transition-delay: var(--reveal-delay, 0ms);
+        }
+
+        .ai-accordion-content li.text-visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+
+
+        .why-choose-card:hover {
+            transform: translateY(-7px);
+
+                background: linear-gradient(145deg, #0f0706, #ff301940 );
+        }
+
+        .why-choose-card:hover::before {
+            width: 100%;
+        }
+
+        .why-choose-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(244, 16, 7, .12);
+            border: 1px solid rgba(244, 16, 7, .3);
+            border-radius: 12px;
+            color: #f41007;
+            font-size: 21px;
+            margin-bottom: 11px;
+            transition: all .3s ease;
+        }
+
+        .why-choose-card:hover .why-choose-icon {
+            background: #f41007;
+            color: #fff;
+        }
+
+        .why-choose-card h3 {
+            color: #fff;
+            font-size: 19px;
+            font-weight: 700;
+            margin: 0 0 10px;
+        }
+
+        .why-choose-card p {
+            color: #999;
+            font-size: 13px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .why-choose-bottom {
+            margin-top: 35px;
+            padding: 35px 40px;
+            background: linear-gradient(110deg, #171010, #0d0d0d);
+            border: 1px solid #38201f;
+            border-left: 4px solid #f41007;
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .why-choose-bottom span {
+            color: #f41007;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .why-choose-bottom h3 {
+            color: #fff;
+            font-size: 23px;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .why-choose-bottom p {
+            color: #999;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .why-choose-btn {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 12px;
+            background: #f41007;
+            color: #fff !important;
+            border-radius: 7px;
+            text-decoration: none !important;
+            font-size: 13px;
+            font-weight: 700;
+            transition: all .3s ease;
+        }
+
+        .why-choose-btn:hover {
+            background: #fff;
+            color: #000 !important;
+            transform: translateY(-3px);
+        }
+
+        .why-choose-btn i {
+            transition: transform .3s ease;
+        }
+
+        .why-choose-btn:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Tablet */
+        @media (max-width: 1024px) {
+            .why-choose-section {
+                padding: 75px 4%;
+            }
+
+            .why-choose-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .why-choose-card {
+                min-height: 245px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .why-choose-section {
+                padding: 40px 0;
+            }
+
+            .why-choose-heading {
+                margin-bottom: 35px;
+            }
+
+            .why-choose-heading h2 {
+                font-size: 17px;
+                line-height: 0.15;
+            }
+
+            .why-choose-heading p {
+                font-size: 13px;
+            }
+
+            .why-choose-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .why-choose-card {
+                min-height: auto;
+                padding: 15px 13px;
+            }
+
+            .why-choose-card h3 {
+                font-size: 18px;
+            }
+
+            .why-choose-card p {
+                font-size: 13px;
+            }
+
+            .why-choose-bottom {
+                padding: 27px 23px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .why-choose-bottom h3 {
+                font-size: 15px;
+            }
+
+            .why-choose-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .why-choose-icon {
+                width: 43px;
+                height: 43px;
+            }
+        }
+
+        .why-choose-card.text-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .text-reveal,
+            .ai-accordion-content li,
+            .why-choose-card {
+                opacity: 1;
+                transform: none;
+                filter: none;
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="smart-integration-content" id="smart-services">
+
+        <div class="smart-content-header smart-reveal">
+
+            <small>CONNECTED TECHNOLOGY</small>
+
+            <h2>A Practical
+                <span>End-to-End Delivery Approach</span>
+            </h2>
+
+            <p>
+                A clear delivery process explains how the project will be completed, what tasks are involved and who is
+                responsible for each stage. It also helps clients understand project timelines, key milestones and the
+                support they will receive after completion.
+            </p>
+
+        </div>
+
+
+        <div class="smart-dropdown-list">
+
+            <!-- ITEM 1 -->
+
+            <div class="smart-dropdown-item smart-reveal">
+                <button class="smart-dropdown-trigger" type="button" aria-expanded="false">
+                    <div class="smart-dropdown-left">
+                        <div class="smart-dropdown-icon">
+                            <i class="fa-solid fa-table-columns"></i>
+                        </div>
+                        <div class="smart-dropdown-title">
+                            <h3>Consultation & Requirement Analysis</h3>
+                            <p>Understand the client's business, objectives, current systems, users, constraints and
+                                desired outcomes.</p>
+                        </div>
+                    </div>
+
+                    <span class="smart-dropdown-arrow">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </span>
+                </button>
+
+                <div class="smart-dropdown-panel">
+                    <div class="smart-dropdown-inner">
+                        <div class="smart-dropdown-details">
+                            <p class="smart-dropdown-description">
+                                Bring supported smart devices together
+                                through a centralised dashboard. Simplify
+                                everyday operations with convenient access
+                                to connected systems.
+                            </p>
+                            <div class="ai-accordion-content">
+                                <h4>Key Activities</h4>
+                                <ul>
+                                    <li>Understand the client's business and objectives.</li>
+                                    <li>Identify the problems and challenges they currently face.</li>
+                                    <li>Study existing systems, devices and infrastructure.</li>
+                                    <li>Understand user needs and expected features.</li>
+                                    <li>Identify project requirements, budget and limitations.</li>
+                                    <li>Discuss the expected results and future goals.</li>
+                                </ul>
+
+                                <h4>Benefits</h4>
+                                <ul>
+                                    <li>Clear understanding of client requirements.</li>
+                                    <li>Helps select the right technology and solutions.</li>
+                                    <li>Reduces unnecessary costs and project changes.</li>
+                                    <li>Avoids confusion during project execution.</li>
+                                    <li>Ensures the final solution meets client expectations.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ITEM 2 -->
+            <div class="smart-dropdown-item smart-reveal">
+                <button class="smart-dropdown-trigger" type="button" aria-expanded="false">
+                    <div class="smart-dropdown-left">
+                        <div class="smart-dropdown-icon">
+                            <i class="fa-solid fa-table-columns"></i>
+                        </div>
+                        <div class="smart-dropdown-title">
+                            <h3>Planning & Solution Design</h3>
+                            <p>Define the scope, proposed architecture, deliverables, dependencies, timeline and
+                                commercial assumptions.</p>
+                        </div>
+                    </div>
+
+                    <span class="smart-dropdown-arrow">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </span>
+
+                </button>
+                <div class="smart-dropdown-panel">
+                    <div class="smart-dropdown-inner">
+                        <div class="smart-dropdown-details">
+                            <p class="smart-dropdown-description">
+                                This stage involves creating a clear project plan and designing the right solution based
+                                on the client's requirements. It defines what needs to be done, how the solution will
+                                work, the resources required and when each stage will be completed.</p>
+                            <div class="ai-accordion-content">
+                                <h4>Key Activities</h4>
+                                <ul>
+                                    <li>Define the project scope, goals and requirements.</li>
+                                    <li>Design the proposed system architecture and technology.</li>
+                                    <li>Identify the tasks, deliverables and project responsibilities.</li>
+                                    <li>Plan the project timeline and important milestones.</li>
+                                    <li>Identify dependencies, resources and technical requirements.</li>
+                                    <li>Estimate the project budget, costs and commercial terms.</li>
+                                    <li>Prepare a clear implementation strategy.</li>
+                                </ul>
+
+                                <h4>Benefits</h4>
+                                <ul>
+                                    <li>Provides a clear direction for the entire project.</li>
+                                    <li>Helps manage time, budget and resources effectively.</li>
+                                    <li>Ensures all activities are properly organised.</li>
+                                    <li>Reduces technical issues and unexpected delays.</li>
+                                    <li>Avoids confusion about project responsibilities and deliverables.</li>
+                                    <li>Helps clients understand the solution before implementation.</li>
+                                    <li>Ensures smooth project execution and timely completion.</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ITEM 3 -->
+
+            <div class="smart-dropdown-item smart-reveal">
+                <button class="smart-dropdown-trigger" type="button" aria-expanded="false">
+                    <div class="smart-dropdown-left">
+                        <div class="smart-dropdown-icon">
+                            <i class="fa-solid fa-table-columns"></i>
+                        </div>
+                        <div class="smart-dropdown-title">
+                            <h3>Development & Implementation</h3>
+                            <p>Design, develop, configure and integrate the solution using an appropriate technology
+                                stack.</p>
+                        </div>
+                    </div>
+
+                    <span class="smart-dropdown-arrow">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </span>
+
+                </button>
+                <div class="smart-dropdown-panel">
+                    <div class="smart-dropdown-inner">
+                        <div class="smart-dropdown-details">
+                            <p class="smart-dropdown-description">
+                                This stage involves building and setting up the planned solution using suitable
+                                technologies. All required systems, devices and features are developed, configured and
+                                integrated to make everything work together smoothly.</p>
+                            <div class="ai-accordion-content">
+                                <h4>Key Activities</h4>
+                                <ul>
+                                    <li>Develop and build the solution based on approved requirements.</li>
+                                    <li>Configure the required software, devices and systems.</li>
+                                    <li>Integrate different platforms, tools and technologies.</li>
+                                    <li>Set up hardware, networks and automation systems.</li>
+                                    <li>Customise features based on client requirements.</li>
+                                    <li>Ensure all components communicate and work together.</li>
+                                    <li>Implement the solution according to the project plan</li>
+                                </ul>
+
+                                <h4>Benefits</h4>
+                                <ul>
+                                    <li>Turns the approved design into a working solution.</li>
+                                    <li>Ensures smooth integration between different systems.</li>
+                                    <li>Provides features tailored to the client's needs.</li>
+                                    <li>Improves operational efficiency and convenience.</li>
+                                    <li>Reduces manual work through automation.</li>
+                                    <li>Creates a reliable and scalable system.</li>
+                                    <li>Helps achieve the project's expected outcomes.</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ITEM 4 -->
+
+            <div class="smart-dropdown-item smart-reveal">
+                <button class="smart-dropdown-trigger" type="button" aria-expanded="false">
+                    <div class="smart-dropdown-left">
+                        <div class="smart-dropdown-icon">
+                            <i class="fa-solid fa-table-columns"></i>
+                        </div>
+                        <div class="smart-dropdown-title">
+                            <h3>Testing & Quality Assurance</h3>
+                            <p>Perform relevant functional, compatibility, performance and security checks before
+                                release</p>
+                        </div>
+                    </div>
+
+                    <span class="smart-dropdown-arrow">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </span>
+
+                </button>
+                <div class="smart-dropdown-panel">
+                    <div class="smart-dropdown-inner">
+                        <div class="smart-dropdown-details">
+                            <p class="smart-dropdown-description">
+                                This stage involves checking the completed solution to ensure that all features work
+                                correctly, systems operate smoothly and security requirements are met before delivering
+                                it to the client.</p>
+                            <div class="ai-accordion-content">
+                                <h4>Key Activities</h4>
+                                <ul>
+                                    <li>Test all features and functions to ensure they work properly.</li>
+                                    <li>Check compatibility across different devices and platforms.</li>
+                                    <li>Evaluate system speed, performance and reliability.</li>
+                                    <li>Identify and fix errors, bugs and technical issues.</li>
+                                    <li>Check security settings and access permissions.</li>
+                                    <li>Verify that all integrated systems communicate correctly.</li>
+                                    <li>Perform final checks before launching the solution.</li>
+                                </ul>
+
+                                <h4>Benefits</h4>
+                                <ul>
+                                    <li>Ensures the solution works as expected.</li>
+                                    <li>Improves system reliability and performance.</li>
+                                    <li>Identifies issues before they affect users.</li>
+                                    <li>Protects systems and user data.</li>
+                                    <li>Provides a smooth and consistent user experience.</li>
+                                    <li>Reduces future maintenance and troubleshooting issues.</li>
+                                    <li>Builds client confidence in the final solution.</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ITEM 5 -->
+
+            <div class="smart-dropdown-item smart-reveal">
+                <button class="smart-dropdown-trigger" type="button" aria-expanded="false">
+                    <div class="smart-dropdown-left">
+                        <div class="smart-dropdown-icon">
+                            <i class="fa-solid fa-table-columns"></i>
+                        </div>
+                        <div class="smart-dropdown-title">
+                            <h3>Deployment & Go-Live</h3>
+                            <p>Deploy the solution, support configuration and onboarding, and provide appropriate user
+                                guidance.</p>
+                        </div>
+                    </div>
+
+                    <span class="smart-dropdown-arrow">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </span>
+
+                </button>
+                <div class="smart-dropdown-panel">
+                    <div class="smart-dropdown-inner">
+                        <div class="smart-dropdown-details">
+                            <p class="smart-dropdown-description">
+                                This stage involves launching the completed solution in the client's actual environment.
+                                Systems are installed, configured and made ready for use, while users receive the
+                                necessary guidance and training.</p>
+                            <div class="ai-accordion-content">
+                                <h4>Key Activities</h4>
+                                <ul>
+                                    <li>Install and deploy the solution at the client's location.</li>
+                                    <li>Configure devices, software and connected systems.</li>
+                                    <li>Activate and verify all required features.</li>
+                                    <li>Set up user accounts and access permissions.</li>
+                                    <li>Provide onboarding and user training.</li>
+                                    <li>Guide users on how to operate the system.</li>
+                                    <li>Monitor the initial launch and resolve any immediate issues.</li>
+                                </ul>
+
+                                <h4>Benefits</h4>
+                                <ul>
+                                    <li>Ensures a smooth and successful project launch.</li>
+                                    <li>Makes the solution ready for real-world use.</li>
+                                    <li>Helps users understand and operate the system confidently.</li>
+                                    <li>Reduces confusion during the initial setup.</li>
+                                    <li>Ensures all systems are properly configured.</li>
+                                    <li>Minimises launch-time issues and interruptions.</li>
+                                    <li>Helps clients start using the solution effectively.</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 -->
+
+            <div class="smart-dropdown-item smart-reveal">
+                <button class="smart-dropdown-trigger" type="button" aria-expanded="false">
+                    <div class="smart-dropdown-left">
+                        <div class="smart-dropdown-icon">
+                            <i class="fa-solid fa-table-columns"></i>
+                        </div>
+                        <div class="smart-dropdown-title">
+                            <h3>Maintenance & Continuous Improvement</h3>
+                            <p>Provide agreed support, updates, optimisation and enhancements based on service levels
+                                and priorities.</p>
+                        </div>
+                    </div>
+
+                    <span class="smart-dropdown-arrow">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </span>
+
+                </button>
+                <div class="smart-dropdown-panel">
+                    <div class="smart-dropdown-inner">
+                        <div class="smart-dropdown-details">
+                            <p class="smart-dropdown-description">
+                                This stage focuses on keeping the implemented solution running smoothly through regular
+                                maintenance, technical support, updates and improvements based on the client's needs.
+                            </p>
+                            <div class="ai-accordion-content">
+                                <h4>Key Activities</h4>
+                                <ul>
+                                    <li>Provide ongoing technical support and troubleshooting.</li>
+                                    <li>Monitor system performance and reliability.</li>
+                                    <li>Perform regular maintenance and system health checks.</li>
+                                    <li>Install software updates and security patches.</li>
+                                    <li>Fix issues and resolve technical problems.</li>
+                                    <li>Optimise system performance and functionality.</li>
+                                    <li>Add new features and enhancements when required.</li>
+                                    <li>Provide support based on agreed service levels and priorities.</li>
+                                </ul>
+
+                                <h4>Benefits</h4>
+                                <ul>
+                                    <li>Keeps the system running smoothly and reliably.</li>
+                                    <li>Reduces unexpected failures and downtime.</li>
+                                    <li>Improves performance, security and efficiency.</li>
+                                    <li>Ensures the solution stays updated with new technologies.</li>
+                                    <li>Helps resolve issues quickly.</li>
+                                    <li>Adapts the system to changing business needs.</li>
+                                    <li>Extends the lifespan of devices and systems.</li>
+                                    <li>Provides long-term value and customer satisfaction.</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <section class="why-choose-section">
+            <div class="why-choose-container">
+
+                <div class="why-choose-heading">
+                    <span class="why-choose-tag">WHY CHOOSE US</span>
+                    <h2>Technology That Works <span>For You.</span></h2>
+                    <p>
+                        We bring technology, innovation and expertise together
+                        to deliver reliable solutions that simplify operations,
+                        improve efficiency and support long-term business growth.
+                    </p>
+                </div>
+
+                <div class="why-choose-grid">
+
+                    <div class="why-choose-card">
+                        <div class="why-choose-icon">
+                            <i class="fa-solid fa-handshake"></i>
+                        </div>
+                        <h3>One Technology Partner</h3>
+                        <p>
+                            Manage multiple technology requirements through
+                            one reliable partner, ensuring smooth coordination
+                            and simplified project management.
+                        </p>
+                    </div>
+
+                    <div class="why-choose-card">
+                        <div class="why-choose-icon">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+                        <h3>Tailored Solutions</h3>
+                        <p>
+                            Get customised solutions designed around your
+                            business needs, workflows, challenges and objectives.
+                        </p>
+                    </div>
+
+                    <div class="why-choose-card">
+                        <div class="why-choose-icon">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <h3>Innovation-Driven</h3>
+                        <p>
+                            Embrace practical AI, automation and emerging
+                            technologies to improve productivity and efficiency.
+                        </p>
+                    </div>
+
+                    <div class="why-choose-card">
+                        <div class="why-choose-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <h3>Scalable Foundations</h3>
+                        <p>
+                            Build flexible technology systems that can adapt
+                            to changing requirements and support future growth.
+                        </p>
+                    </div>
+
+                    <div class="why-choose-card">
+                        <div class="why-choose-icon">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <h3>End-to-End Delivery</h3>
+                        <p>
+                            Receive complete support from consultation and
+                            planning to implementation, deployment and maintenance.
+                        </p>
+                    </div>
+
+                    <div class="why-choose-card">
+                        <div class="why-choose-icon">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h3>Business-Focused Results</h3>
+                        <p>
+                            Focus on measurable improvements in operational
+                            efficiency, productivity and customer experience.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="why-choose-bottom">
+                    <div>
+                        <span>OUR COMMITMENT</span>
+                        <h3>Building Smarter Solutions for a Better Tomorrow.</h3>
+                        <p>
+                            Reliable technology. Practical innovation.
+                            Long-term business value.
+                        </p>
+                    </div>
+
+                    <a href="#contact" class="why-choose-btn">
+                        Let's Work Together
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+    </section>
+
+    <script>
+
+        // DROPDOWN FUNCTIONALITY
+
+        document.querySelectorAll('.smart-dropdown-trigger').forEach(button => {
+
+            button.addEventListener('click', function () {
+
+                const currentItem = this.closest('.smart-dropdown-item');
+
+                const isAlreadyOpen = currentItem.classList.contains('active');
+
+                // Close all dropdowns
+                document.querySelectorAll('.smart-dropdown-item').forEach(item => {
+
+                    item.classList.remove('active');
+
+                    item.querySelector('.smart-dropdown-trigger')
+                        .setAttribute('aria-expanded', 'false');
+
+                });
+
+                // Open clicked dropdown
+                if (!isAlreadyOpen) {
+
+                    currentItem.classList.add('active');
+
+                    this.setAttribute('aria-expanded', 'true');
+
+                }
+
+            });
+
+        });
+
+
+        // SCROLL REVEAL ANIMATION
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add('visible');
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.12
+        });
+
+        document.querySelectorAll('.smart-reveal').forEach(element => {
+
+            revealObserver.observe(element);
+
+        });
+
+        // TEXT REVEAL ON SCROLL
+
+        const textRevealElements = document.querySelectorAll(`
+    .smart-content-header small,
+    .smart-content-header h2,
+    .smart-content-header p,
+    .smart-dropdown-title h3,
+    .smart-dropdown-title p,
+    .smart-dropdown-description,
+    .ai-accordion-content h4,
+    .ai-accordion-content li,
+    .why-choose-heading > *,
+    .why-choose-card,
+    .why-choose-bottom > *
+`);
+
+        // Add reveal class and stagger delay
+        textRevealElements.forEach((element) => {
+            element.classList.add('text-reveal');
+
+            const parent = element.parentElement;
+
+            if (
+                element.tagName === 'LI' ||
+                element.classList.contains('why-choose-card')
+            ) {
+                const siblings = Array.from(parent.children);
+                const index = siblings.indexOf(element);
+
+                element.style.setProperty(
+                    '--reveal-delay',
+                    `${index * 100}ms`
+                );
+            }
+        });
+
+        // Observe elements while scrolling
+        const textObserver = new IntersectionObserver((entries, observer) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add('text-visible');
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -30px 0px'
+        });
+
+        // Observe all text elements
+        textRevealElements.forEach(element => {
+            textObserver.observe(element);
+        });
+
+    </script>
+
+</body>
+
+</html>

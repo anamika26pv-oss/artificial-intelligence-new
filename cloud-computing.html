@@ -1,0 +1,1911 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cloud Computing & DevOps</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #050505;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .entertainment-hero {
+            position: relative;
+            width: 100%;
+            height: auto;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: #08070d;
+        }
+
+        .entertainment-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(0, 0, 0, 0.98) 0%, rgb(0 0 0 / 0%) 32%, rgba(0, 0, 0, 0.35) 65%, rgba(0, 0, 0, 0.08) 100%);
+            z-index: 1;
+        }
+
+        .entertainment-hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .entertainment-hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            opacity: 0.85;
+        }
+
+        .entertainment-hero-content {
+            position: relative;
+            z-index: 2;
+            width: 50%;
+            max-width: 650px;
+            padding: 80px 0 80px 7%;
+        }
+
+        .entertainment-eyebrow {
+            color: #f41007;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .entertainment-hero h1 {
+            font-size: clamp(36px, 4.5vw, 64px);
+            line-height: 1.08;
+            font-weight: 700;
+            letter-spacing: -2px;
+            margin-bottom: 22px;
+        }
+
+        .entertainment-hero h1 span {
+            display: block;
+            color: #f41007;
+        }
+
+        .entertainment-hero-description {
+            max-width: 440px;
+            color: #c5c1cd;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+
+            /* HERO */
+
+            .entertainment-hero {
+                min-height: 620px;
+                height: auto;
+                align-items: flex-start;
+                background: #000;
+            }
+
+            .entertainment-hero::before {
+                background: linear-gradient(180deg, rgba(0, 0, 0, 0.98) 0%, rgb(0 0 0 / 0%) 32%, rgb(0 0 0 / 0%) 65%, rgb(0 0 0 / 0%) 100%);
+            }
+
+            .entertainment-hero-bg {
+                top: auto;
+                height: 65%;
+                bottom: 0;
+            }
+
+            .entertainment-hero-bg img {
+                object-position: center bottom;
+            }
+
+            .entertainment-hero-content {
+                width: 100%;
+                padding: 55px 7% 0;
+                text-align: left;
+            }
+
+            .entertainment-eyebrow {
+                font-size: 9px;
+                letter-spacing: 2px;
+                margin-bottom: 14px;
+            }
+
+            .entertainment-hero h1 {
+                font-size: 33px;
+                letter-spacing: -1.2px;
+                margin-bottom: 16px;
+            }
+
+            .entertainment-hero-description {
+                max-width: 340px;
+                font-size: 12px;
+                line-height: 1.8;
+                margin-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 360px) {
+
+            .entertainment-hero {
+                min-height: 680px;
+            }
+        }
+
+        .reveal-text,
+        .reveal-card,
+        .reveal-image {
+            opacity: 0;
+            transform: translateY(35px);
+            transition:
+                opacity 0.8s ease,
+                transform 0.8s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        .reveal-text.show,
+        .reveal-card.show,
+        .reveal-image.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .entertainment-hero h1 {
+            animation: heroTextReveal 1.2s ease forwards;
+        }
+
+        @keyframes heroTextReveal {
+            0% {
+                opacity: 0;
+                clip-path: inset(0 0 100% 0);
+                transform: translateY(25px);
+            }
+
+            100% {
+                opacity: 1;
+                clip-path: inset(0 0 0 0);
+                transform: translateY(0);
+            }
+        }
+
+        .entertainment-eyebrow {
+            opacity: 0;
+            animation: fadeUpText 0.8s ease 0.2s forwards;
+        }
+
+        .entertainment-hero-description {
+            opacity: 0;
+            animation: fadeUpText 0.9s ease 0.7s forwards;
+        }
+
+        @keyframes fadeUpText {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal-image {
+            transform: translateY(30px) scale(.94);
+        }
+
+        .reveal-image.show {
+            transform: translateY(0) scale(1);
+        }
+
+
+        @media(max-width: 768px) {
+
+            .reveal-text,
+            .reveal-card,
+            .reveal-image {
+                transform: translateY(22px);
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal-text,
+            .reveal-card,
+            .reveal-image {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* =========================
+           HERO SECTION
+        ========================= */
+
+        .cloud-hero {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding: 40px 7%;
+            background: radial-gradient(ellipse at 80% 50%, rgb(252 0 0 / 25%), #f4080800 38%), radial-gradient(ellipse at 5% 0%, rgb(47 41 41 / 20%), #00000099 35%), linear-gradient(90deg, #080303, #100404 55%, #030303);
+        }
+
+        /* .cloud-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                125deg,
+                transparent 0px,
+                transparent 70px,
+                rgba(244, 16, 7, .035) 72px,
+                transparent 100px
+            );
+            pointer-events: none;
+        } */
+
+        .cloud-hero::after {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            right: 5%;
+            top: 10%;
+            border-radius: 50%;
+            background: rgba(244, 16, 7, .09);
+            filter: blur(100px);
+            pointer-events: none;
+        }
+
+        .cloud-hero-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: auto;
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .cloud-hero-content {
+            max-width: 590px;
+        }
+
+        .cloud-hero h1 {
+            font-size: 40px;
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+            animation: fadeUp .9s ease .1s both;
+        }
+
+        .cloud-hero h1 span {
+            color: #f41007;
+            display: block;
+        }
+
+        .cloud-hero-description {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 490px;
+            animation: fadeUp .9s ease .2s both;
+        }
+
+        .cloud-hero-visual {
+            position: relative;
+            width: 100%;
+            min-height: 430px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: visualReveal 1.2s ease both;
+        }
+
+        .cloud-visual-glow {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: rgba(244, 16, 7, .17);
+            filter: blur(70px);
+            animation: glowPulse 4s infinite alternate;
+        }
+
+        .cloud-main-icon {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            width: 190px;
+            height: 125px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 100px;
+            filter: drop-shadow(0 0 22px rgba(244, 16, 7, .8));
+            animation: cloudFloat 4s ease-in-out infinite;
+        }
+
+        .cloud-main-icon i {
+            color: #f41007;
+        }
+
+        .cloud-data-line {
+            position: absolute;
+            width: 2px;
+            height: 90px;
+            top: 135px;
+            left: 50%;
+            background: linear-gradient(transparent, #f41007, transparent);
+            box-shadow: 0 0 12px #f41007;
+        }
+
+        .cloud-server-group {
+            position: absolute;
+            bottom: 35px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 13px;
+            perspective: 800px;
+        }
+
+        .cloud-server {
+            width: 100px;
+            height: 180px;
+            position: relative;
+            padding: 15px 10px;
+            background: linear-gradient(135deg, #303030, #090909 65%);
+            border: 1px solid #6b2525;
+            border-radius: 5px;
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, .8),
+                inset 0 0 20px rgba(244, 16, 7, .1);
+            transform: skewY(-3deg);
+            animation: serverFloat 4s ease-in-out infinite;
+        }
+
+        .cloud-server:nth-child(2) {
+            height: 220px;
+            animation-delay: .3s;
+        }
+
+        .cloud-server:nth-child(3) {
+            height: 190px;
+            animation-delay: .6s;
+        }
+
+        .cloud-server:nth-child(4) {
+            height: 155px;
+            animation-delay: .9s;
+        }
+
+        .server-light {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            height: 30px;
+            margin-bottom: 8px;
+            padding: 0 6px;
+            border: 1px solid #333;
+            background: #101010;
+            border-radius: 3px;
+        }
+
+        .server-light span {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #f41007;
+            box-shadow: 0 0 7px #f41007;
+        }
+
+        .server-light span:nth-child(2) {
+            background: #e9a12c;
+            box-shadow: 0 0 6px #e9a12c;
+        }
+
+        .server-light span:nth-child(3) {
+            background: #55c98c;
+            box-shadow: 0 0 6px #55c98c;
+        }
+
+        .server-slot {
+            width: 100%;
+            height: 8px;
+            background: #1d1d1d;
+            border: 1px solid #363636;
+            margin-top: 8px;
+            border-radius: 2px;
+        }
+
+        .cloud-floating-label {
+            position: absolute;
+            z-index: 5;
+            padding: 12px 15px;
+            background: rgba(15, 15, 15, .9);
+            border: 1px solid rgba(244, 16, 7, .4);
+            box-shadow: 0 0 25px rgba(244, 16, 7, .12);
+            border-radius: 6px;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            animation: labelFloat 4s ease-in-out infinite;
+        }
+
+        .cloud-floating-label i {
+            color: #f41007;
+            margin-right: 7px;
+        }
+
+        .cloud-label-one {
+            top: 90px;
+            left: 0;
+        }
+
+        .cloud-label-two {
+            right: 0;
+            top: 185px;
+            animation-delay: .7s;
+        }
+
+        .cloud-label-three {
+            bottom: 15px;
+            left: 7%;
+            animation-delay: 1.2s;
+        }
+
+
+        .cloud-partners {
+            position: relative;
+            width: 100%;
+            padding: 35px 7%;
+            background: radial-gradient(ellipse at 50% 0%, rgb(0 0 0 / 12%), #ee050500 65%), #000000;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .cloud-section-heading {
+            max-width: 700px;
+            margin: 0 auto 35px;
+        }
+
+        .cloud-section-heading small {
+            color: #f41007;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .cloud-section-heading h2 {
+            font-size: 34px;
+            font-weight: 800;
+            margin: 12px 0;
+            text-transform: uppercase;
+        }
+
+        .cloud-section-heading p {
+            color: #777;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .cloud-partner-grid {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+        }
+
+        .cloud-partner {
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            background: linear-gradient(110deg, #210909, #130606);
+            border: 1px solid rgba(244, 16, 7, .15);
+            transition: .35s ease;
+            border-radius: 8px;
+        }
+
+        .cloud-partner:hover {
+            background: #f41007;
+            box-shadow: 0 8px 25px rgba(244, 16, 7, .2);
+        }
+
+        .cloud-partner i {
+            color: #f41007;
+            font-size: 20px;
+            transition: .3s;
+        }
+
+        .cloud-partner:hover i {
+            color: #fff;
+        }
+
+        .cloud-partner span {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+
+        .cloud-partner:hover span {
+            color: #fff;
+        }
+
+        .cloud-services {
+            position: relative;
+            width: 100%;
+            padding: 50px 7% 50px;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 0% 60%, rgba(244, 16, 7, .1), transparent 35%),
+                #050505;
+        }
+
+        .cloud-services::before {
+            content: "";
+            position: absolute;
+            left: -80px;
+            top: 50px;
+            width: 240px;
+            height: 240px;
+            border: 1px solid rgba(244, 16, 7, .1);
+            border-radius: 50%;
+            box-shadow:
+                0 0 0 25px rgba(244, 16, 7, .02),
+                0 0 0 50px rgba(244, 16, 7, .02);
+        }
+
+        .cloud-services .cloud-section-heading {
+            margin-bottom: 45px;
+        }
+
+        .cloud-services-grid {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .cloud-service-card {
+            position: relative;
+            min-height: 340px;
+            background: linear-gradient(145deg, #1a0909, #090909 65%);
+            border: 1px solid #292020;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: .4s ease;
+        }
+
+        .cloud-service-card:hover {
+            transform: translateY(-9px);
+            border-color: #f41007;
+            box-shadow: 0 15px 40px rgba(244, 16, 7, .12);
+        }
+
+        .cloud-card-visual {
+            height: 175px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background:
+                radial-gradient(circle, rgba(244, 16, 7, .22), transparent 65%),
+                linear-gradient(130deg, #260b0b, #0c0505);
+        }
+
+        .cloud-card-visual i {
+            position: relative;
+            z-index: 2;
+            color: #f41007;
+            font-size: 65px;
+            filter: drop-shadow(0 0 18px rgba(244, 16, 7, .65));
+            transition: .4s ease;
+        }
+
+        .cloud-service-card:hover .cloud-card-visual i {
+            transform: scale(1.15) rotate(-5deg);
+        }
+
+        .cloud-card-content {
+            padding: 23px;
+        }
+
+        .cloud-card-content small {
+            color: #f41007;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .cloud-card-content h3 {
+            font-size: 14px;
+            margin: 10px 0;
+            font-weight: 700;
+        }
+
+        .cloud-card-content p {
+            color: #f41007;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .cloud-card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+            margin-top: 17px;
+            font-size: 10px;
+            font-weight: 800;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .cloud-card-link i {
+            color: #f41007;
+            transition: .3s;
+        }
+
+        .cloud-card-link:hover i {
+            transform: translateX(5px);
+        }
+
+        /* =========================
+           CAPABILITIES SECTION
+        ========================= */
+
+        .cloud-capabilities {
+            padding: 35px 7%;
+            background: #000;
+        }
+
+        .cloud-capabilities-inner {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .cloud-capabilities-content small {
+            color: #f41007;
+            font-size: 10px;
+            letter-spacing: 3px;
+            font-weight: 800;
+        }
+
+        .cloud-capabilities-content h2 {
+            font-size: clamp(27px, 3vw, 40px);
+            line-height: 1.2;
+            margin: 15px 0;
+            font-weight: 700;
+        }
+
+        .cloud-capabilities-content h2 span {
+            color: #f41007;
+        }
+
+        .cloud-capabilities-content p {
+            color: #999;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .cloud-capability-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 13px;
+        }
+
+        .cloud-capability-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 15px;
+            background: rgba(255, 255, 255, .035);
+            border: 1px solid rgba(255, 255, 255, .07);
+            transition: .3s;
+        }
+
+        .cloud-capability-item:hover {
+            border-color: #f41007;
+            background: rgba(244, 16, 7, .08);
+        }
+
+        .cloud-capability-item i {
+            color: #f41007;
+            font-size: 19px;
+        }
+
+        .cloud-capability-item span {
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+
+        .cloud-cta {
+            position: relative;
+            padding: 35px 7%;
+            text-align: center;
+            background:
+                radial-gradient(ellipse at center, rgba(244, 16, 7, .2), transparent 65%),
+                #080303;
+        }
+
+        .cloud-cta h2 {
+            font-size: clamp(25px, 4vw, 40px);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .cloud-cta h2 span {
+            color: #f41007;
+        }
+
+        .cloud-cta p {
+            max-width: 650px;
+            margin: 0 auto;
+            color: #999;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .cloud-cta {
+            margin-top: 25px;
+        }
+
+        .cloud-reveal {
+            opacity: 0;
+            translate: 0 35px;
+            filter: blur(4px);
+
+            transition:
+                opacity .8s ease,
+                translate .8s cubic-bezier(.2, .7, .2, 1),
+                filter .8s ease;
+
+            transition-delay: var(--delay, 0ms);
+        }
+
+        .cloud-reveal.visible {
+            opacity: 1;
+            translate: 0 0;
+            filter: blur(0);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes visualReveal {
+            from {
+                opacity: 0;
+                transform: translateX(40px) scale(.94);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        @keyframes cloudFloat {
+
+            0%,
+            100% {
+                transform: translate(-50%, 0);
+            }
+
+            50% {
+                transform: translate(-50%, -12px);
+            }
+        }
+
+        @keyframes serverFloat {
+
+            0%,
+            100% {
+                translate: 0 0;
+            }
+
+            50% {
+                translate: 0 -8px;
+            }
+        }
+
+        @keyframes labelFloat {
+
+            0%,
+            100% {
+                translate: 0 0;
+            }
+
+            50% {
+                translate: 0 -9px;
+            }
+        }
+
+        @keyframes glowPulse {
+            from {
+                opacity: .5;
+                scale: .9;
+            }
+
+            to {
+                opacity: 1;
+                scale: 1.1;
+            }
+        }
+
+        @keyframes scrollDown {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(15px);
+                opacity: 0;
+            }
+        }
+
+        @keyframes rotateCircle {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* =========================
+           TABLET
+        ========================= */
+
+        @media(max-width: 1024px) {
+
+            .cloud-hero {
+                padding: 80px 5%;
+                min-height: 600px;
+            }
+
+            .cloud-hero-container {
+                gap: 10px;
+            }
+
+            .cloud-hero h1 {
+                font-size: 48px;
+            }
+
+            .cloud-server {
+                width: 75px;
+            }
+
+            .cloud-partner-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .cloud-services-grid {
+                gap: 14px;
+            }
+
+            .cloud-service-card {
+                min-height: 330px;
+            }
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media(max-width: 768px) {
+
+            .cloud-hero {
+                min-height: auto;
+                padding: 75px 6% 55px;
+            }
+
+            .cloud-hero-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .cloud-hero-content {
+                text-align: center;
+                margin: auto;
+            }
+
+            .cloud-hero h1 {
+                font-size: 37px;
+                letter-spacing: -1px;
+            }
+
+            .cloud-hero-description {
+                font-size: 12px;
+                margin: auto;
+            }
+
+            .cloud-hero-visual {
+                min-height: 340px;
+                margin-top: 5px;
+            }
+
+            .cloud-main-icon {
+                font-size: 75px;
+                top: 5px;
+            }
+
+            .cloud-data-line {
+                top: 105px;
+                height: 65px;
+            }
+
+            .cloud-server-group {
+                bottom: 25px;
+                gap: 8px;
+            }
+
+            .cloud-server {
+                width: 65px;
+                height: 130px;
+                padding: 10px 6px;
+            }
+
+            .cloud-server:nth-child(2) {
+                height: 160px;
+            }
+
+            .cloud-server:nth-child(3) {
+                height: 140px;
+            }
+
+            .cloud-server:nth-child(4) {
+                height: 115px;
+            }
+
+            .server-light {
+                height: 22px;
+                margin-bottom: 5px;
+            }
+
+            .server-slot {
+                margin-top: 6px;
+                height: 6px;
+            }
+
+            .cloud-floating-label {
+                font-size: 8px;
+                padding: 9px;
+            }
+
+            .cloud-label-one {
+                top: 65px;
+                left: 0;
+            }
+
+            .cloud-label-two {
+                top: 145px;
+                right: 0;
+            }
+
+            .cloud-label-three {
+                bottom: 5px;
+                left: 0;
+            }
+
+            .cloud-partners {
+                padding: 55px 5%;
+            }
+
+            .cloud-section-heading h2 {
+                font-size: 23px;
+            }
+
+            .cloud-partner-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 9px;
+            }
+
+            .cloud-partner {
+                min-height: 60px;
+                padding: 10px;
+            }
+
+            .cloud-partner span {
+                font-size: 10px;
+            }
+
+            .cloud-partner i {
+                font-size: 17px;
+            }
+
+            .cloud-services {
+                padding: 65px 5%;
+            }
+
+            .cloud-services-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .cloud-service-card {
+                min-height: auto;
+            }
+
+            .cloud-card-visual {
+                height: 160px;
+            }
+
+            .cloud-card-content {
+                padding: 20px;
+            }
+
+            .cloud-capabilities {
+                padding: 30px 5%;
+            }
+
+            .cloud-capabilities-inner {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .cloud-capability-list {
+                grid-template-columns: 1fr 1fr;
+                gap: 9px;
+            }
+
+            .cloud-capability-item {
+                padding: 13px 10px;
+                gap: 8px;
+            }
+
+            .cloud-capability-item span {
+                font-size: 9px;
+            }
+
+            .cloud-capability-item i {
+                font-size: 16px;
+            }
+
+            .cloud-cta {
+                padding: 35px 6%;
+            }
+
+            .vip-section {
+                padding: 55px 5% 60px;
+            }
+
+            .section-heading {
+                margin-bottom: 25px;
+            }
+
+            .section-heading h2 {
+                font-size: 25px;
+            }
+
+            .section-heading p {
+                font-size: 11px;
+            }
+
+            .vip-container {
+                padding: 15px;
+                border-radius: 18px;
+            }
+
+            .vip-cards {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .vip-card-image {
+                height: 190px;
+            }
+
+            .vip-card-info {
+                padding: 15px 10px;
+            }
+
+            .vip-card:nth-child(1),
+            .vip-card:nth-child(3) {
+                transform: rotate(0deg);
+            }
+
+            .vip-card:nth-child(1):hover,
+            .vip-card:nth-child(3):hover {
+                transform: translateY(-5px);
+            }
+
+            .cloud-reveal {
+                translate: 0 22px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cloud-reveal {
+                opacity: 1;
+                translate: none;
+                filter: none;
+                transition: none;
+            }
+        }
+
+        @media(max-width: 380px) {
+
+            .cloud-hero h1 {
+                font-size: 31px;
+            }
+
+            .cloud-hero-visual {
+                min-height: 300px;
+            }
+
+            .cloud-server {
+                width: 55px;
+            }
+
+            .cloud-partner span {
+                font-size: 9px;
+            }
+
+            .cloud-capability-list {
+                grid-template-columns: 1fr;
+            }
+
+            .cloud-service-card:nth-child(1),
+            .cloud-service-card:nth-child(3) {
+                transform: rotate(0);
+            }
+
+            .cloud-service-card:nth-child(1):hover,
+            .cloud-service-card:nth-child(3):hover {
+                transform: translateY(-5px);
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+
+            .cloud-reveal {
+                opacity: 1;
+                transform: none;
+                filter: none;
+            }
+        }
+
+        .cloud-primary-btn {
+            background: #f41007;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 4px;
+            color: #fff;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: block;
+            margin-top: 14px;
+            text-decoration: none;
+        }
+
+        .vip-section {
+            position: relative;
+            padding: 50px 5% 45px;
+            overflow: hidden;
+            background: linear-gradient(181deg, rgba(0, 0, 0, 0.95) 0%, rgb(147 2 2 / 25%) 40%, rgb(0 0 0 / 0%) 100%), linear-gradient(2deg, #000000 0%, #080000 35%);
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .section-heading small {
+            display: block;
+            color: #f41007;
+            font-size: 10px;
+            letter-spacing: 3px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .section-heading p {
+            max-width: 570px;
+            margin: 12px auto 0;
+            color: #96919e;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .vip-container {
+            position: relative;
+            max-width: 1150px;
+            margin: auto;
+            padding: 32px;
+            border-radius: 24px;
+            background: linear-gradient(2deg, #000000, #830400);
+        }
+
+        .vip-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .vip-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 13px;
+            background: #000;
+            transition: transform 0.35s ease;
+        }
+
+        .vip-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .vip-card-image {
+            width: 100%;
+            height: 230px;
+            overflow: hidden;
+        }
+
+        .vip-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .vip-card:hover .vip-card-image img {
+            transform: scale(1.07);
+        }
+
+        .vip-card-info {
+            padding: 18px 15px 20px;
+            text-align: center;
+        }
+
+        .vip-card-info h3 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .vip-card-info p {
+            color: #f41007;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .vip-card:nth-child(1) {
+            transform: rotate(-4deg);
+        }
+
+        .vip-card:nth-child(3) {
+            transform: rotate(4deg);
+        }
+
+        .vip-card:nth-child(1):hover {
+            transform: rotate(-4deg) translateY(-8px);
+        }
+
+        .vip-card:nth-child(3):hover {
+            transform: rotate(4deg) translateY(-8px);
+        }
+
+        /* Opposite slope for first and third cards */
+        .cloud-service-card:nth-child(1) {
+            transform: rotate(-4deg);
+            box-shadow: 0 15px 40px rgb(255 44 44 / 35%);
+        }
+
+        .cloud-service-card:nth-child(3) {
+            transform: rotate(4deg);
+            box-shadow: 0 15px 40px rgb(255 44 44 / 35%);
+        }
+
+        /* Smooth hover effect */
+        .cloud-service-card {
+            transition: transform 0.3s ease;
+        }
+
+        .cloud-service-card:nth-child(1):hover {
+            transform: rotate(-4deg) translateY(-8px);
+        }
+
+        .cloud-service-card:nth-child(3):hover {
+            transform: rotate(4deg) translateY(-8px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         HERO SECTION
+    ========================= -->
+
+    <section class="entertainment-hero">
+
+        <picture class="entertainment-hero-bg">
+            <source media="(max-width: 768px)" srcset="https://cdn.phototourl.com/anon/2026-11-30-a6f7f61d-5866-4c49-b5f5-d5f7f18145b5.png">
+
+            <img src="https://cdn.phototourl.com/anon/2026-11-30-1cdf54f5-1d0f-47ae-939a-b6f59c875239.png" alt="Luxury home cinema and entertainment room">
+        </picture>
+
+        <div class="entertainment-hero-content">
+
+            <p class="entertainment-eyebrow">
+                SMART Digital Services
+            </p>
+
+            <h1>
+                Wider Technology
+                <span>Environment</span>
+            </h1>
+
+            <p class="entertainment-hero-description">
+Connects modern technologies and digital tools into one seamless ecosystem.
+Improves business efficiency, flexibility, and innovation.            </p>
+
+        </div>
+    </section>
+
+    <!-- =========================
+         VIP ROOMS
+    ========================== -->
+
+    <section class="vip-section" id="vip-rooms">
+
+        <div class="section-heading">
+            <small>Cloud Power. Business Growth.</small>
+            <h2>Leading Cloud Platforms for Business Growth</h2>
+            <p>
+                A company does not need to use all three platforms. The right platform is selected based on project
+                requirements, budget, security, existing systems and future growth.
+            </p>
+        </div>
+
+        <div class="vip-container">
+
+            <div class="vip-cards">
+
+                <article class="vip-card">
+                    <div class="vip-card-image">
+                        <img src="https://cdn.phototourl.com/anon/2026-11-30-425bb79c-be73-4001-b89d-44be15cf00cf.jpg" alt="Luxury home entertainment lounge">
+                    </div>
+
+                    <div class="vip-card-info">
+                        <h3>AWS</h3>
+                        <p>AWS (Amazon Web Services) is a cloud computing platform used to host websites, store data,
+                            manage servers, and run applications securely. It helps businesses scale their services,
+                            improve performance, and reduce infrastructure costs.</p>
+                    </div>
+                </article>
+
+                <article class="vip-card">
+                    <div class="vip-card-image">
+                        <img src="https://cdn.phototourl.com/anon/2026-11-30-38366816-17a0-4526-94f2-891216c25730.webp" alt="Private home theatre">
+                    </div>
+
+                    <div class="vip-card-info">
+                        <h3>Microsoft Azure</h3>
+                        <p>Microsoft Azure provides cloud-based services for application hosting, data storage, server
+                            management, and business operations, helping organisations achieve better security,
+                            flexibility, and scalability.</p>
+                    </div>
+                </article>
+
+                <article class="vip-card">
+                    <div class="vip-card-image">
+                        <img src="https://cdn.phototourl.com/anon/2026-11-30-ef598486-e1d6-4f4a-8d42-7841bd17812e.jpg" alt="Modern smart entertainment room">
+                    </div>
+
+                    <div class="vip-card-info">
+                        <h3>Google Cloud services</h3>
+                        <p>Offers cloud-based solutions for data storage, application hosting, AI, and analytics,
+                            helping businesses improve performance, scalability, and operational efficiency.</p>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <section class="cloud-hero" id="cloud-home">
+
+        <div class="cloud-hero-container">
+            <!-- CSS CLOUD AND SERVER VISUAL -->
+
+            <div class="cloud-hero-visual">
+
+                <div class="cloud-visual-glow"></div>
+
+                <div class="cloud-floating-label cloud-label-one">
+                    <i class="fa-solid fa-cloud"></i>
+                    CLOUD INFRASTRUCTURE
+                </div>
+
+                <div class="cloud-floating-label cloud-label-two">
+                    <i class="fa-solid fa-code-branch"></i>
+                    CI/CD AUTOMATION
+                </div>
+
+                <div class="cloud-floating-label cloud-label-three">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    SECURE DEPLOYMENT
+                </div>
+
+                <div class="cloud-main-icon">
+                    <i class="fa-solid fa-cloud"></i>
+                </div>
+
+                <div class="cloud-data-line"></div>
+
+                <div class="cloud-server-group">
+
+                    <div class="cloud-server">
+                        <div class="server-light">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="server-slot"></div>
+                        <div class="server-slot"></div>
+                        <div class="server-slot"></div>
+                        <div class="server-slot"></div>
+                    </div>
+
+                    <div class="cloud-server">
+                        <div class="server-light">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="server-slot"></div>
+                        <div class="server-slot"></div>
+                        <div class="server-slot"></div>
+                        <div class="server-slot"></div>
+                        <div class="server-slot"></div>
+                    </div>
+
+                    <div class="cloud-server">
+                        <div class="server-light">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="server-slot"></div>
+                        <div class="server-slot"></div>
+                        <div class="server-slot"></div>
+                        <div class="server-slot"></div>
+                    </div>
+
+                    <div class="cloud-server">
+                        <div class="server-light">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="server-slot"></div>
+                        <div class="server-slot"></div>
+                        <div class="server-slot"></div>
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="cloud-hero-content">
+                <h1>
+                    CLOUD COMPUTING
+                    <span>& DEVOPS</span>
+                </h1>
+
+                <p class="cloud-hero-description">
+                    Build, deploy and manage powerful cloud environments
+                    with modern DevOps practices. We help businesses
+                    improve scalability, automate operations and maintain
+                    reliable digital infrastructure.
+                </p>
+
+            </div>
+
+
+
+
+        </div>
+
+        <div class="cloud-scroll-indicator">
+            <span></span>
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         TECHNOLOGY PARTNERS
+    ========================= -->
+
+    <section class="cloud-partners">
+
+        <div class="cloud-section-heading cloud-reveal">
+
+            <small>POWERED BY LEADING PLATFORMS</small>
+
+            <h2>Our Cloud Ecosystem</h2>
+
+            <p>
+                Build on trusted cloud technologies and infrastructure
+                platforms to support your business operations.
+            </p>
+
+        </div>
+
+
+        <div class="cloud-partner-grid">
+
+            <div class="cloud-partner cloud-reveal">
+                <i class="fa-brands fa-aws"></i>
+                <span>AWS</span>
+            </div>
+
+            <div class="cloud-partner cloud-reveal">
+                <i class="fa-brands fa-microsoft"></i>
+                <span>MICROSOFT AZURE</span>
+            </div>
+
+            <div class="cloud-partner cloud-reveal">
+                <i class="fa-brands fa-google"></i>
+                <span>GOOGLE CLOUD</span>
+            </div>
+
+            <div class="cloud-partner cloud-reveal">
+                <i class="fa-brands fa-docker"></i>
+                <span>DOCKER</span>
+            </div>
+
+            <div class="cloud-partner cloud-reveal">
+                <i class="fa-brands fa-linux"></i>
+                <span>LINUX</span>
+            </div>
+
+            <div class="cloud-partner cloud-reveal">
+                <i class="fa-solid fa-gears"></i>
+                <span>JENKINS</span>
+            </div>
+
+            <div class="cloud-partner cloud-reveal">
+                <i class="fa-solid fa-cubes"></i>
+                <span>KUBERNETES</span>
+            </div>
+
+            <div class="cloud-partner cloud-reveal">
+                <i class="fa-brands fa-github"></i>
+                <span>GITHUB</span>
+            </div>
+
+            <div class="cloud-partner cloud-reveal">
+                <i class="fa-solid fa-code-branch"></i>
+                <span>GITLAB</span>
+            </div>
+
+            <div class="cloud-partner cloud-reveal">
+                <i class="fa-solid fa-server"></i>
+                <span>SERVER INFRASTRUCTURE</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CLOUD SERVICES
+    ========================= -->
+
+    <section class="cloud-services" id="cloud-services">
+        <div class="cloud-section-heading cloud-reveal">
+            <small>WHAT WE DELIVER</small>
+            <h2>Cloud Solutions Built for Performance</h2>
+            <p>
+                From cloud architecture to automated deployment,
+                we create reliable infrastructure that supports
+                your business at every stage.
+            </p>
+        </div>
+
+        <div class="cloud-services-grid">
+
+            <!-- CARD 1 -->
+
+            <div class="cloud-service-card cloud-reveal">
+                <div class="cloud-card-visual">
+                    <img src="https://cdn.phototourl.com/anon/2026-11-30-7659db5f-4f0b-4004-8e39-9d58f245a3d4.jpg">
+                </div>
+                <div class="cloud-card-content">
+                    <h3>Cloud Architecture & Migration</h3>
+                    <p>
+                        Design and deploy cloud environments, migrate
+                        existing systems and build flexible infrastructure
+                        using AWS, Microsoft Azure and Google Cloud.
+                    </p>
+                </div>
+            </div>
+
+            <!-- CARD 2 -->
+
+            <div class="cloud-service-card cloud-reveal">
+                <div class="cloud-card-visual">
+                     <img src="https://cdn.phototourl.com/anon/2026-11-30-98d1dac5-7eb8-48fe-995b-bf985c52abb2.jpg">
+                </div>
+                <div class="cloud-card-content">
+                    <h3>Administration & Monitoring</h3>
+                    <p>
+                        Manage server environments through continuous
+                        monitoring, performance optimisation and
+                        infrastructure administration.
+                    </p>
+                </div>
+            </div>
+
+            <!-- CARD 3 -->
+
+            <div class="cloud-service-card cloud-reveal">
+                <div class="cloud-card-visual">
+                    <img src="https://cdn.phototourl.com/anon/2026-11-30-5cab996c-8fd6-437d-99fa-02abbf2036cc.jpg">
+                </div>
+                <div class="cloud-card-content">
+                    <h3>CI/CD & Infrastructure Automation</h3>
+                    <p>
+                        Automate software delivery with CI/CD pipelines,
+                        container platforms and infrastructure automation
+                        for faster and more consistent deployments.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+         ADDITIONAL CAPABILITIES
+    ========================= -->
+
+    <section class="cloud-capabilities" id="cloud-capabilities">
+
+        <div class="cloud-capabilities-inner">
+
+            <div class="cloud-capabilities-content cloud-reveal">
+
+                <small>RELIABILITY & CONTINUITY</small>
+
+                <h2>
+                    Built for
+                    <span>Secure & Scalable</span>
+                    Operations
+                </h2>
+
+                <p>
+                    Keep your cloud infrastructure efficient, protected
+                    and ready for future growth with continuous monitoring,
+                    reliable backup solutions and regular cloud cost reviews.
+                </p>
+
+
+            </div>
+
+
+            <div class="cloud-capability-list">
+
+                <div class="cloud-capability-item cloud-reveal">
+                    <i class="fa-solid fa-database"></i>
+                    <span>Cloud Backup & Recovery</span>
+                </div>
+
+                <div class="cloud-capability-item cloud-reveal">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Infrastructure Security</span>
+                </div>
+
+                <div class="cloud-capability-item cloud-reveal">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Performance Optimisation</span>
+                </div>
+
+                <div class="cloud-capability-item cloud-reveal">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Cloud Cost Reviews</span>
+                </div>
+
+                <div class="cloud-capability-item cloud-reveal">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <span>Disaster Recovery</span>
+                </div>
+
+                <div class="cloud-capability-item cloud-reveal">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>Continuous Monitoring</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FINAL CTA
+    ========================= -->
+
+    <section class="cloud-cta" id="cloud-contact">
+
+        <div class="cloud-reveal">
+
+            <h2>
+                Ready to Build Your
+                <span>Cloud Future?</span>
+            </h2>
+
+            <p>
+                Transform your infrastructure with scalable cloud
+                architecture, automated workflows and reliable DevOps
+                solutions designed around your business needs.
+            </p>
+
+            <a href="mailto:info@example.com" class="cloud-primary-btn">
+                Tell us your Requirement
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         SCROLL ANIMATION
+    ========================= -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // Elements that should reveal while scrolling
+            const revealSections = [
+                ".cloud-hero-container > *",
+                ".vip-section .section-heading",
+                ".vip-section .vip-container",
+                ".cloud-partners .cloud-section-heading",
+                ".cloud-partner",
+                ".cloud-services .cloud-section-heading",
+                ".cloud-service-card",
+                ".cloud-capabilities-inner > *",
+                ".cloud-capability-item",
+                ".cloud-cta > *"
+            ];
+
+            // Add reveal class automatically
+            document.querySelectorAll(revealSections.join(",")).forEach(element => {
+                element.classList.add("cloud-reveal");
+            });
+
+            // Scroll reveal observer
+            const cloudRevealObserver = new IntersectionObserver(
+                (entries, observer) => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add("visible");
+
+                            observer.unobserve(entry.target);
+                        }
+
+                    });
+
+                },
+                {
+                    threshold: 0.12
+                }
+            );
+
+            // Observe all reveal elements
+            document.querySelectorAll(".cloud-reveal").forEach((element, index) => {
+
+                element.style.setProperty(
+                    "--delay",
+                    `${(index % 4) * 100}ms`
+                );
+
+                cloudRevealObserver.observe(element);
+
+            });
+
+        });
+    </script>
+</body>
+
+</html>

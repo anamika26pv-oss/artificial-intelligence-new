@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>infra</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background: #000;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .infra-page {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            background: #000;
+        }
+
+
+        .infra-banner {
+            position: relative;
+            width: 100%;
+            min-height: 500px;
+            height: 39.6vw;
+            max-height: 713px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .infra-banner-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .infra-banner-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+        }
+
+        .infra-banner-content {
+            position: relative;
+            z-index: 2;
+            width: 70%;
+            max-width: 650px;
+            padding: 60px 0 60px 7%;
+        }
+
+        .infra-banner-eyebrow {
+            color: #f41007;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .infra-banner-content h1 {
+            font-size: 40px;
+            line-height: 1.08;
+            font-weight: 700;
+            letter-spacing: -2px;
+            margin-bottom: 22px;
+        }
+
+        .infra-banner-content h1 span {
+            display: block;
+            color: #f41007;
+        }
+
+        .infra-banner-description {
+            color: #c5c1cd;
+            font-size: 15px;
+            line-height: 1.8;
+            background: rgba(255, 255, 255, .035);
+            backdrop-filter: blur(2px) saturate(180%);
+            border: 1px solid rgb(255 0 0 / 32%);
+            border-radius: 12px;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, .2), inset 0 -1px 1px rgba(255, 255, 255, .05), 0 8px 32px rgba(0, 0, 0, .15);
+            padding: 20px;
+        }
+
+        .infra-reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition:
+                opacity 0.8s ease,
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .infra-reveal.infra-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        .infra-section,
+        .infra-section * {
+            box-sizing: border-box;
+        }
+
+        .infra-services {
+            position: relative;
+            width: 100%;
+            padding: 30px 7%;
+            overflow: hidden;
+            isolation: isolate;
+            background: radial-gradient(ellipse at 10% 15%, rgba(244, 16, 7, 0.09), transparent 35%), #050505;
+        }
+
+        .infra-section-container {
+            width: 100%;
+            max-width: 1450px;
+            margin: 0 auto;
+        }
+
+
+        /* HEADING */
+
+        .infra-section-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 45px;
+            margin-bottom: 55px;
+        }
+
+        .infra-heading-left {
+            flex: 1;
+        }
+
+        .infra-section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: #f41007;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 18px;
+        }
+
+        .infra-label-line {
+            width: 32px;
+            height: 2px;
+            background: #f41007;
+        }
+
+        .infra-section-title {
+            color: #fff;
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -1.8px;
+        }
+
+        .infra-section-title span {
+            color: #f41007;
+        }
+
+        .infra-section-desc {
+            width: 42%;
+            max-width: 470px;
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.9;
+            padding-left: 22px;
+            border-left: 2px solid rgba(244, 16, 7, 0.7);
+        }
+
+
+        .infra-service-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .infra-service-card {
+            position: relative;
+            min-width: 0;
+            overflow: hidden;
+            border-radius: 14px;
+            transition:
+                transform 0.4s ease,
+                border-color 0.4s ease,
+                box-shadow 0.4s ease;
+        }
+
+        .infra-service-card:hover {
+            transform: translateY(-9px);
+            border-color: rgba(244, 16, 7, 0.7);
+            box-shadow: 0 15px 40px rgba(244, 16, 7, 0.12);
+        }
+
+
+        /* IMAGE */
+
+        .infra-service-image {
+            position: relative;
+            width: 100%;
+            height: 230px;
+            overflow: hidden;
+            background: #171717;
+        }
+
+        .infra-service-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .infra-service-card:hover .infra-service-image img {
+            transform: scale(1.09);
+        }
+
+        .infra-image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg,
+                    rgba(0, 0, 0, 0.05) 20%,
+                    rgba(0, 0, 0, 0.75) 100%);
+        }
+
+
+        .infra-service-info {
+            position: relative;
+            padding: 25px 22px 20px;
+            background: linear-gradient(180deg, rgb(255 0 0 / 74%), rgb(0 0 0 / 95%));
+        }
+
+        .infra-service-info h3 {
+            color: #fff;
+            font-size: 19px;
+            font-weight: 650;
+            line-height: 1.4;
+            margin-bottom: 6px;
+        }
+
+        .infra-service-info p {
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+
+        .infra-service-card:hover {
+            color: #f41007;
+            transform: translate(3px, -3px);
+        }
+
+
+        /* SCROLL REVEAL */
+
+        .infra-reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition:
+                opacity 0.8s ease,
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .infra-reveal.infra-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .it-support-section {
+            position: relative;
+            width: 100%;
+            padding: 100px 7%;
+            background:
+                radial-gradient(circle at 90% 10%,
+                    rgba(244, 16, 7, 0.08),
+                    transparent 32%),
+                #050505;
+            overflow: hidden;
+        }
+
+        .it-support-container {
+            width: 100%;
+            max-width: 1450px;
+            margin: auto;
+        }
+
+        /* HEADING */
+
+        .it-support-heading {
+            max-width: 760px;
+            margin-bottom: 55px;
+        }
+
+        .it-support-label {
+            display: inline-block;
+            color: #f41007;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 17px;
+        }
+
+        .it-support-heading h2 {
+            color: #fff;
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -1.5px;
+            margin-bottom: 18px;
+        }
+
+        .it-support-heading h2 span {
+            color: #f41007;
+        }
+
+        .it-support-heading>p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 650px;
+        }
+
+
+        .it-support-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
+        }
+
+        .it-support-card {
+            min-width: 0;
+            background: #101010;
+            border: 1px solid rgb(252 83 83 / 28%);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: .4s ease;
+        }
+
+        .it-support-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(244, 16, 7, 0.65);
+            box-shadow: 0 15px 40px rgba(244, 16, 7, 0.10);
+        }
+
+
+        .it-support-image {
+            position: relative;
+            width: 100%;
+            height: 260px;
+            overflow: hidden;
+            background: #171717;
+        }
+
+        .it-support-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .7s ease;
+        }
+
+        .it-support-card:hover .it-support-image img {
+            transform: scale(1.06);
+        }
+
+        .it-support-image::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg,
+                    transparent 45%,
+                    rgba(0, 0, 0, .75));
+        }
+
+
+
+        .it-support-content {
+            padding: 30px;
+            background: #000;
+        }
+
+        .it-support-category {
+            display: block;
+            color: #f41007;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .it-support-content h3 {
+            color: #fff;
+            font-size: 23px;
+            line-height: 1.4;
+            margin-bottom: 5px;
+        }
+
+        .it-support-intro {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.6;
+            padding-bottom: 23px;
+            border-bottom: 1px solid rgb(255 0 0 / 25%);
+        }
+
+
+        /* DETAIL BLOCKS */
+
+        .it-support-detail {
+            padding: 15px 0;
+            border-bottom: 1px solid rgb(255 0 0 / 25%);
+        }
+
+        .it-support-detail h4 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .it-support-detail h4 i {
+            color: #f41007;
+            font-size: 15px;
+        }
+
+        .it-support-detail>p {
+            color: #f41007;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .it-support-detail ul {
+            list-style: none;
+            display: grid;
+            gap: 5px;
+        }
+
+        .it-support-detail ul li {
+            position: relative;
+            padding-left: 20px;
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .it-support-detail ul li::before {
+            content: "\f00c";
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: #f41007;
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 11px;
+        }
+
+
+        /* BENEFITS */
+
+        .it-support-benefit {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-top: 22px;
+            padding: 20px;
+            background: linear-gradient(90deg, rgb(132 0 0 / 95%), rgb(0 0 0 / 95%));
+            border-radius: 10px;
+        }
+
+        .it-support-benefit>i {
+            flex-shrink: 0;
+            color: #f41007;
+            font-size: 23px;
+            margin-top: 3px;
+        }
+
+        .it-support-benefit h4 {
+            color: #fff;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .it-support-benefit p {
+            color: #bbb;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+
+        @media (max-width: 768px) {
+
+            .infra-banner {
+                width: 100%;
+                height: 150vw;
+                min-height: 0;
+                max-height: none;
+                align-items: flex-start;
+            }
+
+            .infra-banner-bg {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+            }
+
+            .infra-banner-bg img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                object-position: center top;
+            }
+
+            .infra-banner-content {
+                width: 100%;
+                max-width: 100%;
+                padding: 45px 6% 0;
+            }
+
+            .infra-banner-content h1 {
+                font-size: 34px;
+                line-height: 1.15;
+            }
+
+            .infra-banner-description {
+                font-size: 13px;
+                padding: 16px;
+            }
+
+            .infra-services {
+                padding: 70px 5%;
+            }
+
+            .infra-section-heading {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 22px;
+                margin-bottom: 38px;
+            }
+
+            .infra-section-desc {
+                width: 100%;
+                max-width: 600px;
+                padding-left: 16px;
+            }
+
+            .infra-section-title {
+                font-size: 38px;
+            }
+
+            .infra-service-grid {
+                gap: 18px;
+            }
+
+            .infra-service-image {
+                height: 220px;
+            }
+
+            .infra-service-info {
+                padding: 21px 18px;
+            }
+
+            .infra-service-info h3 {
+                font-size: 17px;
+            }
+
+            .infra-service-info p {
+                font-size: 12px;
+                min-height: 100px;
+            }
+
+            .it-support-section {
+                padding: 70px 5%;
+            }
+
+            .it-support-heading {
+                margin-bottom: 35px;
+            }
+
+            .it-support-heading h2 {
+                font-size: 35px;
+            }
+
+            .it-support-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .it-support-image {
+                height: 280px;
+            }
+        }
+
+
+        /* MOBILE VIEW */
+        @media (max-width: 480px) {
+
+            .infra-banner {
+                height: 150vw;
+                min-height: 0;
+                max-height: none;
+            }
+
+            .infra-banner-bg img {
+                object-fit: contain;
+                object-position: center top;
+            }
+
+            .infra-banner-content {
+                padding: 35px 5% 0;
+            }
+
+            .infra-banner-eyebrow {
+                font-size: 10px;
+                letter-spacing: 2px;
+                margin-bottom: 14px;
+            }
+
+            .infra-banner-content h1 {
+                font-size: 28px;
+                line-height: 1.15;
+                letter-spacing: -1px;
+                margin-bottom: 16px;
+            }
+
+            .infra-banner-description {
+                font-size: 12px;
+                line-height: 1.7;
+                padding: 14px;
+            }
+
+            .infra-services {
+                padding: 55px 5%;
+            }
+
+            .infra-section-heading {
+                gap: 18px;
+                margin-bottom: 30px;
+            }
+
+            .infra-section-label {
+                font-size: 10px;
+                letter-spacing: 2px;
+                margin-bottom: 13px;
+            }
+
+            .infra-label-line {
+                width: 24px;
+            }
+
+            .infra-section-title {
+                font-size: 30px;
+                letter-spacing: -1px;
+            }
+
+            .infra-section-desc {
+                font-size: 12px;
+                line-height: 1.8;
+            }
+
+            .infra-service-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .infra-service-card {
+                border-radius: 10px;
+            }
+
+            .infra-service-image {
+                height: 145px;
+            }
+
+
+            .infra-service-info {
+                padding: 15px 12px;
+            }
+
+            .infra-service-info h3 {
+                font-size: 14px;
+                line-height: 1.4;
+                min-height: 40px;
+                margin-bottom: 9px;
+            }
+
+            .infra-service-info p {
+                font-size: 10px;
+                line-height: 1.7;
+                min-height: 125px;
+            }
+
+            .it-support-section {
+                padding: 55px 5%;
+            }
+
+            .it-support-heading h2 {
+                font-size: 29px;
+                letter-spacing: -1px;
+            }
+
+            .it-support-heading>p {
+                font-size: 12px;
+            }
+
+            .it-support-label {
+                font-size: 10px;
+                letter-spacing: 2px;
+            }
+
+            .it-support-image {
+                height: 190px;
+            }
+
+            .it-support-content {
+                padding: 19px 16px;
+            }
+
+            .it-support-category {
+                font-size: 9px;
+                letter-spacing: 1.3px;
+            }
+
+            .it-support-content h3 {
+                font-size: 19px;
+            }
+
+            .it-support-intro {
+                font-size: 12px;
+            }
+
+            .it-support-detail {
+                padding: 18px 0;
+            }
+
+            .it-support-detail h4 {
+                font-size: 13px;
+            }
+
+            .it-support-detail>p,
+            .it-support-detail ul li {
+                font-size: 11px;
+            }
+
+            .it-support-benefit {
+                padding: 16px;
+                gap: 12px;
+            }
+
+            .it-support-benefit>i {
+                font-size: 19px;
+            }
+
+            .it-support-benefit p {
+                font-size: 11px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .infra-reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+
+
+
+        @media (max-width: 1024px) {
+
+            .infra-services {
+                padding: 80px 5%;
+            }
+
+            .infra-service-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 24px;
+            }
+
+            .infra-service-image {
+                height: 260px;
+            }
+
+            .infra-service-info {
+                padding: 25px;
+            }
+
+            .infra-service-info h3 {
+                min-height: auto;
+            }
+
+            .infra-service-info p {
+                min-height: 75px;
+            }
+
+            .it-support-section {
+                padding: 80px 5%;
+            }
+
+            .it-support-grid {
+                gap: 20px;
+            }
+
+            .it-support-image {
+                height: 220px;
+            }
+
+            .it-support-content {
+                padding: 23px;
+            }
+
+            .it-support-content h3 {
+                font-size: 20px;
+            }
+
+        }
+
+
+
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .infra-reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            .infra-service-card,
+            .infra-service-image img {
+                transition: none;
+            }
+
+        }
+        .infra-delay-1 {
+    transition-delay: 0.1s;
+}
+
+.infra-delay-2 {
+    transition-delay: 0.2s;
+}
+
+.infra-delay-3 {
+    transition-delay: 0.3s;
+}
+
+.infra-delay-4 {
+    transition-delay: 0.4s;
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="infra-page">
+
+
+        <section class="infra-banner">
+
+            <picture class="infra-banner-bg">
+
+                <source media="(max-width: 768px)" srcset="https://cdn.phototourl.com/anon/2026-12-03-034410af-d6a5-4cfe-9f5e-986de918fc89.jpg">
+
+                <img src="https://cdn.phototourl.com/anon/2026-12-03-fa5ee411-4b39-4422-a0de-12c4f4f81154.jpg" alt="infra Surveillance">
+
+            </picture>
+
+            <div class="infra-banner-content infra-reveal ">
+
+                <p class="infra-banner-eyebrow">
+                    Reliable IT Infrastructure Solutions
+                </p>
+
+                <h1>
+                    Building Strong, Scalable
+                    <span>& Secure IT Environments</span>
+                </h1>
+
+                <p class="infra-banner-description infra-reveal">
+                    Establish a dependable IT foundation with professional server, storage and workstation setup,
+                    infrastructure upgrades and proactive maintenance. Ensure business continuity through reliable
+                    backup, recovery, infra monitoring and technical support.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <section class="infra-section infra-services" id="services">
+
+            <div class="infra-section-container">
+
+                <!-- SECTION HEADING -->
+                <div class="infra-section-heading infra-reveal">
+
+                    <div class="infra-heading-left">
+                        <span class="infra-section-label">
+                            <span class="infra-label-line"></span>
+                            WHAT WE CREATE
+                        </span>
+
+                        <h2 class="infra-section-title">
+                            Our <span>Creative Services.</span>
+                        </h2>
+                    </div>
+
+                    <p class="infra-section-desc">
+                        Build a reliable and secure IT environment that keeps your business operations running smoothly
+                        with minimal downtime. Benefit from improved performance, protected data, seamless system
+                        recovery and dependable technical support.
+                    </p>
+
+                </div>
+
+
+                <!-- SERVICE GRID -->
+                <div class="infra-service-grid">
+
+                    <!-- CARD 01 -->
+                    <div class="infra-service-card infra-reveal infra-delay-1">
+
+                        <div class="infra-service-image">
+                            <img src="https://cdn.phototourl.com/anon/2026-12-03-c713375f-46fe-40ef-abd1-4be64f5cb6f6.jpg" alt="netwrk-monitoring">
+
+                            <span class="infra-image-overlay"></span>
+
+                        </div>
+
+                        <div class="infra-service-info infra-reveal">
+
+
+                            <h3>infra Monitoring</h3>
+
+                            <p>
+                                Continuously tracks infra performance, connected devices, traffic and system health to
+                                identify connectivity issues, unusual activity and potential failures
+                            </p>
+
+                        </div>
+                    </div>
+
+
+                    <!-- CARD 02 -->
+                    <div class="infra-service-card infra-reveal infra-delay-2">
+
+                        <div class="infra-service-image">
+                            <img src="https://cdn.phototourl.com/anon/2026-12-03-475c9180-7595-4d01-aa6c-0446a244b050.jpg" alt="workstation installation.">
+
+                            <span class="infra-image-overlay"></span>
+
+                        </div>
+
+                        <div class="infra-service-info infra-reveal">
+
+
+                            <h3>workstation installation</h3>
+
+                            <p>
+                                Setting up and configuring desktop computers, monitors, peripherals, operating systems
+                                and essential business software for employees
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <!-- CARD 03 -->
+                    <div class="infra-service-card infra-reveal infra-delay-3">
+
+                        <div class="infra-service-image">
+                            <img src="https://cdn.phototourl.com/anon/2026-12-03-216d5c54-31a6-431f-b6d4-4de4cb224766.jpg" alt="office-IT">
+
+                            <span class="infra-image-overlay"></span>
+
+                        </div>
+
+                        <div class="infra-service-info infra-reveal">
+
+
+                            <h3>Office IT infrastructure setup</h3>
+
+                            <p>
+                                Establishes and configures essential office technology, including computers, servers,
+                                infraing equipment, printers, connectivity and communication systems
+                            </p>
+
+
+
+                        </div>
+                    </div>
+
+
+                    <!-- CARD 04 -->
+                    <div class="infra-service-card infra-reveal infra-delay-4">
+
+                        <div class="infra-service-image">
+                            <img src="https://cdn.phototourl.com/anon/2026-12-03-ff96682e-b97e-4dc8-9161-b6e75b73869a.jpg" alt="infrastructure auditing">
+
+                            <span class="infra-image-overlay"></span>
+
+                        </div>
+
+                        <div class="infra-service-info infra-reveal">
+
+
+                            <h3>infrastructure auditing</h3>
+
+                            <p>
+                                Provides essential office technology, including computers, servers, infraing devices,
+                                printers, communication systems and reliable connectivity
+                            </p>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="it-support-section">
+
+            <div class="it-support-container">
+
+                <!-- SECTION HEADING -->
+                <div class="it-support-heading">
+                    <span class="it-support-label">RELIABLE IT OPERATIONS</span>
+
+                    <h2>
+                        Protect Your Systems.
+                        <span>Keep Business Running.</span>
+                    </h2>
+
+                    <p>
+                        Maintain reliable business operations with dependable data
+                        protection, system recovery, hardware care and professional
+                        technical support.
+                    </p>
+                </div>
+
+
+                <div class="it-support-grid">
+
+                    <!-- BACKUP & RECOVERY -->
+                    <div class="it-support-card">
+
+                        <div class="it-support-image infra-reveal">
+                            <img src="https://cdn.phototourl.com/anon/2026-12-03-8dcaf7e7-ccf8-4d8e-8f99-05c19a42e56d.jpg" alt="Backup and recovery solutions">
+
+                        </div>
+
+                        <div class="it-support-content">
+
+                            <span class="it-support-category infra-reveal">
+                                DATA PROTECTION & BUSINESS CONTINUITY
+                            </span>
+
+                            <h3>Backup, Recovery & Continuity Planning</h3>
+
+                            <p class="it-support-intro infra-reveal">
+                                Protect important business data and maintain access
+                                to essential systems during unexpected disruptions.
+                            </p>
+
+                            <div class="it-support-detail infra-reveal">
+
+                                <h4>
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    How It Helps
+                                </h4>
+
+                                <p>
+                                    Safeguards valuable information against accidental
+                                    loss, hardware failures, cyber incidents and
+                                    unexpected system interruptions.
+                                </p>
+
+                            </div>
+
+                            <div class="it-support-detail infra-reveal">
+
+                                <h4>
+                                    <i class="fa-solid fa-gears"></i>
+                                    Functions We Provide
+                                </h4>
+
+                                <ul>
+                                    <li>Automated data backup configuration</li>
+                                    <li>Local and cloud backup solutions</li>
+                                    <li>Data restoration and recovery testing</li>
+                                    <li>Disaster recovery planning</li>
+                                    <li>Business continuity strategies</li>
+                                </ul>
+
+                            </div>
+
+                            <div class="it-support-benefit infra-reveal">
+
+                                <i class="fa-solid fa-shield-halved"></i>
+
+                                <div>
+                                    <h4>Customer Benefits</h4>
+                                    <p>
+                                        Minimise data loss, reduce downtime, recover
+                                        critical information faster and maintain
+                                        uninterrupted business operations.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <!-- HARDWARE MAINTENANCE -->
+                    <div class="it-support-card">
+
+                        <div class="it-support-image infra-reveal">
+                            <img src="https://cdn.phototourl.com/anon/2026-12-03-41510f85-ef97-4277-9a61-5210ff92eb1a.jpg" alt="Hardware maintenance and technical support">
+
+                        </div>
+
+                        <div class="it-support-content">
+
+                            <span class="it-support-category infra-reveal">
+                                SYSTEM CARE & TECHNICAL ASSISTANCE
+                            </span>
+
+                            <h3>Hardware Maintenance & Technical Support</h3>
+
+                            <p class="it-support-intro infra-reveal">
+                                Keep business hardware reliable, efficient and
+                                performing at its best with professional maintenance
+                                and technical assistance.
+                            </p>
+
+                            <div class="it-support-detail infra-reveal">
+
+                                <h4>
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    How It Helps
+                                </h4>
+
+                                <p>
+                                    Maintains the performance and reliability of
+                                    computers, servers, storage devices and other
+                                    essential office equipment.
+                                </p>
+
+                            </div>
+
+                            <div class="it-support-detail infra-reveal">
+
+                                <h4>
+                                    <i class="fa-solid fa-gears"></i>
+                                    Functions We Provide
+                                </h4>
+
+                                <ul>
+                                    <li>Routine hardware inspection and maintenance</li>
+                                    <li>Hardware fault diagnosis and troubleshooting</li>
+                                    <li>Component replacement and upgrades</li>
+                                    <li>Operating system and driver support</li>
+                                    <li>On-site and remote technical assistance</li>
+                                </ul>
+
+                            </div>
+
+                            <div class="it-support-benefit infra-reveal">
+
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+
+                                <div>
+                                    <h4>Customer Benefits</h4>
+                                    <p>
+                                        Reduce equipment failures, extend hardware
+                                        lifespan, improve system performance and
+                                        minimise interruptions to daily work.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const revealElements = document.querySelectorAll(".infra-reveal");
+
+            if (!("IntersectionObserver" in window)) {
+                revealElements.forEach(element => {
+                    element.classList.add("infra-visible");
+                });
+                return;
+            }
+
+            const observer = new IntersectionObserver((entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("infra-visible");
+                        observer.unobserve(entry.target);
+                    }
+
+                });
+
+            }, {
+                threshold: 0.12,
+                rootMargin: "0px 0px -35px 0px"
+            });
+
+            revealElements.forEach(element => {
+                observer.observe(element);
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>

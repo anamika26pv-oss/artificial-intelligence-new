@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Automation</title>
+    <!-- Google Font & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            background-color: #000;
+            width: 100%;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .secure-home-automation {
+            position: relative;
+            width: 100%;
+            background-color: #0b1b2b;
+            aspect-ratio: 1920 / 620;
+            min-height: 420px;
+            overflow: hidden;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .secure-ha-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .secure-ha-bg img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            user-select: none;
+        }
+
+        /* hero content overlay */
+        .secure-ha-content {
+            position: relative;
+            z-index: 2;
+            max-width: 470px;
+            padding: 37px 0 40px 4.3%;
+        }
+
+        .secure-ha-eyebrow {
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            font-weight: 600;
+            margin-bottom: 9px;
+            color: #f41007;
+        }
+
+        .secure-ha-title {
+            font-size: clamp(27px, 3vw, 34px);
+            font-weight: 800;
+            line-height: 1.23;
+            letter-spacing: -0.7px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .secure-ha-title span {
+            color: #f41007;
+            display: block;
+        }
+
+        .secure-ha-description {
+            font-size: 12px;
+            line-height: 1.65;
+            color: #f0f3f7;
+            max-width: 400px;
+        }
+
+        .secure-ha-features-wrapper {
+            width: 100%;
+            position: relative;
+            padding: 16px;
+            background-color: #000;
+            overflow: hidden;
+        }
+
+        .feature-headings {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2rem;
+            margin-bottom: 27px;
+            font-size: 23px;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            gap: 8px;
+            color: #f41007;
+        }
+
+        .secure-ha-features {
+            display: flex;
+            flex-wrap: nowrap;
+            width: max-content;
+            gap: 12px;
+            animation: secureHaEndlessScroll 28s linear infinite;
+            will-change: transform;
+        }
+
+        .secure-ha-feature {
+            flex: 0 0 200px;
+            width: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 15px 10px;
+            border: 1px solid #f41007;
+            border-radius: 12px;
+            background-color: #000;
+            box-sizing: border-box;
+        }
+
+        .secure-ha-feature i {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #f41007;
+        }
+
+        .secure-ha-feature span {
+            font-size: 14px;
+            line-height: 1.5;
+            font-family: system-ui;
+            color: #fff;
+        }
+
+        @keyframes secureHaEndlessScroll {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        .secure-ha-features-wrapper:hover .secure-ha-features {
+            animation-play-state: paused;
+        }
+
+        .secure-security-section {
+            width: 100%;
+            padding: 70px 5%;
+            background: radial-gradient(circle at 75% 45%, rgb(100 14 5 / 45%), #000000 35%), linear-gradient(116deg, #9d0000 10%, #000000 60%, #580000 100%);
+            font-family: 'Inter', sans-serif;
+            color: #fff;
+        }
+
+        .secure-security-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .secure-security-image {
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .secure-security-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .secure-security-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .secure-security-content h2 {
+            font-size: clamp(28px, 3vw, 38px);
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .secure-security-content h2 span {
+            color: #f41007;
+        }
+
+        .secure-security-content p {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #a0a0a0;
+            margin-bottom: 30px;
+        }
+
+        .secure-security-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .secure-security-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #d0d0d0;
+        }
+
+        .secure-security-list li i {
+            color: #f41007;
+            font-size: 22px;
+            margin-top: 2px;
+            flex-shrink: 0;
+            background: rgba(244, 16, 7, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .secure-security-list li strong {
+            color: #fff;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* ---- solutions section ---- */
+        .secure-solutions-section {
+            width: 100%;
+            padding: 22px 5%;
+            background: #000;
+            font-family: 'Inter', sans-serif;
+            color: #f41007;
+        }
+
+        .secure-solutions-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .secure-solutions-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .secure-solutions-heading {
+            font-size: 23px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin: 0;
+            color: #fff;
+        }
+
+        .secure-solutions-subheading {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #f41007;
+            margin: 0 0 19px;
+        }
+
+        .secure-solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .secure-solution-card {
+            min-width: 0;
+            overflow: hidden;
+            position: relative;
+            background: #000;
+            border-radius: 9px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 1px 3px rgba(20, 40, 60, 0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .secure-solution-card:hover {
+            transform: translateY(-4px);
+            border-color: #f41007;
+            box-shadow: 0 7px 20px rgba(244, 16, 7, 0.15);
+        }
+
+        .secure-solution-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            background: #e9edf1;
+        }
+
+        .secure-solution-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.4s ease;
+        }
+
+        .secure-solution-card:hover .secure-solution-image img {
+            transform: scale(1.04);
+        }
+
+        .secure-solution-content {
+            position: relative;
+            padding: 24px 13px 15px;
+            min-height: 108px;
+        }
+
+        .secure-solution-icon {
+            position: absolute;
+            top: -22px;
+            left: 0;
+            width: 51px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border-radius: 0 10px 0 0;
+            color: #f41007;
+            font-size: 23px;
+        }
+
+        .secure-solution-title {
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.5;
+            margin: 0 0 8px;
+            color: #fff;
+        }
+
+        .secure-solution-description {
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 1.65;
+            color: #a0a0a0;
+            margin: 0;
+        }
+
+        .secure-requirement-toggle {
+            background: #f41007;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 4px;
+            color: #fff;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 200px;
+            margin-left: auto;
+        }
+
+        .secure-requirement-toggle:hover {
+            background: #d10e06;
+        }
+
+        /* ---- responsive (mobile view keeps background identical) ---- */
+        @media (max-width: 1024px) {
+            .secure-ha-content {
+                padding-top: 45px;
+                padding-left: 4%;
+            }
+
+            .secure-solutions-section {
+                padding: 22px 3%;
+            }
+
+            .secure-solutions-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 14px;
+            }
+
+            .secure-solution-image {
+                height: 135px;
+            }
+
+            .secure-security-container {
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .secure-security-container {
+                grid-template-columns: 1fr;
+            }
+
+            .secure-security-image {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            /* hero becomes full-height with background exactly like the image */
+            .secure-home-automation {
+                width: 100%;
+                aspect-ratio: auto;
+                min-height: 100svh;
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+            }
+
+            .secure-ha-bg {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 0;
+            }
+
+            .secure-ha-bg img {
+                width: 100%;
+                height: 100%;
+                display: block;
+                object-fit: cover;
+                object-position: center top;
+            }
+
+            .secure-ha-content {
+                position: relative;
+                z-index: 2;
+                width: 100%;
+                max-width: 460px;
+                padding: 32px 5% 45px;
+                flex: 1 1 auto;
+            }
+
+            .secure-ha-eyebrow {
+                font-size: 10px;
+                letter-spacing: 2px;
+            }
+
+            .secure-ha-title {
+                font-size: clamp(26px, 7vw, 34px);
+                line-height: 1.25;
+            }
+
+            .secure-ha-description {
+                font-size: 12px;
+                max-width: 340px;
+            }
+
+            /* solutions */
+            .secure-solutions-section {
+                padding: 20px 12px;
+            }
+
+            .secure-solutions-header {
+                flex-direction: column;
+                align-items: center;
+                gap: 2px;
+            }
+
+            .secure-solutions-heading {
+                font-size: 21px;
+                margin-bottom: 7px;
+            }
+
+            .secure-solutions-subheading {
+                font-size: 12px;
+                margin-bottom: 16px;
+            }
+
+            .secure-solutions-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .secure-solution-card {
+                border-radius: 8px;
+            }
+
+            .secure-solution-card:hover {
+                transform: none;
+            }
+
+            .secure-solution-image {
+                height: 105px;
+            }
+
+            .secure-solution-content {
+                padding: 24px 9px 12px;
+                min-height: 132px;
+            }
+
+            .secure-solution-icon {
+                width: 43px;
+                height: 39px;
+                top: -20px;
+                font-size: 21px;
+            }
+
+            .secure-solution-title {
+                font-size: 11px;
+                line-height: 1.5;
+                margin-bottom: 7px;
+            }
+
+            .secure-solution-description {
+                font-size: 10px;
+                line-height: 1.6;
+            }
+
+            .feature-headings {
+                margin-top: 15px;
+                margin-bottom: 15px;
+                font-size: 16px;
+            }
+
+            .secure-ha-features-wrapper .secure-ha-feature {
+                flex: 0 0 100px;
+                width: 100px;
+                padding: 9px 8px;
+            }
+
+            .secure-ha-feature i {
+                font-size: 22px;
+            }
+
+            .secure-ha-feature span {
+                font-size: 10px;
+            }
+
+            .secure-security-section {
+                padding: 40px 15px;
+            }
+
+            .secure-security-content h2 {
+                font-size: 24px;
+            }
+
+            .secure-security-list li {
+                gap: 10px;
+            }
+
+            .secure-security-list li i {
+                font-size: 18px;
+                padding: 8px;
+            }
+
+            .secure-security-list li strong {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .secure-solutions-section {
+                padding: 12px 12px 12px;
+            }
+
+            .secure-solutions-header {
+                margin-bottom: 10px;
+            }
+
+            .secure-solutions-heading {
+                font-size: 19px;
+                line-height: 1.28;
+            }
+
+            .secure-solutions-subheading {
+                font-size: 11.5px;
+                line-height: 1.55;
+                margin-bottom: 14px;
+            }
+
+            .secure-solutions-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .secure-solution-card:hover {
+                transform: none;
+                box-shadow: 0 1px 3px rgba(20, 40, 60, 0.04);
+                border-color: rgba(255, 255, 255, 0.1);
+            }
+
+            .secure-solution-image {
+                height: 100px;
+            }
+
+            .secure-solution-content {
+                padding: 22px 8px 10px;
+                min-height: 118px;
+            }
+
+            .secure-solution-icon {
+                top: -18px;
+                width: 40px;
+                height: 36px;
+                font-size: 19px;
+            }
+
+            .secure-solution-title {
+                font-size: 10.5px;
+                line-height: 1.45;
+                margin-bottom: 6px;
+            }
+
+            .secure-solution-description {
+                font-size: 9.5px;
+                line-height: 1.55;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .secure-solutions-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+            }
+
+            .secure-solutions-heading {
+                font-size: 17px;
+            }
+
+            .secure-solution-image {
+                height: 85px;
+            }
+
+            .secure-solution-content {
+                padding: 20px 7px 9px;
+                min-height: 108px;
+            }
+
+            .secure-solution-icon {
+                top: -16px;
+                width: 36px;
+                height: 32px;
+                font-size: 17px;
+            }
+
+            .secure-solution-title {
+                font-size: 10px;
+                line-height: 1.4;
+            }
+
+            .secure-solution-description {
+                font-size: 9px;
+                line-height: 1.5;
+            }
+
+            .feature-headings {
+                font-size: 16px;
+            }
+        }
+
+
+        .secure-what-we-do {
+            width: 100%;
+            padding: 65px 5%;
+            background: #000;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .secure-what-we-do-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .secure-what-header {
+            text-align: center;
+            margin-bottom: 38px;
+        }
+
+        .secure-what-label {
+            color: #f41007;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .secure-what-heading {
+            font-size: clamp(25px, 3vw, 34px);
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .secure-what-heading span {
+            color: #f41007;
+        }
+
+        .secure-what-description {
+            color: #a0a0a0;
+            font-size: 14px;
+            line-height: 1.7;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* Dropdown wrapper */
+
+        .secure-what-list {
+            max-width: 950px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .secure-what-item {
+            background: #090909;
+            border: 1px solid #292929;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: border-color 0.3s ease,
+                background 0.3s ease;
+        }
+
+        .secure-what-item[open] {
+            border-color: #f41007;
+            background: #100706;
+        }
+
+        /* Dropdown heading */
+
+        .secure-what-item summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .secure-what-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .secure-what-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .secure-what-number {
+            width: 38px;
+            height: 38px;
+            min-width: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(244, 16, 7, 0.12);
+            color: #f41007;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .secure-what-toggle {
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #f41007;
+            color: #fff;
+            font-size: 13px;
+            transition: transform 0.3s ease;
+        }
+
+        .secure-what-toggle i {
+            transition: transform 0.3s ease;
+        }
+
+        .secure-what-item[open] .secure-what-toggle i {
+            transform: rotate(45deg);
+        }
+
+        /* Dropdown content */
+
+        .secure-what-content {
+            padding: 0 35px 22px 35px;
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.8;
+            animation: secureWhatReveal 0.3s ease;
+            background: linear-gradient(359deg, rgb(99 0 0 / 95%), rgb(0 0 0 / 95%));
+        }
+
+        .secure-what-content p {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .secure-what-item summary:hover .secure-what-title {
+            color: #f41007;
+        }
+
+        @keyframes secureWhatReveal {
+            from {
+                opacity: 0;
+                transform: translateY(-7px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile */
+
+        @media (max-width: 768px) {
+            .secure-what-we-do {
+                padding: 42px 15px;
+            }
+
+            .secure-what-header {
+                margin-bottom: 25px;
+            }
+
+            .secure-what-heading {
+                font-size: 24px;
+            }
+
+            .secure-what-description {
+                font-size: 12px;
+            }
+
+            .secure-what-item summary {
+                padding: 15px 12px;
+                gap: 10px;
+            }
+
+            .secure-what-title {
+                font-size: 12px;
+                gap: 10px;
+                line-height: 1.5;
+            }
+
+            .secure-what-number {
+                width: 32px;
+                height: 32px;
+                min-width: 32px;
+                font-size: 11px;
+            }
+
+            .secure-what-toggle {
+                width: 26px;
+                height: 26px;
+                min-width: 26px;
+                font-size: 11px;
+            }
+
+            .secure-what-content {
+                padding: 0 15px 18px 54px;
+                font-size: 11px;
+            }
+        }
+
+        /* ============================================================
+           SCROLL TEXT REVEAL (word-by-word mask animation)
+        ============================================================ */
+        .ai-text-reveal .ai-word {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: bottom;
+            padding-bottom: 0.12em;
+            margin-bottom: -0.12em;
+            max-width: 100%;
+        }
+
+        .ai-text-reveal .ai-word-inner {
+            display: inline-block;
+            transform: translateY(120%);
+            opacity: 0;
+            transition:
+                transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.6s ease;
+            transition-delay: calc(var(--ai-word-index, 0) * var(--ai-word-stagger, 45ms));
+            will-change: transform, opacity;
+        }
+
+        .ai-text-reveal.ai-text-in .ai-word-inner {
+            transform: translateY(0);
+            opacity: 1;
+            will-change: auto;
+        }
+
+        /* Block-level children (e.g. a display:block span inside a heading)
+           keep their block behaviour while still animating */
+        .ai-text-reveal .ai-block-word {
+            display: block;
+            overflow: hidden;
+            padding-bottom: 0.12em;
+            margin-bottom: -0.12em;
+        }
+
+        .ai-text-reveal .ai-block-word-inner {
+            display: block;
+            transform: translateY(120%);
+            opacity: 0;
+            transition:
+                transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.6s ease;
+            transition-delay: calc(var(--ai-word-index, 0) * var(--ai-word-stagger, 45ms));
+            will-change: transform, opacity;
+        }
+
+        .ai-text-reveal.ai-text-in .ai-block-word-inner {
+            transform: translateY(0);
+            opacity: 1;
+            will-change: auto;
+        }
+
+        /* Safety: no motion for users who ask for it */
+        @media (prefers-reduced-motion: reduce) {
+            .ai-text-reveal .ai-word-inner,
+            .ai-text-reveal .ai-block-word-inner {
+                transform: none !important;
+                opacity: 1 !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO section – background image matches precisely -->
+    <section class="secure-home-automation">
+        <picture class="secure-ha-bg" aria-hidden="true">
+            <source media="(max-width: 768px)" srcset="https://cdn.phototourl.com/anon/2026-11-30-451d965b-dd9d-4bba-9191-8d57f267c597.png">
+            <img src="https://cdn.phototourl.com/anon/2026-11-30-7816ec17-8fc0-4ac6-afdb-1b9aeda77686.png" alt="Smart Home Security Background" draggable="false"
+                decoding="async">
+        </picture>
+        <div class="secure-ha-content" id="home">
+            <p class="secure-ha-eyebrow">SMART HOME AUTOMATION</p>
+            <span class="secure-ha-title">
+                Control Your Home,
+                <span>Anytime, Anywhere.</span>
+            </span>
+            <p class="secure-ha-description">
+                Experience the comfort, security and convenience of a smart home with our advanced home automation
+                solutions.
+                From lighting to security, everything is at your fingertips.
+            </p>
+        </div>
+    </section>
+
+    <!-- SMART SECURITY & SAFETY -->
+    <section class="secure-security-section">
+        <div class="secure-security-container">
+            <div class="secure-security-image">
+                <img src="https://cdn.phototourl.com/anon/2026-11-30-8c0dc5e4-ce98-44e6-9c11-3d130f55b4b4.jpg" alt="Smart Security System">
+            </div>
+            <div class="secure-security-content">
+                <h2>Smart Security <span>& Safety</span></h2>
+                <p>Protect what matters most with an integrated security ecosystem. Our intelligent solutions keep you
+                    connected and in control, providing peace of mind whether you are at home or away.</p>
+                <ul class="secure-security-list">
+                    <li><i class="fa-solid fa-lock"></i>
+                        <div><strong>Smart Locks & Access Control</strong><span>Manage entry with keyless smart locks,
+                                biometric access, and controlled remote unlocking.</span></div>
+                    </li>
+                    <li><i class="fa-solid fa-video"></i>
+                        <div><strong>Video Doorbells & CCTV</strong><span>See and speak to visitors from your phone.
+                                Integrated video doorbells, intercoms, and connected CCTV systems.</span></div>
+                    </li>
+                    <li><i class="fa-solid fa-door-open"></i>
+                        <div><strong>Multi-Sensor Protection</strong><span>Comprehensive coverage with door/window
+                                sensors, motion detectors, and critical safety sensors for smoke and water leaks.</span>
+                        </div>
+                    </li>
+                    <li><i class="fa-solid fa-bell"></i>
+                        <div><strong>Instant Alerts & Automation</strong><span>Receive real-time alerts and trigger
+                                automated responses to any security or safety event instantly.</span></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Infinite features carousel (duplicated for seamless loop) -->
+    <div class="secure-ha-features-wrapper">
+        <span class="feature-headings">Smarter Living, Safer Homes <i class="fa-solid fa-house"></i></span>
+        <div class="secure-ha-features">
+            <!-- first set -->
+            <div class="secure-ha-feature"><i class="fa-solid fa-shield-halved"></i><span>Better Security</span></div>
+            <div class="secure-ha-feature"><i class="fa-solid fa-leaf"></i><span>Energy Savings</span></div>
+            <div class="secure-ha-feature"><i class="fa-regular fa-star"></i><span>Modern Lifestyle</span></div>
+            <div class="secure-ha-feature"><i class="fa-solid fa-video"></i><span>Smart Cameras</span></div>
+            <div class="secure-ha-feature"><i class="fa-solid fa-lock"></i><span>Smart Locks</span></div>
+            <div class="secure-ha-feature"><i class="fa-solid fa-bell"></i><span>Instant Alerts</span></div>
+            <div class="secure-ha-feature"><i class="fa-solid fa-shield-halved"></i><span>Home Safety</span></div>
+            <!-- duplicate for seamless scroll -->
+
+            <div class="secure-ha-feature" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i><span>Better
+                    Security</span></div>
+            <div class="secure-ha-feature" aria-hidden="true"><i class="fa-solid fa-leaf"></i><span>Energy
+                    Savings</span>
+            </div>
+            <div class="secure-ha-feature" aria-hidden="true"><i class="fa-regular fa-star"></i><span>Modern
+                    Lifestyle</span></div>
+            <div class="secure-ha-feature" aria-hidden="true"><i class="fa-solid fa-video"></i><span>Smart
+                    Cameras</span>
+            </div>
+            <div class="secure-ha-feature" aria-hidden="true"><i class="fa-solid fa-lock"></i><span>Smart Locks</span>
+            </div>
+            <div class="secure-ha-feature" aria-hidden="true"><i class="fa-solid fa-bell"></i><span>Instant
+                    Alerts</span>
+            </div>
+            <div class="secure-ha-feature" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i><span>Home
+                    Safety</span></div>
+        </div>
+    </div>
+
+    <!-- SOLUTIONS SECTION -->
+    <section class="secure-solutions-section">
+        <div class="secure-solutions-container">
+            <div class="secure-solutions-header">
+                <span class="secure-solutions-heading">Our Home Automation Solutions</span>
+
+            </div>
+            <p class="secure-solutions-subheading">Smart technologies. Seamless living. Everything you need for a
+                connected
+                home.</p>
+            <div class="secure-solutions-grid">
+                <!-- 1. Smart Lighting -->
+                <div class="secure-solution-card">
+                    <div class="secure-solution-image"><img src="https://cdn.phototourl.com/anon/2026-11-30-a2db295d-7363-4d44-bfe5-56642592445b.webp"
+                            alt="Modern living room with warm smart lighting" loading="lazy"></div>
+                    <div class="secure-solution-content">
+                        <div class="secure-solution-icon"><i class="fa-solid fa-lock"></i></div>
+                        <span class="secure-solution-title">Smart Door Lock</span>
+                        <p class="secure-solution-description">An electronic lock that lets you lock, unlock, and manage home entry remotely via app, code, keycard, or biometric access.</p>
+                    </div>
+                </div>
+                <!-- 2. Climate Control -->
+                <div class="secure-solution-card">
+                    <div class="secure-solution-image"><img src="https://cdn.phototourl.com/anon/2026-11-30-431176d5-e664-4dee-b7e0-ecd0c9b9e8ef.jpg"
+                            alt="Air conditioning and climate control" loading="lazy"></div>
+                    <div class="secure-solution-content">
+                        <div class="secure-solution-icon"><i class="fa-solid fa-door-open"></i></div>
+                        <span class="secure-solution-title">Video Door bells</span>
+                        <p class="secure-solution-description">A doorbell with a built-in camera and two-way audio that lets you see and speak to visitors from your phone.</p>
+                    </div>
+                </div>
+                <!-- 3. Security Systems -->
+                <div class="secure-solution-card">
+                    <div class="secure-solution-image"><img src="https://cdn.phototourl.com/anon/2026-11-30-013260f9-d5d5-417e-aacd-1e0c18042276.jpg"
+                            alt="Smart home security camera" loading="lazy"></div>
+                    <div class="secure-solution-content">
+                        <div class="secure-solution-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <span class="secure-solution-title">Security Systems</span>
+                        <p class="secure-solution-description">An integrated setup of cameras, alarms, and sensors that detects threats and protects your property.</p>
+                    </div>
+                </div>
+                <!-- 4. Access Control -->
+                <div class="secure-solution-card">
+                    <div class="secure-solution-image"><img src="https://cdn.phototourl.com/anon/2026-11-30-89aea5cd-3be7-45b1-bd0d-5628fb541a06.png"
+                            alt="Modern smart access control" loading="lazy"></div>
+                    <div class="secure-solution-content">
+                        <div class="secure-solution-icon"><i class="fa-solid fa-wifi"></i></div>
+                        <span class="secure-solution-title">Inter Com System</span>
+                        <p class="secure-solution-description"> A two-way communication device that lets you talk to and verify visitors at your door or gate before granting entry.</p>
+                    </div>
+                </div>
+                <!-- 5. Motorized Curtains & Blinds -->
+                <div class="secure-solution-card">
+                    <div class="secure-solution-image"><img src="https://cdn.phototourl.com/anon/2026-11-30-fb49a768-bc1a-423f-b20c-629bf56ac269.webp"
+                            alt="Living room with modern curtains" loading="lazy"></div>
+                    <div class="secure-solution-content">
+                        <div class="secure-solution-icon"><i class="fa-solid fa-hand-holding-droplet"></i></div>
+                        <span class="secure-solution-title">Water Leaking Sensor</span>
+                        <p class="secure-solution-description"> A small detector that senses unwanted water or flooding and instantly alerts you to prevent damage.</p>
+                    </div>
+                </div>
+                <!-- 6. Audio & Video -->
+                <div class="secure-solution-card">
+                    <div class="secure-solution-image"><img
+                            src="https://cdn.phototourl.com/anon/2026-11-30-22f3e23a-7c80-421c-8220-e5c63a19fa04.webp"
+                            alt="Home entertainment and television system" loading="lazy"></div>
+                    <div class="secure-solution-content">
+                        <div class="secure-solution-icon"><i class="fa-solid fa-land-mine-on"></i></div>
+                        <span class="secure-solution-title">Alerts sensors</span>
+                        <p class="secure-solution-description"> Devices that detect specific events (motion, entry, smoke, etc.) and immediately notify you or trigger automated responses.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- WHAT WE DO SECTION -->
+
+    <section class="secure-what-we-do">
+        <div class="secure-what-we-do-container">
+
+            <div class="secure-what-header">
+                <span class="secure-what-label">OUR EXPERTISE</span>
+
+                <h2 class="secure-what-heading">
+                    What We <span>Do</span>
+                </h2>
+
+                <p class="secure-what-description">
+                    We deliver integrated smart security and safety solutions
+                    designed to protect your home, simplify access and keep
+                    you connected wherever you are.
+                </p>
+            </div>
+
+            <div class="secure-what-list">
+
+                <!-- 01 -->
+                <details class="secure-what-item">
+                    <summary>
+                        <div class="secure-what-title">
+                            <span class="secure-what-number">01</span>
+                            Smart Locks & Controlled Access
+                        </div>
+
+                        <span class="secure-what-toggle">
+                            <i class="fa-solid fa-plus"></i>
+                        </span>
+                    </summary>
+
+                    <div class="secure-what-content">
+                        <p>Smart locks and controlled access solutions are electronic locking systems that let you
+                            manage who can enter a space and when, often via apps, keycards, or codes.<b> Benefits:</b>
+                            improved security, convenience, and entry tracking; <b>Usage:</b> homes, offices, rentals,
+                            and restricted areas.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- 02 -->
+                <details class="secure-what-item">
+                    <summary>
+                        <div class="secure-what-title">
+                            <span class="secure-what-number">02</span>
+                            Video Doorbells, Intercoms & CCTV
+                        </div>
+
+                        <span class="secure-what-toggle">
+                            <i class="fa-solid fa-plus"></i>
+                        </span>
+                    </summary>
+
+                    <div class="secure-what-content">
+                        <p>
+                            Video doorbells, intercoms, and connected CCTV integration link your door-answering, two-way
+                            talk, and camera systems into one setup for seeing and speaking to visitors remotely.<b>
+                                Benefits:</b> better security, verified visitor access, and unified monitoring;
+                            <b>Usage:</b> homes, apartments, offices, and gated entry areas.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- 03 -->
+                <details class="secure-what-item">
+                    <summary>
+                        <div class="secure-what-title">
+                            <span class="secure-what-number">03</span>
+                            Smart Sensors & Hazard Detection
+                        </div>
+
+                        <span class="secure-what-toggle">
+                            <i class="fa-solid fa-plus"></i>
+                        </span>
+                    </summary>
+
+                    <div class="secure-what-content">
+                        <p>
+                            Door, window, motion, smoke, and water-leak sensors are devices that detect unauthorized
+                            entry, movement, fire/smoke, or flooding and send alerts to your security system.<b>
+                                Benefits:</b> early warning, property protection, and automation triggers; <b>Usage:</b>
+                            homes, offices, apartments, and utility/riser areas.
+                        </p>
+                    </div>
+                </details>
+
+                <!-- 04 -->
+                <details class="secure-what-item">
+                    <summary>
+                        <div class="secure-what-title">
+                            <span class="secure-what-number">04</span>
+                            Instant Alerts & Automated Responses
+                        </div>
+
+                        <span class="secure-what-toggle">
+                            <i class="fa-solid fa-plus"></i>
+                        </span>
+                    </summary>
+
+                    <div class="secure-what-content">
+                        <p>
+                            Alerts and selected automated responses mean the system notifies you of security or safety
+                            events and can trigger preset actions, like sounding an alarm, locking doors, or shutting
+                            off water. <b>Benefits:</b> faster reaction, reduced damage/loss, and hands-free
+                            protection;<b> Usage:</b> smart homes, offices, and connected building security systems.
+                        </p>
+                    </div>
+                </details>
+
+                <button type="button" class="secure-requirement-toggle">Tell Us Your Requirement</button>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- minimal script: button click alert (optional) – no unused dropdown code -->
+    <script>
+        (function () {
+            var btn = document.querySelector('.secure-requirement-toggle');
+            if (btn) {
+                btn.addEventListener('click', function () {
+                    alert('Thank you! Our team will contact you shortly.');
+                });
+            }
+        })();
+    </script>
+
+    <!-- ============================================================
+         SCROLL TEXT REVEAL
+         Splits headings / paragraphs into words and reveals them
+         with a staggered mask animation when they enter the viewport.
+    ============================================================ -->
+    <script>
+        (function () {
+            "use strict";
+
+            var SELECTORS = [
+                ".secure-ha-eyebrow",
+                ".secure-ha-title",
+                ".secure-ha-description",
+                ".secure-ha-feature span",
+                ".secure-security-content h2",
+                ".secure-security-content p",
+                ".secure-security-list li strong",
+                ".secure-security-list li span",
+                ".secure-solutions-heading",
+                ".secure-solutions-subheading",
+                ".secure-solution-title",
+                ".secure-solution-description",
+                ".secure-what-label",
+                ".secure-what-heading",
+                ".secure-what-description"
+            ];
+
+            var HEADINGS = ["H1", "H2", "H3", "H4", "H5", "H6"];
+            var targets = document.querySelectorAll(SELECTORS.join(","));
+
+            /* ---------- Fallback: no IntersectionObserver ---------- */
+            if (!("IntersectionObserver" in window)) {
+                targets.forEach(function (el) { el.classList.add("ai-text-reveal", "ai-text-in"); });
+                return;
+            }
+
+            /* ---------- Split an element into animatable words ---------- */
+            function splitElement(el) {
+                if (!el || el.dataset.aiSplit === "1") return false;
+
+                /* Skip flex/grid containers – their direct children would become
+                   flex/grid items and break the inline layout */
+                var ownDisplay = window.getComputedStyle(el).display || "";
+                if (ownDisplay === "flex" || ownDisplay === "inline-flex" ||
+                    ownDisplay === "grid" || ownDisplay === "inline-grid") {
+                    return false;
+                }
+
+                var isHeading = HEADINGS.indexOf(el.tagName) !== -1;
+                var fontSize = parseFloat(window.getComputedStyle(el).fontSize) || 16;
+                var stagger = (isHeading || fontSize >= 22) ? "55ms" : "22ms";
+
+                var index = 0;
+                var words = [];
+                var fragment = document.createDocumentFragment();
+
+                function makeWord(wordText) {
+                    var outer = document.createElement("span");
+                    outer.className = "ai-word";
+
+                    var inner = document.createElement("span");
+                    inner.className = "ai-word-inner";
+                    inner.style.setProperty("--ai-word-index", index++);
+                    inner.textContent = wordText;
+
+                    outer.appendChild(inner);
+                    words.push(inner);
+                    return outer;
+                }
+
+                function makeWordFromNode(node) {
+                    var outer = document.createElement("span");
+                    outer.className = "ai-word";
+
+                    var inner = document.createElement("span");
+                    inner.className = "ai-word-inner";
+                    inner.style.setProperty("--ai-word-index", index++);
+                    inner.appendChild(node);
+
+                    outer.appendChild(inner);
+                    words.push(inner);
+                    return outer;
+                }
+
+                function makeBlockWordFromNode(node) {
+                    var outer = document.createElement("span");
+                    outer.className = "ai-block-word";
+
+                    var inner = document.createElement("span");
+                    inner.className = "ai-block-word-inner";
+                    inner.style.setProperty("--ai-word-index", index++);
+                    inner.appendChild(node);
+
+                    outer.appendChild(inner);
+                    words.push(inner);
+                    return outer;
+                }
+
+                Array.prototype.slice.call(el.childNodes).forEach(function (child) {
+
+                    /* --- Text node: split on whitespace --- */
+                    if (child.nodeType === 3) {
+                        var text = child.nodeValue;
+                        if (!text) return;
+
+                        text.split(/(\s+)/).forEach(function (part) {
+                            if (!part) return;
+                            if (/^\s+$/.test(part)) {
+                                fragment.appendChild(document.createTextNode(" "));
+                            } else {
+                                fragment.appendChild(makeWord(part));
+                            }
+                        });
+                        return;
+                    }
+
+                    /* --- Element node --- */
+                    if (child.nodeType === 1) {
+                        if (child.tagName === "BR") {
+                            fragment.appendChild(document.createElement("br"));
+                            return;
+                        }
+
+                        /* Skip decorative number badges inside summary titles */
+                        if (child.classList && child.classList.contains("secure-what-number")) {
+                            fragment.appendChild(child.cloneNode(true));
+                            return;
+                        }
+
+                        var display = window.getComputedStyle(child).display || "";
+                        var isBlockLevel =
+                            display &&
+                            display !== "none" &&
+                            display !== "contents" &&
+                            display.indexOf("inline") !== 0;
+
+                        if (isBlockLevel) {
+                            /* Block-level child (e.g. the red <span> inside the hero title)
+                               keeps its block behaviour but animates individually */
+                            fragment.appendChild(makeBlockWordFromNode(child.cloneNode(true)));
+                        } else {
+                            /* Icons, coloured inline spans, <strong>, <a>… animate as one unit */
+                            fragment.appendChild(makeWordFromNode(child.cloneNode(true)));
+                        }
+                    }
+                });
+
+                if (!words.length) return false;
+
+                el.innerHTML = "";
+                el.appendChild(fragment);
+                el.dataset.aiSplit = "1";
+                el.classList.add("ai-text-reveal");
+                el.style.setProperty("--ai-word-stagger", stagger);
+
+                return true;
+            }
+
+            /* ---------- Observe each target ---------- */
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+
+                    entry.target.classList.add("ai-text-in");
+                    observer.unobserve(entry.target);
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: "0px 0px -40px 0px"
+            });
+
+            targets.forEach(function (el) {
+                if (splitElement(el)) observer.observe(el);
+            });
+
+            /* Safety net: if any element somehow stays hidden (e.g. on very
+               short viewports or unexpected scroll behaviour), reveal it
+               automatically after 4 seconds so nothing is permanently hidden */
+            setTimeout(function () {
+                document.querySelectorAll(".ai-text-reveal:not(.ai-text-in)").forEach(function (el) {
+                    var rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight && rect.bottom > 0) {
+                        el.classList.add("ai-text-in");
+                    }
+                });
+            }, 4000);
+        })();
+    </script>
+</body>
+
+</html>

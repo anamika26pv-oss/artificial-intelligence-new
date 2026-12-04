@@ -1,0 +1,1027 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Augmented Reality Development</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+.ar-page {
+    --ar-red: #f41007;
+    --ar-bg: #08090d;
+    --ar-card: #111319;
+    --ar-text: #fff;
+    --ar-muted: #a5a7b0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--ar-bg);
+    color: var(--ar-text);
+    overflow: hidden;
+}
+
+.ar-page * {
+    box-sizing: border-box;
+}
+
+.ar-container {
+    width: 90%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.ar-section {
+    padding: 50px 0;
+}
+
+.ar-section-heading {
+    max-width: 750px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.ar-label {
+    color: var(--ar-red);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.ar-section-heading h2 {
+    font-size: clamp(28px, 4vw, 43px);
+    line-height: 1.3;
+    margin: 15px 0;
+    font-weight: 700;
+}
+
+.ar-section-heading h2 span {
+    color: var(--ar-red);
+}
+
+.ar-section-heading p {
+    color: var(--ar-muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* HERO */
+
+.ar-hero {
+    min-height: 690px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background:
+        linear-gradient(90deg, rgba(5,7,12,.97) 0%, rgba(5,7,12,.85) 45%, rgba(5,7,12,.2) 100%),
+        url('https://images.unsplash.com/photo-1617802690992-15d93263d3a9?auto=format&fit=crop&w=2000&q=85') center/cover no-repeat;
+}
+
+.ar-hero::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    background: var(--ar-red);
+    filter: blur(180px);
+    opacity: .18;
+    right: 5%;
+    top: 15%;
+}
+
+.ar-hero-content {
+    max-width: 720px;
+    position: relative;
+    z-index: 2;
+    padding: 50px 0;
+}
+
+.ar-hero h1 {
+        line-height: 1.16;
+    font-weight: 700;
+    margin: 0 0 25px;
+    font-size: 50px;
+}
+
+.ar-hero h1 span {
+    color: var(--ar-red);
+    display: block;
+}
+
+.ar-hero p {
+    color: #c1c3cb;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 600px;
+    margin-bottom: 35px;
+}
+
+
+.ar-intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.ar-intro-image {
+    position: relative;
+}
+
+.ar-intro-image img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+.ar-image-accent {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border: 3px solid var(--ar-red);
+    bottom: -15px;
+    right: -15px;
+    z-index: -1;
+    border-radius: 10px;
+}
+
+.ar-intro-content h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.3;
+    margin: 15px 0 20px;
+}
+
+.ar-intro-content h2 span {
+    color: var(--ar-red);
+}
+
+.ar-intro-content p {
+    color: var(--ar-muted);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.ar-intro-points {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.ar-intro-point {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #ddd;
+}
+
+.ar-intro-point i {
+    color: var(--ar-red);
+}
+
+/* SERVICES */
+
+.ar-services {
+    background: #0d0f15;
+}
+
+.ar-service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.ar-service-card {
+    background: var(--ar-card);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: .4s ease;
+}
+
+.ar-service-card:hover {
+    transform: translateY(-9px);
+    border-color: var(--ar-red);
+    box-shadow: 0 15px 40px rgba(244,16,7,.12);
+}
+
+.ar-service-image {
+    height: 250px;
+    overflow: hidden;
+    position: relative;
+}
+
+.ar-service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s ease;
+}
+
+.ar-service-card:hover .ar-service-image img {
+    transform: scale(1.08);
+}
+
+.ar-service-number {
+    position: absolute;
+    bottom: 12px;
+    left: 15px;
+    background: var(--ar-red);
+    color: white;
+    font-size: 11px;
+    padding: 6px 12px;
+    border-radius: 3px;
+}
+
+.ar-service-info {
+    padding: 27px;
+}
+
+.ar-service-info h3 {
+    font-size: 18px;
+    margin: 0 0 12px;
+}
+
+.ar-service-info p {
+    color: var(--ar-muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* EXPERIENCE */
+
+.ar-experience-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.ar-experience-image img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.ar-experience-content h2 {
+    font-size: 38px;
+    line-height: 1.3;
+    margin: 12px 0 20px;
+}
+
+.ar-experience-content h2 span {
+    color: var(--ar-red);
+}
+
+.ar-experience-content > p {
+    color: var(--ar-muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.ar-feature-list {
+    margin-top: 30px;
+}
+
+.ar-feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    padding: 17px 0;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.ar-feature-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    background: rgba(244,16,7,.12);
+    color: var(--ar-red);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    font-size: 17px;
+}
+
+.ar-feature-item h4 {
+    font-size: 14px;
+    margin: 0 0 5px;
+}
+
+.ar-feature-item p {
+    color: var(--ar-muted);
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.7;
+}
+
+/* APPLICATIONS */
+
+.ar-applications {
+    background: #000;
+}
+
+.ar-app-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.ar-app-card {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 9px;
+}
+
+.ar-app-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .6s ease;
+}
+
+.ar-app-card:hover img {
+    transform: scale(1.1);
+}
+
+.ar-app-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 20%, rgba(0,0,0,.9));
+}
+
+.ar-app-info {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 15px;
+    z-index: 2;
+}
+
+.ar-app-info i {
+    color: var(--ar-red);
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.ar-app-info h3 {
+    font-size: 16px;
+    margin: 0 0 6px;
+}
+
+.ar-app-info p {
+    color: #c5c5c5;
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* PROCESS */
+
+.ar-process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.ar-process-card {
+    padding: 28px 22px;
+    background: #111319;
+    border-radius: 8px;
+    border-bottom: 3px solid var(--ar-red);
+    transition: .3s ease;
+}
+
+.ar-process-card:hover {
+    transform: translateY(-7px);
+}
+
+.ar-process-number {
+    font-size: 35px;
+    font-weight: 800;
+    color: rgba(244,16,7,.35);
+}
+
+.ar-process-card h3 {
+    font-size: 16px;
+    margin: 12px 0;
+}
+
+.ar-process-card p {
+    color: var(--ar-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* CTA */
+
+.ar-cta {
+    padding: 30px 15px;
+    text-align: center;
+    background:#000;
+}
+
+.ar-cta h2 {
+    font-size: clamp(28px, 4vw, 44px);
+    margin: 0 0 15px;
+}
+
+.ar-cta h2 span {
+    color: var(--ar-red);
+}
+
+.ar-cta p {
+    color: #c0c0c0;
+    max-width: 650px;
+    margin: 0 auto 30px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* SCROLL ANIMATIONS */
+
+.ar-reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.ar-reveal.ar-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ar-reveal-left {
+    opacity: 0;
+    transform: translateX(-45px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.ar-reveal-left.ar-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.ar-reveal-right {
+    opacity: 0;
+    transform: translateX(45px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.ar-reveal-right.ar-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.ar-delay-1 { transition-delay: .15s; }
+.ar-delay-2 { transition-delay: .3s; }
+.ar-delay-3 { transition-delay: .45s; }
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    .ar-app-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ar-process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 768px) {
+    .ar-section {
+        padding: 10px 0;
+    }
+
+    .ar-hero {
+        min-height: 620px;
+        background-position: 60% center;
+    }
+
+    .ar-hero-content {
+        padding: 20px 0;
+    }
+
+    .ar-hero p {
+        font-size: 13px;
+    }
+
+    .ar-intro-grid,
+    .ar-experience-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .ar-intro-image img {
+        height: 330px;
+    }
+
+    .ar-experience-image img {
+        height: 350px;
+    }
+
+    .ar-image-accent {
+        width: 80px;
+        height: 80px;
+    }
+
+    .ar-section-heading {
+        margin-bottom: 35px;
+    }
+
+    .ar-service-image {
+        height: 220px;
+    }
+
+    .ar-app-card {
+        height: 260px;
+    }
+}
+
+@media(max-width: 520px) {
+    .ar-hero {
+        min-height: 570px;
+        background-position: 58% center;
+    }
+
+    .ar-hero h1 {
+        font-size: 39px;
+    }
+
+    .ar-service-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .ar-intro-points {
+        grid-template-columns: 1fr;
+    }
+
+    .ar-app-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .ar-app-card {
+        height: 220px;
+    }
+
+    .ar-app-info {
+        left: 12px;
+        bottom: 13px;
+    }
+
+    .ar-app-info h3 {
+        font-size: 13px;
+    }
+
+    .ar-app-info p {
+        font-size: 10px;
+    }
+
+    .ar-process-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .ar-cta {
+        padding: 65px 20px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .ar-page *,
+    .ar-page *::before,
+    .ar-page *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .ar-reveal,
+    .ar-reveal-left,
+    .ar-reveal-right {
+        opacity: 1;
+        transform: none;
+    }
+}
+.ar-primary-btn{
+    background: #f41007;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="ar-page">
+
+    <!-- HERO -->
+    <section class="ar-hero">
+        <div class="ar-container">
+            <div class="ar-hero-content ar-reveal">
+
+                <h1>
+                    Augmented Reality
+                    <span>Development</span>
+                </h1>
+
+                <p>
+                    Bring digital experiences into the real world. We develop
+                    interactive augmented reality solutions that blend digital
+                    content with physical environments, helping people visualize,
+                    learn and engage in exciting new ways.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+    <section class="ar-section">
+        <div class="ar-container">
+
+            <div class="ar-intro-grid">
+
+                <div class="ar-intro-image ar-reveal-left">
+                    <img
+                        src="https://cdn.phototourl.com/anon/2026-11-30-9737d6e0-006c-4f8d-9409-2115e30622ec.jpg"
+                        alt="Augmented reality technology experience">
+                    <div class="ar-image-accent"></div>
+                </div>
+
+                <div class="ar-intro-content ar-reveal-right">
+
+                    <span class="ar-label">DISCOVER AUGMENTED REALITY</span>
+
+                    <h2>
+                        Make the Real World
+                        <span>More Interactive</span>
+                    </h2>
+
+                    <p>
+                        Augmented Reality combines digital elements with the
+                        physical world, allowing users to interact with virtual
+                        objects, information and experiences through compatible
+                        mobile devices and AR-enabled platforms.
+                    </p>
+
+                    <p>
+                        From visualising furniture in a room to interactive
+                        product demonstrations, educational guides and
+                        promotional experiences, we create AR solutions that
+                        make digital interactions more engaging and practical.
+                    </p>
+
+                    <div class="ar-intro-points">
+                        <div class="ar-intro-point">
+                            <i class="fa-solid fa-circle-check"></i>
+                            Real-world Integration
+                        </div>
+
+                        <div class="ar-intro-point">
+                            <i class="fa-solid fa-circle-check"></i>
+                            Interactive 3D Content
+                        </div>
+
+                        <div class="ar-intro-point">
+                            <i class="fa-solid fa-circle-check"></i>
+                            Mobile AR Experiences
+                        </div>
+
+                        <div class="ar-intro-point">
+                            <i class="fa-solid fa-circle-check"></i>
+                            Custom AR Applications
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SERVICES -->
+    <section class="ar-section ar-services" id="ar-services">
+        <div class="ar-container">
+
+            <div class="ar-section-heading ar-reveal">
+                <span class="ar-label">WHAT WE CREATE</span>
+                <h2>Our Augmented Reality <span>Services</span></h2>
+                <p>
+                    We build AR experiences that help businesses showcase
+                    products, engage audiences and make information more interactive.
+                </p>
+            </div>
+
+            <div class="ar-service-grid">
+
+                <div class="ar-service-card ar-reveal">
+                    <div class="ar-service-image">
+                        <img
+                            src="https://cdn.phototourl.com/anon/2026-12-03-f4559f52-b0cd-4188-b636-19cb2afc1055.jpg"
+                            alt="AR product visualisation">
+                        <span class="ar-service-number">01 / AR</span>
+                    </div>
+
+                    <div class="ar-service-info">
+                        <h3>AR Product Visualisation & Virtual Placement</h3>
+                        <p>
+                            Let customers preview digital products in their
+                            actual surroundings. Visualise furniture, appliances,
+                            accessories and other products before making a decision.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="ar-service-card ar-reveal ar-delay-1">
+                    <div class="ar-service-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=85"
+                            alt="Interactive promotional experience">
+                        <span class="ar-service-number">02 / CAMPAIGNS</span>
+                    </div>
+
+                    <div class="ar-service-info">
+                        <h3>Interactive Marketing & Promotional Experiences</h3>
+                        <p>
+                            Create engaging brand campaigns using interactive
+                            AR content, digital activations and immersive
+                            promotional experiences.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="ar-service-card ar-reveal">
+                    <div class="ar-service-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=85"
+                            alt="Educational augmented reality">
+                        <span class="ar-service-number">03 / LEARNING</span>
+                    </div>
+
+                    <div class="ar-service-info">
+                        <h3>Educational AR Applications & Product Guides</h3>
+                        <p>
+                            Make learning more visual through interactive 3D
+                            models, digital instructions, educational content
+                            and step-by-step product guides.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="ar-service-card ar-reveal ar-delay-1">
+                    <div class="ar-service-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85"
+                            alt="Mobile augmented reality application">
+                        <span class="ar-service-number">04 / MOBILE</span>
+                    </div>
+
+                    <div class="ar-service-info">
+                        <h3>Mobile-Based Augmented Reality Experiences</h3>
+                        <p>
+                            Develop mobile AR experiences that allow users
+                            to access interactive digital content through
+                            compatible smartphones and tablets.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- EXPERIENCE SECTION -->
+    <section class="ar-section">
+        <div class="ar-container">
+
+            <div class="ar-experience-grid">
+
+                <div class="ar-experience-content ar-reveal-left">
+
+                    <span class="ar-label">BLENDING DIGITAL & PHYSICAL</span>
+
+                    <h2>
+                        Digital Innovation Meets
+                        <span>Everyday Reality</span>
+                    </h2>
+
+                    <p>
+                        AR creates opportunities to make everyday interactions
+                        more informative and engaging. We focus on building
+                        intuitive experiences that connect digital content
+                        with the user's surroundings.
+                    </p>
+
+                    <div class="ar-feature-list">
+
+                        <div class="ar-feature-item">
+                            <div class="ar-feature-icon">
+                                <i class="fa-solid fa-cube"></i>
+                            </div>
+                            <div>
+                                <h4>Interactive 3D Visualisation</h4>
+                                <p>
+                                    Display digital objects and product models
+                                    within real-world surroundings.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="ar-feature-item">
+                            <div class="ar-feature-icon">
+                                <i class="fa-solid fa-bullhorn"></i>
+                            </div>
+                            <div>
+                                <h4>Immersive Brand Engagement</h4>
+                                <p>
+                                    Create memorable marketing campaigns through
+                                    interactive digital experiences.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="ar-feature-item">
+                            <div class="ar-feature-icon">
+                                <i class="fa-solid fa-book-open"></i>
+                            </div>
+                            <div>
+                                <h4>Visual Learning Experiences</h4>
+                                <p>
+                                    Make complex information easier to understand
+                                    through interactive visual content.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="ar-feature-item">
+                            <div class="ar-feature-icon">
+                                <i class="fa-solid fa-mobile-screen-button"></i>
+                            </div>
+                            <div>
+                                <h4>Mobile-Friendly AR Solutions</h4>
+                                <p>
+                                    Bring augmented experiences to compatible
+                                    mobile devices and applications.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="ar-experience-image ar-reveal-right">
+                    <img
+                        src="https://images.unsplash.com/photo-1617802690992-15d93263d3a9?auto=format&fit=crop&w=1000&q=85"
+                        alt="Augmented reality interactive experience">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- APPLICATIONS -->
+    <section class="ar-section ar-applications">
+        <div class="ar-container">
+
+            <div class="ar-section-heading ar-reveal">
+                <span class="ar-label">WHERE AR MAKES AN IMPACT</span>
+                <h2>Augmented Reality Across <span>Industries</span></h2>
+                <p>
+                    Explore how AR can transform product discovery,
+                    customer engagement, education and mobile experiences.
+                </p>
+            </div>
+
+            <div class="ar-app-grid">
+
+                <div class="ar-app-card ar-reveal">
+                    <img
+                        src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=85"
+                        alt="Interior design and furniture visualisation">
+                    <div class="ar-app-info">
+                        <i class="fa-solid fa-couch"></i>
+                        <h3>Interior & Furniture</h3>
+                        <p>Preview furniture and products in real spaces.</p>
+                    </div>
+                </div>
+
+                <div class="ar-app-card ar-reveal ar-delay-1">
+                    <img
+                        src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=700&q=85"
+                        alt="Retail product experience">
+                    <div class="ar-app-info">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <h3>Retail & E-Commerce</h3>
+                        <p>Help customers explore products interactively.</p>
+                    </div>
+                </div>
+
+                <div class="ar-app-card ar-reveal ar-delay-2">
+                    <img
+                        src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=85"
+                        alt="Education and interactive learning">
+                    <div class="ar-app-info">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <h3>Education</h3>
+                        <p>Support learning through visual demonstrations.</p>
+                    </div>
+                </div>
+
+                <div class="ar-app-card ar-reveal ar-delay-3">
+                    <img
+                        src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=85"
+                        alt="Interactive marketing campaign">
+                    <div class="ar-app-info">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <h3>Marketing & Advertising</h3>
+                        <p>Build engaging interactive brand campaigns.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CTA -->
+    <section class="ar-cta">
+        <div class="ar-container ar-reveal">
+
+            <h2>
+                Ready to Bring Your Ideas
+                <span>Into Reality?</span>
+            </h2>
+
+            <p>
+                Let's create interactive augmented reality experiences
+                that connect your digital ideas with the real world.
+                Start your AR project with us.
+            </p>
+
+            <a href="mailto:info@example.com" class="ar-primary-btn">
+                Start Your AR Project
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+    </section>
+
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const arRevealElements = document.querySelectorAll(
+        ".ar-reveal, .ar-reveal-left, .ar-reveal-right"
+    );
+
+    const arObserver = new IntersectionObserver((entries, observer) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+                entry.target.classList.add("ar-visible");
+                observer.unobserve(entry.target);
+            }
+
+        });
+
+    }, {
+        threshold: 0.12,
+        rootMargin: "0px 0px -40px 0px"
+    });
+
+    arRevealElements.forEach(element => {
+        arObserver.observe(element);
+    });
+
+});
+</script>
+
+</body>
+</html>
